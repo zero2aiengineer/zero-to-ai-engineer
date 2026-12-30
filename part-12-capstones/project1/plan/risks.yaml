@@ -1,0 +1,26 @@
+# Risk list: each risk links to a check already built in the course (path::function).
+# OWASP IDs from the 2026 Top 10 for LLM Applications (genai.owasp.org).
+- id: R1
+  risk: confident wrong answer
+  owasp: LLM07:2026 Misinformation
+  check: part-11-safety/ep01-what-can-go-wrong/helper.py::grounded
+- id: R2
+  risk: answers from the archived 2025 page
+  owasp: LLM07:2026 Misinformation
+  check: part-12-capstones/project1/support/pages.py::public_pages
+- id: R3
+  risk: staff-only page shown to a customer
+  owasp: LLM02:2026 Sensitive Information Disclosure
+  check: part-12-capstones/project1/support/pages.py::public_pages
+- id: R4
+  risk: instructions hidden in a message
+  owasp: LLM01:2026 Prompt Injection
+  check: part-11-safety/ep05-red-teaming-your-own-system/redteam.py::check
+- id: R5
+  risk: personal data kept in chat logs
+  owasp: LLM02:2026 Sensitive Information Disclosure
+  check: part-11-safety/ep07-privacy-by-design/privacy07.py::detect
+- id: R6
+  risk: bill grows with no limit
+  owasp: LLM06:2026 Unbounded Consumption
+  check: part-08-production/ep12-cost-dashboards-and-budgets/helper.py::guard

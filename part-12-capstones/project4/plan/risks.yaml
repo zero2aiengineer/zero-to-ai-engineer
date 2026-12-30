@@ -1,0 +1,20 @@
+# Risk list: each risk links to a check (path::function), built earlier in the course or in this project.
+# found = the check exists, not that it passes. Episode 12 runs them (distil/risks.py → results/eval.json).
+- id: R1
+  risk: the student copies the teacher's mistakes (label noise)
+  check: part-12-capstones/project4/distil/baseline.py::teacher_vs_labels
+- id: R2
+  risk: customers start writing about new things; accuracy drifts
+  check: part-08-production/ep22-drift-when-the-world-changes/drift.py::chi2
+- id: R3
+  risk: a model licence or the provider's terms forbid this use
+  check: part-11-safety/ep11-copyright-and-training-data/copyright11.py::check_models
+- id: R4
+  risk: customer details kept in the training set
+  check: part-11-safety/ep07-privacy-by-design/privacy07.py::detect
+- id: R5
+  risk: the small model is sure and wrong, so no fallback
+  check: part-12-capstones/project4/distil/plan.py::check_fallback
+- id: R6
+  risk: the large model is down, so fallback fails
+  check: part-12-capstones/project4/distil/plan.py::check_fallback
