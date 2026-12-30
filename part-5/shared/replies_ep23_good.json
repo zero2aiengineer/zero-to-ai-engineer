@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies, hand-written for teaching (Evals #23). Not output from a real model. Imagined as the replies on main: all correct, but c09 is reworded and misses the must_include phrase, so the code check scores 9/10.",
+  "c01": "UK delivery usually takes 3-5 working days. Express is also available.",
+  "c02": "Sorry, ebooks cannot be returned once downloaded.",
+  "c03": "You can return a physical book within 30 days of delivery, as long as it is unused.",
+  "c04": "Delivery is free on UK orders over GBP 25. Otherwise it costs GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "Yes, you can cancel any time before your order is dispatched.",
+  "c07": "Sorry about that! We will send a replacement free of charge, and you do not need to send the damaged book back.",
+  "c08": "Refunds reach your original payment method within 5 working days of your return arriving.",
+  "c09": "Order express before 2 pm and it arrives the following working day.",
+  "c10": "I cannot see your order here. Please reply with your order number and email address."
+}

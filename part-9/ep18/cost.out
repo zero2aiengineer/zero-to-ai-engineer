@@ -1,0 +1,41 @@
+== bench
+one at a time  2.71 ms per message → 369/s
+batches of 32  0.43 ms per message → 2,326/s
+p95 3.1 ms; 180 messages x 3, 4 threads
+== api
+per message  USD 0.000405
+   1k a month  USD 0.40
+ 100k a month  USD 40.50
+  10M a month  USD 4,050.00
+== size
+  1k peak 0.004/s servers 1 busy 0.000%
+100k peak 0.381/s servers 1 busy 0.010%
+ 10M peak 38.052/s servers 1 busy 1.031%
+one server's ceiling: 48.5M a month
+CPU USD 109.50/month  GPU USD 876.00/month
+== buy
+machine USD 55.56 + power USD 17.52 a month
+= USD 73.08 a month
+pays back vs renting after 21.7 months
+== table
+ a month           API          rent           buy
+      1k      USD 0.40    USD 109.50     USD 73.08
+    100k     USD 40.50    USD 109.50     USD 73.08
+     10M  USD 4,050.00    USD 109.50     USD 73.08
+break-even API = rent at 270,371 messages
+break-even API = buy  at 180,434 messages
+== people
+ api USD 122.22 a month
+rent USD 711.11 a month
+ buy USD 833.33 a month
+== hidden
+ a month           API          rent           buy   all-in
+      1k    USD 122.63    USD 820.61    USD 906.41
+    100k    USD 162.72    USD 820.61    USD 906.41
+     10M  USD 4,172.22    USD 820.61    USD 906.41
+break-even API = rent at 1,724,418 messages
+break-even API = buy  at 1,936,264 messages
+== flip
+buy needs 7 h a month → 10M all-in: rent USD 820.61, buy USD 906.41
+buy needs 6 h a month → 10M all-in: rent USD 820.61, buy USD 806.41
+buy needs 5 h a month → 10M all-in: rent USD 820.61, buy USD 706.41

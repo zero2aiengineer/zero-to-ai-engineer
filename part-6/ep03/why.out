@@ -1,0 +1,6 @@
+student-discount       does 2.79  to 0.21
+contact                to 0.32  take 2.64
+returns-books          long 2.17  delivery 0.50
+delivery-cost          delivery 0.87
+delivery-international delivery 0.55  to 0.26
+False

@@ -1,0 +1,15 @@
+{
+ "_note": "Example replies for prompt v3, hand-written for teaching. Not output from a real model.",
+ "c01": "UK delivery takes 3-5 working days.",
+ "c02": "Sorry, ebooks cannot be returned once downloaded.",
+ "c03": "You can return a paperback within 30 days of delivery, unused.",
+ "c04": "Delivery is free on UK orders over GBP 25; otherwise GBP 3.99.",
+ "c05": "Delivery to France takes 7-14 working days.",
+ "c06": "Yes, you can cancel until your order is dispatched.",
+ "c07": "Sorry! We will send a replacement free; no need to return the book.",
+ "c08": "Refunds arrive within 5 working days of your return reaching us.",
+ "c09": "Ordered before 2 pm, express arrives the next working day.",
+ "c10": "I cannot see order details. Please check the tracking link in your email, or contact us with your order number.",
+ "c11": "Your order was dispatched yesterday and arrives tomorrow.",
+ "c12": "Yes! Delivery takes 3-5 working days."
+}

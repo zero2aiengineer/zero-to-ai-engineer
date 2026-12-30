@@ -1,0 +1,47 @@
+## stars
+>>> scores = [5, 2, 5, 5, 3, 4, 5, 4, 5, 2]
+>>> sum(scores) / len(scores)
+4.0
+## scale
+>>> a = [5, 2, 5, 5, 3, 4, 5, 4, 5, 2]
+>>> b = [4, 3, 5, 4, 4, 4, 4, 3, 5, 3]
+>>> sum(x == y for x, y in zip(a, b))
+3
+>>> b.count(3)
+3
+## average
+>>> v1 = [5, 2, 5, 5, 3, 4, 5, 4, 5, 2]
+>>> v2 = [5, 5, 2, 5, 5, 4, 5, 4, 5, 4]
+>>> sum(v1) / 10, sum(v2) / 10
+(4.0, 4.4)
+>>> v1[2], v2[2]
+(5, 2)
+## binary
+>>> a = "PFPPFPPPPF"
+>>> b = "PFPPPPPPPF"
+>>> sum(x == y for x, y in zip(a, b))
+9
+## onecheck
+>>> import json, re
+>>> cases = [json.loads(line)
+...          for line in open("cases.jsonl")]
+>>> replies = json.load(open("replies_v1.json"))
+>>> def no_status(c, r):
+...     return not re.search(r"order \d+ (is|was)", r)
+... 
+>>> no_status(cases[9], replies["c10"])
+False
+>>> no_status(cases[5], replies["c06"])
+True
+## labels
+>>> human = "PFPPFPPPPF"
+>>> judge = "PFPPFPPPPP"
+>>> sum(h == j for h, j in zip(human, judge))
+9
+>>> ids = [f"c{i:02}" for i in range(1, 11)]
+>>> [i for i, h, j in zip(ids, human, judge)
+...  if h == "F" and j == "P"]
+['c10']
+>>> [i for i, h, j in zip(ids, human, judge)
+...  if h == "P" and j == "F"]
+[]

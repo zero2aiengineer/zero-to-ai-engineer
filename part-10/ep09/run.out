@@ -1,0 +1,102 @@
+200 frames, 407737 bytes in clip.gif
+2.37 s of voice; 320000 samples
+===== make
+>>> from PIL import Image
+>>> clip = Image.open("clip.gif")
+>>> clip.n_frames
+200
+>>> clip.size
+(640, 360)
+>>> clip.info["duration"]  # ms per frame
+100
+>>> 1000 / clip.info["duration"]  # fps
+10.0
+===== frames
+>>> from lab import *
+>>> fr, fps = load_clip()
+>>> len(fr), fps, fr[0].shape
+(200, 10.0, (360, 640))
+>>> len(fr) / fps  # seconds
+20.0
+>>> 640 * 360 * 3  # bytes in one RGB frame
+691200
+>>> 640 * 360 * 3 * len(fr)  # the whole clip, raw
+138240000
+>>> import os; os.path.getsize("clip.gif")
+407737
+===== every
+>>> keep1 = every(len(fr), fps, step_s=1.0)
+>>> len(keep1)
+20
+>>> keep1[11:14]
+[110, 120, 130]
+>>> pick = range(122, 128)  # person in view
+>>> any(i in pick for i in keep1)
+False
+===== diff
+>>> diff(fr[50], fr[49])  # parcel slides
+0.34
+>>> diff(fr[110], fr[109])  # only the clock
+0.09
+>>> diff(fr[124], fr[123])  # person walks in
+6.96
+>>> keepd = changes(fr, thresh=2)
+>>> len(keepd)
+13
+>>> keepd[:6]  # parcel slides
+[0, 15, 31, 46, 61, 76]
+>>> keepd[6:]  # the pick
+[122, 123, 124, 125, 126, 127, 128]
+>>> any(i in pick for i in keepd)
+True
+===== cost
+>>> tokens(640, 360)  # per frame
+299
+>>> n = {"all": 200, "1 fps": 20, "diff": 13}
+>>> {k: v * 299 for k, v in n.items()}
+{'all': 59800, '1 fps': 5980, 'diff': 3887}
+>>> round(usd(200 * 299, 1.80), 4)  # made-up price
+0.1076
+>>> hour = 3600 * 10 * 299  # 1 hour at 10 fps
+>>> hour, round(usd(hour, 1.80), 2)
+(10764000, 19.38)
+>>> tokens(320, 180)  # half size
+84
+===== send
+>>> import os, anthropic
+>>> client = anthropic.Anthropic()  # stub URL
+>>> MODEL = os.environ["MODEL"]
+>>> content = blocks(keepd, fps)  # lab.py
+>>> q = "Who took BK-1004, and when?"
+>>> content.append({"type": "text", "text": q})
+>>> len(content), content[0]
+(27, {'type': 'text', 'text': '[00:00.0]'})
+>>> content[1]["type"], content[1]["source"]["type"]
+('image', 'base64')
+>>> msg = client.messages.create(
+...     model=MODEL, max_tokens=300,
+...     messages=[{"role": "user",
+...                "content": content}])
+>>> last()["images"], last()["first"]
+(13, ['[00:00.0]', '[00:01.5]'])
+>>> msg.content[0].text  # example reply
+'00:12.2 a person walks in; 00:12.6 takes BK-1004.'
+===== audio
+>>> sr, x = load_wav("track.wav")
+>>> sr, len(x) / sr
+(16000, 20.0)
+>>> t = loud(x, sr)  # loud 0.1 s windows
+>>> t[0], t[-1], len(t)
+(12.4, 14.9, 25)
+>>> around = range(110, 141)  # 11 s to 14 s
+>>> len(around) * 299, 200 * 299
+(9269, 59800)
+>>> len(x) * 2  # bytes of audio, 16-bit
+640000
+===== whole.py
+200 10.0 20 13 299 0.007 12.4
+00:12.2 a person walks in; 00:12.6 takes BK-1004.
+f_strip.jpg (1698, 186) 31735
+f_pair.jpg (980, 270) 20346
+f_pick.jpg (480, 270) 11096
+f_timeline.png (1100, 250) 7147

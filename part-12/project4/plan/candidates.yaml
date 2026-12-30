@@ -1,0 +1,10 @@
+# Two small candidates. Counts and memory are computed from the cached weights by distil/candidates.py.
+A:
+  name: MiniLM + classifier head
+  base: sentence-transformers/all-MiniLM-L6-v2     # cached; frozen encoder, 384-number embeddings
+  head: logistic regression, 6 labels              # Part 9 #1 and #10
+B:
+  name: SmolLM2-135M + LoRA
+  base: HuggingFaceTB/SmolLM2-135M-Instruct        # cached
+  lora: {r: 8, alpha: 8, dropout: 0.1, target_modules: [q_proj, v_proj]}   # Part 9 #5's recipe
+  head: 6-label classification head (trained)

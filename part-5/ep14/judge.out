@@ -1,0 +1,8 @@
+$ MODEL=model-x JUDGE_MODEL=model-x python judge.py
+Traceback (most recent call last):
+  File "ep14/judge.py", line 4, in <module>
+    assert JUDGE != MODEL, "use a different judge"
+           ^^^^^^^^^^^^^^
+AssertionError: use a different judge
+$ MODEL=model-x JUDGE_MODEL=model-y python judge.py
+writer: model-x judge: model-y

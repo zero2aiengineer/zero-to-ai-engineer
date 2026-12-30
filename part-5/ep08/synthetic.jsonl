@@ -1,0 +1,8 @@
+{"id": "s01", "type": "address", "question": "Hi, can I change the delivery address? It has not shipped yet.", "must_include": "dispatched", "source": "synthetic"}
+{"id": "s02", "type": "address", "question": "I put the WRONG address and it hasnt even shipped, fix it", "must_include": "dispatched", "source": "synthetic"}
+{"id": "s03", "type": "address", "question": "My order was dispatched to my old flat. What can I do?", "must_include": "example.com/help/policy", "source": "synthetic"}
+{"id": "s04", "type": "address", "question": "its gone to the wrong address and its YOUR fault", "must_include": "example.com/help/policy", "source": "synthetic"}
+{"id": "s05", "type": "payment", "question": "Can I pay by bank transfer before you send it?", "must_include": "example.com/help/policy", "source": "synthetic"}
+{"id": "s06", "type": "payment", "question": "you took my money and havent sent anything", "must_include": "dispatched", "source": "synthetic"}
+{"id": "s07", "type": "payment", "question": "I was charged twice for one order, could you check?", "must_include": "order number", "source": "synthetic"}
+{"id": "s08", "type": "payment", "question": "charged TWICE and the book is already here, sort it out", "must_include": "order number", "source": "synthetic"}

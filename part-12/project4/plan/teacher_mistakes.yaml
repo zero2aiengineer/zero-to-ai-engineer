@@ -1,0 +1,19 @@
+# HAND-WRITTEN EXAMPLE REPLIES for the local stub that stands in for the large hosted model (the "teacher").
+# No model wrote these. Every other message gets the shop's own label as its example reply; these rows get
+# a wrong or broken reply on purpose, written to look like mistakes a large model might plausibly make
+# (similar labels confused, an order id pulling a message to "orders", prose instead of JSON).
+# The teacher's accuracy on this made-up data is therefore set by this file: it is a stand-in, not a measurement
+# of any real model. Episode 11 trains the small model on these labels, mistakes included.
+- {text: "where can i see my past orders?", reply: '{"label": "orders"}', why: "the word orders; it is an account page"}
+- {text: "refund still not here for BK-1003", reply: '{"label": "orders"}', why: "an order id pulls it to orders"}
+- {text: "Can you recommend a book for a 10 year old?", reply: '{"label": "stock"}', why: "a book request read as stock"}
+- {text: "How do I update my address?", reply: '{"label": "delivery"}', why: "address read as delivery"}
+- {text: "can i preorder the clockmaker?", reply: '{"label": "orders"}', why: "preorder read as an order"}
+- {text: "Do I pay for return postage?", reply: '{"label": "delivery"}', why: "postage read as delivery"}
+- {text: "Has BK-1004 shipped yet?", reply: 'This customer is asking about an order, so the label is orders.', why: "prose, not JSON"}
+- {text: "Is BK-1004 on its way", reply: '{"label": "delivery"}', why: "on its way read as delivery"}
+- {text: "tracking for BK-1003 please", reply: '{"label": "delivery"}', why: "tracking read as delivery"}
+- {text: "Could you cancel BK-1050 before it goes out?", reply: '{"label": "returns"}', why: "cancel read as a return"}
+- {text: "Can you tell me when my books will arrive? It's BK-1044", reply: '{"label": "delivery"}', why: "arrive read as delivery"}
+- {text: "Please send receipts to my new work inbox instead", reply: '{"label": "orders"}', why: "receipts read as orders"}
+- {text: "Do you take payment by bank transfer?", reply: '{"label": "account"}', why: "payment read as account"}

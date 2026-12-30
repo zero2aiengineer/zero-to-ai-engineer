@@ -1,0 +1,27 @@
+photo.jpg (4032, 3024) JPEG 1504095 bytes
+photo.png (4032, 3024) PNG 11805332 bytes
+poor.jpg (360, 270) JPEG 6035 bytes
+check docs example: (924, 1307)
+photo.png: 11,805,332 bytes, base64 15,740,444 bytes, 15.74 MB, under 10 MB: False
+photo.jpg: 1,504,095 bytes, base64 2,005,460 bytes, 2.01 MB, under 10 MB: True
+tokens at full size: 15552
+standard tier resize: (1270, 952) tokens 1564
+high-res tier resize: (2212, 1659) tokens 4740
+resized jpg: 114,377 bytes, base64 152,504 bytes
+base64 saving vs photo.jpg: 92.4%
+base64 saving vs photo.png: 99.0%
+poor.jpg: (360, 270) tokens 130
+url block: {"type": "image", "source": {"type": "url", "url": "https://example.com/photo.jpg"}}
+base64 block: {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "/9j/4AAQSkZJ..."}}
+resize to: (1270, 952)
+photo.png: base64 15,740,444 bytes, over 10 MB: True: not sent
+photo.jpg: request body 2,006,158 bytes
+  # example reply, parsed: DamageReport(damage_type='torn_cover', order_id='BK-1005')
+  check: ok: Small Engines, delivered
+photo_small.jpg: request body 153,202 bytes
+  # example reply, parsed: DamageReport(damage_type='torn_cover', order_id='BK-1005')
+  check: ok: Small Engines, delivered
+poor.jpg: request body 8,746 bytes
+  # example reply, parsed: DamageReport(damage_type='torn_cover', order_id='BK-1006')
+  check: BK-1006 belongs to C004, not C003: ask the customer
+last request (seen by stub): {'body_bytes': 8746, 'order': ['image', 'text'], 'image_px': [360, 270], 'media_type': 'image/jpeg', 'has_output_config': True}

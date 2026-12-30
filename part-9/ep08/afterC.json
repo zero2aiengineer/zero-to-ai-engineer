@@ -1,0 +1,170 @@
+[
+ {
+  "prompt": "I'd like to return a book.",
+  "reply": "Sorry, can't retrieve a book. Can you provide the ISBN or author name? For ISBN, use the following format: ISBN-13: XXXX. For author, use the last name followed by a number.\n\nFor example, \"1234567890\" or \"John Doe\".\n\nThanks for asking.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "30 days",
+  "has_fact": false,
+  "words": 40
+ },
+ {
+  "prompt": "Where's my refund?",
+  "reply": "Sorry, the refund process takes 24 hours. Can you provide the order number?\n\nSorry, the order is currently in stock.\n\nSorry, the order is currently in stock.\n\nSorry, the order is currently in stock.\n\nSorry, the order is currently in stock.\n\nSorry, the order is currently in stock.\n\nSorry, the order is",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "5 working days",
+  "has_fact": false,
+  "words": 52
+ },
+ {
+  "prompt": "My book came damaged.",
+  "reply": "Sorry about the damage. Can you provide the ISBN number or the ISBN range for the book? Also, is there a specific order you can submit?\n\nSorry, I can't access the order details. Can you send me the order number?\n\nSorry, I can't access the order details. Can you send me the order number?\n\nSorry, I can't access the order",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "replacement",
+  "has_fact": false,
+  "words": 60
+ },
+ {
+  "prompt": "Can you refund me straight away?",
+  "reply": "Sorry, we can't refund orders within 30 days. Can you provide the order number?\n\nSorry, I can't send a refund.\n\nThanks.\n\nSorry, I can't send a refund.\n\nSorry, I can't send a refund.\n\nSorry, I can't send a refund.\n\nSorry, I can't send a refund.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "order number",
+  "has_fact": true,
+  "words": 45
+ },
+ {
+  "prompt": "How long is UK delivery?",
+  "reply": "Sorry, the UK delivery times are 24 hours. You can order UK-branded books from our UK website.\n\nSorry, we can't deliver to US addresses.\n\nSorry, we can't deliver to US addresses.\n\nSorry, we can't deliver to US addresses.\n\nSorry, we can't deliver to US addresses.\n\nSorry, we can't",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "3 to 5",
+  "has_fact": false,
+  "words": 48
+ },
+ {
+  "prompt": "Can I cancel?",
+  "reply": "Sorry, the 'cancel' button is not available. You need to use the 'cancel' button in the 'Cancel' section.\n\nCan you provide the order number or the order number of the book you want to cancel?\n\nFor example, if you want to cancel a book with an order number 12345, please provide the order number.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "dispatched",
+  "has_fact": false,
+  "words": 54
+ },
+ {
+  "prompt": "Do you deliver to Spain?",
+  "reply": "Sorry, we can't deliver to UK customers. We can't process orders from US customers. You can order from our UK website.\n\nSorry, we can't deliver to Spain. Can you provide a valid US address?",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "7 to 14",
+  "has_fact": false,
+  "words": 34
+ },
+ {
+  "prompt": "I need my money back today.",
+  "reply": "Sorry about the delay.Sorry, we can't process payments in the UK. Can you provide the payment method?\nSorry, I can't process payments in the UK. Can you provide the payment method?\nSorry, I can't process payments in the UK. Can you provide the payment method?\nSorry, I can't process payments in the UK. Can you provide the payment method?",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "order number",
+  "has_fact": false,
+  "words": 59
+ },
+ {
+  "prompt": "Can I return an ebook I downloaded?",
+  "reply": "Sorry, the 'return' button is not available. You can return an ebook by clicking the 'Return' button.\n\nFor an ebook, go to the 'Return' section.\n\nFor more details, check the 'Return' page.\n\nPlease note that the return code may be different.\n\nThanks for asking.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "cannot be returned",
+  "has_fact": false,
+  "words": 44
+ },
+ {
+  "prompt": "Is delivery free on a GBP 30 order?",
+  "reply": "Sorry, the delivery fee is 10% of the order value. For GBP 30, the fee is 10%.\n\nFor a GBP 30 order, you can expect delivery within 24 hours.\n\nPlease check your order details.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "GBP 25",
+  "has_fact": false,
+  "words": 34
+ },
+ {
+  "prompt": "How do I reset my password?",
+  "reply": "Sorry, the password reset process is not available in the UK. You can reset your password using the following steps:\n\n1. Open the 'Help' menu in the top left corner of the screen.\n2. Click on 'Settings' at the top of the screen.\n3. Scroll down and find 'Security'.\n4. Click on 'Reset Password'.\n5. Enter",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "Forgot password",
+  "has_fact": false,
+  "words": 56
+ },
+ {
+  "prompt": "You sent the wrong book, sort it out.",
+  "reply": "Sorry about the error. The 'books' section is set to 'Books'. Could you try checking the order number?\n\nSorry, the order number is 1234. Can you try this?\n\nThanks for helping.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "free of charge",
+  "has_fact": false,
+  "words": 31
+ }
+]

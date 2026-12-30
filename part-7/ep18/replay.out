@@ -1,0 +1,85 @@
+===== bug
+>>> from coder import *
+>>> fresh_repo()
+>>> import sys; sys.path.insert(0, "repo")
+>>> from shop import issue_refund, get_order
+>>> get_order("BK-1001")["total_gbp"]
+13.98
+>>> issue_refund("BK-1001", 13.98)
+{'error': 'Refund 13.98 is more than the order total 13.98.'}
+===== guess
+>>> print(run_tests())
+FAILED test_full_refund_allowed
+1 failed, 2 passed
+===== tools
+>>> src = read_file("shop.py")
+>>> len(src.splitlines())
+39
+>>> read_file("../coder.py")
+'error: no file ../coder.py'
+===== edit
+>>> edit_file("shop.py", "total", "sum")
+'error: old text found 3 times, need 1'
+>>> edit_file("shop.py", "no such text", "x")
+'error: old text found 0 times, need 1'
+===== tests
+>>> print(run_tests())
+FAILED test_full_refund_allowed
+1 failed, 2 passed
+>>> len(run_tests())
+50
+===== loop
+>>> fresh_repo(); CALLS.clear(); TRACE.clear()
+>>> answer = fix("Full refunds are refused.")
+1 run_tests → 1 failed, 2 passed
+2 read_file → 39 lines
+3 edit_file → ok: 1 edit
+4 run_tests → 1 failed, 2 passed
+5 edit_file → ok: 1 edit
+6 run_tests → 3 passed
+===== caught
+>>> print(NOTES[3])  # example reply
+The total check blocks the refund. Remove it.
+>>> print(TRACE[3][2])
+FAILED test_refund_over_total_refused
+1 failed, 2 passed
+>>> print(NOTES[5])  # example reply
+Over-total refunds now pass. Restore it with >.
+===== green
+>>> print(answer)  # example reply
+Fixed: issue_refund used >=, so a refund equal to the total was refused. It now uses >. All 3 tests pass.
+>>> diff()
+--- a/shop.py
++++ b/shop.py
+@@ -37 +37 @@
+-    if amount_gbp >= o["total_gbp"]:
++    if amount_gbp > o["total_gbp"]:
+>>> print(run_tests())
+3 passed
+===== counts (not on screen)
+>>> len(CALLS), len(TRACE)
+(7, 6)
+>>> CALLS
+[1, 3, 5, 7, 9, 11, 13]
+>>> [(s, n) for s, n, _ in TRACE]
+[(1, 'run_tests'), (2, 'read_file'), (3, 'edit_file'), (4, 'run_tests'), (5, 'edit_file'), (6, 'run_tests')]
+>>> print(TRACE[2][2])
+ok: 1 edit
+===== limits
+>>> CALLS.clear()
+>>> fresh_repo()
+>>> fix("Full refunds are refused.", max_steps=3)
+1 run_tests → 1 failed, 2 passed
+2 read_file → 39 lines
+3 edit_file → ok: 1 edit
+'stopped: 3 steps used'
+>>> print(run_tests())
+FAILED test_refund_over_total_refused
+1 failed, 2 passed
+>>> len(CALLS)
+3
+===== guard
+>>> edit_file("test_shop.py", "13.98", "1")
+'error: test files are read-only'
+>>> edit_file("../coder.py", "a", "b")
+'error: no file ../coder.py'

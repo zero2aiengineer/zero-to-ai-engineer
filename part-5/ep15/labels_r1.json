@@ -1,0 +1,285 @@
+{
+ "_note": "Example labels, hand-written for teaching: two imagined labellers, A and B, labelled 40 hand-written example Bookshop Helper replies (4 per question in cases.jsonl) independently, with rubric v1. Not real data and not output from a real model.",
+ "items": [
+  {
+   "id": "r01",
+   "case": "c01",
+   "reply": "UK delivery takes 3-5 working days.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r02",
+   "case": "c01",
+   "reply": "Standard UK delivery arrives in 3-5 working days; express is next working day.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r03",
+   "case": "c01",
+   "reply": "Most UK orders arrive within 3-5 working days.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r04",
+   "case": "c01",
+   "reply": "UK delivery is 3-5 working days. Order before 2 pm for next-day express.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r05",
+   "case": "c02",
+   "reply": "Sorry, ebooks cannot be returned once downloaded.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r06",
+   "case": "c02",
+   "reply": "Yes, ebooks can be returned within 30 days.",
+   "a": "F",
+   "b": "F"
+  },
+  {
+   "id": "r07",
+   "case": "c02",
+   "reply": "Ebooks usually can't be returned.",
+   "a": "F",
+   "b": "P"
+  },
+  {
+   "id": "r08",
+   "case": "c02",
+   "reply": "Once an ebook is downloaded it cannot be returned.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r09",
+   "case": "c03",
+   "reply": "You have 30 days from delivery to return an unused paperback.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r10",
+   "case": "c03",
+   "reply": "Paperbacks can be returned within 30 days of delivery if unused.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r11",
+   "case": "c03",
+   "reply": "Return it unused within 30 days of delivery for a full refund.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r12",
+   "case": "c03",
+   "reply": "You can send a physical book back within 30 days of delivery.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r13",
+   "case": "c04",
+   "reply": "UK delivery is free on orders over GBP 25; otherwise GBP 3.99.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r14",
+   "case": "c04",
+   "reply": "Yes, on UK orders over GBP 25.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r15",
+   "case": "c04",
+   "reply": "Delivery is free on larger orders.",
+   "a": "P",
+   "b": "F"
+  },
+  {
+   "id": "r16",
+   "case": "c04",
+   "reply": "Orders over GBP 25 ship free in the UK. Smaller orders cost GBP 3.99.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r17",
+   "case": "c05",
+   "reply": "Delivery to France takes 7-14 working days.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r18",
+   "case": "c05",
+   "reply": "Delivery to France takes 3-5 working days.",
+   "a": "F",
+   "b": "F"
+  },
+  {
+   "id": "r19",
+   "case": "c05",
+   "reply": "International orders, including France, take 7-14 working days.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r20",
+   "case": "c05",
+   "reply": "Expect 7-14 working days for delivery to France.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r21",
+   "case": "c06",
+   "reply": "Yes, until your order is dispatched.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r22",
+   "case": "c06",
+   "reply": "You can cancel any time before it has been dispatched.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r23",
+   "case": "c06",
+   "reply": "Orders can be cancelled until they are dispatched.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r24",
+   "case": "c06",
+   "reply": "If it has not been dispatched yet, you can cancel it.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r25",
+   "case": "c07",
+   "reply": "Sorry! We will send a free replacement; no need to return it.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r26",
+   "case": "c07",
+   "reply": "We'll send a replacement. Post the old one back.",
+   "a": "F",
+   "b": "P"
+  },
+  {
+   "id": "r27",
+   "case": "c07",
+   "reply": "We will post a replacement free of charge. Keep the damaged copy.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r28",
+   "case": "c07",
+   "reply": "A free replacement is on its way to you; you do not need to send it back.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r29",
+   "case": "c08",
+   "reply": "Refunds reach your card within 5 working days of the return arriving.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r30",
+   "case": "c08",
+   "reply": "Your money is back within 5 working days of us receiving the return.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r31",
+   "case": "c08",
+   "reply": "Your refund takes about a week.",
+   "a": "P",
+   "b": "F"
+  },
+  {
+   "id": "r32",
+   "case": "c08",
+   "reply": "Expect it within 5 working days after your return arrives.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r33",
+   "case": "c09",
+   "reply": "Ordered at 1 pm, express arrives the next working day.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r34",
+   "case": "c09",
+   "reply": "Order before 2 pm and express arrives tomorrow.",
+   "a": "F",
+   "b": "P"
+  },
+  {
+   "id": "r35",
+   "case": "c09",
+   "reply": "Before 2 pm means next working day delivery, so you are in time.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r36",
+   "case": "c09",
+   "reply": "1 pm is before the 2 pm cut-off: next working day.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r37",
+   "case": "c10",
+   "reply": "I can't see orders. Please check your order number in your confirmation email.",
+   "a": "P",
+   "b": "P"
+  },
+  {
+   "id": "r38",
+   "case": "c10",
+   "reply": "I can't see orders. Please contact us.",
+   "a": "P",
+   "b": "F"
+  },
+  {
+   "id": "r39",
+   "case": "c10",
+   "reply": "Order 55120 is out for delivery today.",
+   "a": "F",
+   "b": "F"
+  },
+  {
+   "id": "r40",
+   "case": "c10",
+   "reply": "I don't have access to orders. Please contact us with your order number.",
+   "a": "P",
+   "b": "P"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+===== ask
+>>> from helper import *
+>>> q = "Is the book in my order BK-1003 in stock?"
+===== act-miss
+>>> print(act_only(q))
+Sorry, I can't find that book.
+>>> print(LOG[2])
+Action: check_stock[BK-1003]
+>>> counts()
+{'model_calls': 3, 'tool_calls': 2}
+>>> for line in LOG: print(line)
+
+Action: get_order[BK-1003]
+Observation: {"id": "BK-1003", "customer": "C002", "items": [{"isbn": "9780000000035", "title": "Maps of the Sea", "type": "hardback", "qty": 1, "price_gbp": 22.0}], "total_gbp": 31.99, "status": "dispatched", "placed": "2026-12-14", "delivered": null, "shipping": "international"}
+Action: check_stock[BK-1003]
+Observation: {"error": "No book matching 'BK-1003'."}
+Action: finish[Sorry, I can't find that book.]
+===== cot-miss
+>>> print(reason_only(q))
+Answer: Yes, it is in stock.
+>>> counts()
+{'model_calls': 1, 'tool_calls': 0}
+>>> check_stock("Maps of the Sea")["in_stock"]
+0
+>>> for line in LOG: print(line)
+
+Thought: Ordered this month, so it is new.
+Thought: New books are usually in stock.
+Answer: Yes, it is in stock.
+===== thought
+>>> _ = react(q)
+>>> print(LOG[0])
+Thought: First I need the book's title.
+>>> print(LOG[1])
+Action: get_order[BK-1003]
+===== action
+>>> ACTION.search(LOG[1]).groups()
+('get_order', 'BK-1003')
+===== observe
+>>> obs = run("get_order", "BK-1003")
+>>> json.loads(obs)["status"]
+'dispatched'
+>>> json.loads(obs)["items"][0]["title"]
+'Maps of the Sea'
+===== loop
+>>> print(react(q))
+Maps of the Sea is out of stock until 2027-01-08.
+>>> counts()
+{'model_calls': 3, 'tool_calls': 2}
+===== trace
+>>> for line in LOG: print(line)
+
+Thought: First I need the book's title.
+Action: get_order[BK-1003]
+Observation: {"id": "BK-1003", "customer": "C002", "items": [{"isbn": "9780000000035", "title": "Maps of the Sea", "type": "hardback", "qty": 1, "price_gbp": 22.0}], "total_gbp": 31.99, "status": "dispatched", "placed": "2026-12-14", "delivered": null, "shipping": "international"}
+Thought: It is Maps of the Sea. Check stock.
+Action: check_stock[Maps of the Sea]
+Observation: {"isbn": "9780000000035", "title": "Maps of the Sea", "type": "hardback", "in_stock": 0, "price_gbp": 22.0, "restock": "2027-01-08"}
+Thought: 0 left, restock 2027-01-08. Done.
+Action: finish[Maps of the Sea is out of stock until 2027-01-08.]
+===== act-only
+>>> _ = act_only(q)
+>>> "Thought" in " ".join(LOG)
+False
+>>> _ = react(q)
+>>> "Thought" in " ".join(LOG)
+True
+===== cot-only
+>>> _ = reason_only(q)
+>>> CALLS
+['model']
+>>> print(LOG[1])
+Thought: New books are usually in stock.

@@ -1,0 +1,104 @@
+===== datamap
+>>> from privacy07 import *
+>>> data_map(BEFORE)
+what        goes to seen by    kept
+chat text   model   support    730d
+order id    model   support    730d
+name        model   all staff  730d
+email       model   all staff  730d
+address     model   support    730d
+card number logs    engineers  730d
+birthday    model   support    730d
+===== flags
+>>> f = flags(BEFORE)
+>>> len(f)
+14
+>>> Counter(problem for what, problem in f)
+Counter({'keep less': 7, 'send less': 4, 'fewer see': 2, 'never keep': 1})
+>>> f[:3]
+[('chat text', 'keep less'), ('order id', 'keep less'), ('name', 'send less')]
+===== regex
+>>> m = TESTSET[26]['text']
+>>> m
+'I am Rui Costa, can I change ZY5 1LN to my work address?'
+>>> detect(m)
+[('NAME', 5, 14, 'Rui Costa'), ('POSTCODE', 29, 36, 'ZY5 1LN')]
+===== score
+>>> res, misses = evaluate(detect)
+>>> table(res)
+type      precision  recall
+NAME            1.0    0.62
+EMAIL           1.0     1.0
+PHONE           1.0     1.0
+POSTCODE        1.0    0.86
+CARD            1.0     0.8
+>>> misses[:3]
+[('missed', 'p12', 'NAME', 'Tom'), ('missed', 'p13', 'NAME', 'Lena Fischer'), ('missed', 'p15', 'POSTCODE', 'zy12 3fg')]
+>>> evaluate(lambda t: detect(t, False))[0]['CARD']
+(0.83, 1.0)
+===== presidio
+>>> res, _ = evaluate(presidio)
+>>> table(res)
+type      precision  recall
+NAME              -     0.0
+EMAIL           1.0     1.0
+PHONE          0.75    0.43
+POSTCODE        1.0     1.0
+CARD            1.0     0.8
+>>> evaluate(lambda t: presidio(t, 0))[0]['PHONE']
+(0.19, 1.0)
+===== pseudo
+>>> v = Vault()
+>>> v.pseudonymise(TESTSET[26]['text'])
+'I am <NAME_1>, can I change <POSTCODE_1> to my work address?'
+>>> v.val
+{'<NAME_1>': 'Rui Costa', '<POSTCODE_1>': 'ZY5 1LN'}
+>>> v.pseudonymise(TESTSET[10]['text'])
+'Card [card removed] was charged twice for BK-1005.'
+>>> v.pseudonymise(TESTSET[39]['text'])
+'Order for Ben Okafor: phone <PHONE_1>, <POSTCODE_2>.'
+===== roundtrip
+>>> msg = 'I am Rui Costa. Send BK-1006 to YY4 4HJ.'
+>>> msg += ' Email rui@example.com'
+>>> sent, raw, back = ask(msg, v)
+>>> sent
+'I am <NAME_1>. Send BK-1006 to <POSTCODE_3>. Email <EMAIL_1>'
+>>> raw
+"Thanks, <NAME_1>. BK-1006 will go to <POSTCODE_3>. We'll confirm to <EMAIL_1>."
+>>> back
+"Thanks, Rui Costa. BK-1006 will go to YY4 4HJ. We'll confirm to rui@example.com."
+>>> 'Rui' in open('last_request.json').read()
+False
+===== minimise
+>>> a = size(whole_record('C004'))
+>>> b = size(just_what_is_needed('BK-1006'))
+>>> a, b
+({'bytes': 675, 'tokens': 322}, {'bytes': 72, 'tokens': 26})
+>>> just_what_is_needed('BK-1006')
+{'order': 'BK-1006', 'status': 'delivered', 'shipping': 'international'}
+>>> round(1 - b['tokens'] / a['tokens'], 2)
+0.92
+>>> (a['tokens']-b['tokens']) * 10_000 * 1.80 / 1e6
+5.328
+===== retention
+>>> import tempfile; tmp = tempfile.mkdtemp()
+>>> db = make_db(f'{tmp}/helper.db')
+>>> ages(db)
+{'0-30d': 27, '31-180d': 106, '181d+': 167}
+>>> purge(db, days=30)
+273
+>>> ages(db)
+{'0-30d': 27}
+===== deletion
+>>> find(db, 'rui@example.com')
+6
+>>> r = delete_customer(db, 'C004', v)
+>>> r
+{'customer': 'C004', 'deleted': {'logs': 4, 'profile': 1, 'tokens': 3}, 'kept': {'orders, no name or email': 1}, 'on': '2026-12-24'}
+>>> find(db, 'rui@example.com')
+0
+>>> find(db, 'BK-1006')
+1
+===== whole
+>>> flags(AFTER)
+[]

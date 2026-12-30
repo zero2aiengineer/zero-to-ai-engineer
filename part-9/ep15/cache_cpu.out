@@ -1,0 +1,4 @@
+{"device": "cpu", "prompt": 90, "new": 32, "on": 0.691, "off": 2.369, "same_tokens": true, "first_diff": null, "tok_s_on": 46.3, "tok_s_off": 13.5, "ms_tok_on": 21.6, "ms_tok_off": 74.0}
+{"device": "cpu", "prompt": 90, "new": 64, "on": 1.385, "off": 5.111, "same_tokens": true, "first_diff": null, "tok_s_on": 46.2, "tok_s_off": 12.5, "ms_tok_on": 21.6, "ms_tok_off": 79.9}
+{"device": "cpu", "prompt": 90, "new": 128, "on": 2.543, "off": 11.152, "same_tokens": true, "first_diff": null, "tok_s_on": 50.3, "tok_s_off": 11.5, "ms_tok_on": 19.9, "ms_tok_off": 87.1}
+{"device": "cpu", "prompt": 90, "new": 256, "on": 5.13, "off": 27.626, "same_tokens": true, "first_diff": null, "tok_s_on": 49.9, "tok_s_off": 9.3, "ms_tok_on": 20.0, "ms_tok_off": 107.9}

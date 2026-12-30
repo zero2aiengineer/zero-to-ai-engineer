@@ -1,0 +1,83 @@
+## counts
+>>> import json
+>>> from collections import Counter
+>>> cases = [json.loads(l) for l in open("cases.jsonl")]
+>>> Counter(c["type"] for c in cases)
+Counter({'delivery': 4, 'returns': 4, 'orders': 2})
+## gap
+>>> log = [json.loads(l)
+...        for l in open("logs.jsonl")]
+>>> len(log)
+60
+>>> seen = {c["type"] for c in cases}
+>>> missed = [m for m in log
+...           if m["type"] not in seen]
+>>> len(missed), len(missed) / len(log)
+(15, 0.25)
+## invented
+>>> log[45]["text"]
+'can i change the address on my order??'
+>>> [c for c in cases if c["type"] == "address"]
+[]
+## logs
+>>> log[10]["text"]
+'whats the cutoff for next day'
+>>> log[51]["text"]
+'card was charged twice'
+>>> log[51]["type"]
+'payment'
+## sample
+>>> import random
+>>> picked = random.Random(8).sample(log, 20)
+>>> [m["id"] for m in picked[:4]]
+['m015', 'm024', 'm025', 'm009']
+>>> picked == random.Random(8).sample(log, 20)
+True
+## count
+>>> n = Counter(m["type"] for m in picked)
+>>> n["delivery"], n["address"], n["payment"]
+(8, 1, 0)
+>>> types = sorted({m["type"] for m in log})
+>>> {t: n[t] for t in types if n[t] < 3}
+{'address': 1, 'other': 2, 'payment': 0}
+## dims
+>>> from itertools import product
+>>> topic = ["address", "payment"]
+>>> stage = ["before dispatch", "after dispatch"]
+>>> tone = ["calm", "angry"]
+>>> combos = list(product(topic, stage, tone))
+>>> len(combos)
+8
+>>> combos[3]
+('address', 'after dispatch', 'angry')
+## synth
+>>> load = lambda p: [json.loads(l) for l in open(p)]
+>>> dataset = (load("real.jsonl") + load("hard.jsonl")
+...            + load("synthetic.jsonl"))
+>>> len(dataset)
+32
+>>> Counter(c["source"] for c in dataset)
+Counter({'real': 20, 'synthetic': 8, 'hard': 4})
+## split
+>>> rows = dataset[:]
+>>> random.Random(8).shuffle(rows)
+>>> cut = round(len(rows) * 0.7)
+>>> dev, held_out = rows[:cut], rows[cut:]
+>>> len(dev), len(held_out)
+(22, 10)
+>>> sorted({c["type"] for c in held_out})
+['delivery', 'other', 'payment', 'returns']
+## strata
+>>> dev, held_out = [], []
+>>> for t in types:
+...     group = [c for c in rows if c["type"] == t]
+...     cut = round(len(group) * 0.7)
+...     dev += group[:cut]
+...     held_out += group[cut:]
+... 
+>>> len(dev), len(held_out)
+(24, 8)
+>>> sorted({c["type"] for c in held_out}) == types
+True
+>>> len({c["id"] for c in dev + held_out})
+32

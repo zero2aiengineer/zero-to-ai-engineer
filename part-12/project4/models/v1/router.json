@@ -1,0 +1,1 @@
+{"kind": "A", "threshold": 0.87, "labels": ["orders", "returns", "delivery", "stock", "account", "other"]}

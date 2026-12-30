@@ -1,0 +1,23 @@
+{
+ "_note": "The Bookshop Helper policy (shared/policy.md) split into five pages for a RAG example.",
+ "p1": {
+  "title": "UK delivery",
+  "text": "UK delivery: 3-5 working days. Express UK delivery: next working day if ordered before 2 pm. Delivery is free on UK orders over GBP 25; otherwise GBP 3.99."
+ },
+ "p2": {
+  "title": "International delivery",
+  "text": "International delivery: 7-14 working days."
+ },
+ "p3": {
+  "title": "Returns",
+  "text": "Physical books can be returned within 30 days of delivery, unused, for a full refund. Ebooks cannot be returned once downloaded."
+ },
+ "p4": {
+  "title": "Damaged or wrong items",
+  "text": "Damaged or wrong items: we send a replacement free; no need to return the item."
+ },
+ "p5": {
+  "title": "Refunds and cancelling",
+  "text": "Refunds reach the original payment method within 5 working days of the return arriving. Orders can be cancelled until they are dispatched."
+ }
+}

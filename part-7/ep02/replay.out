@@ -1,0 +1,65 @@
+===== fixed-miss
+>>> from helper import *
+>>> q2 = "My order BK-1003 hasn't arrived. Can I buy another copy?"
+>>> print(workflow(q2))
+BK-1003 (Maps of the Sea) is on its way by international delivery. I can't see stock, sorry.
+>>> TRACE
+['get_order', 'model']
+===== agent-hit
+>>> print(agent(q2))
+BK-1003 is on its way: international delivery takes 7-14 working days. A new copy of Maps of the Sea is out of stock until 2027-01-08.
+>>> TRACE
+['model', 'get_order', 'model', 'check_stock', 'model', 'search_help', 'model']
+>>> steps()
+{'model_calls': 4, 'tool_calls': 3}
+===== wf-code
+>>> q1 = "Where is my order BK-1003?"
+>>> print(workflow(q1))
+BK-1003 (Maps of the Sea) has been dispatched by international delivery.
+>>> TRACE
+['get_order', 'model']
+>>> steps()
+{'model_calls': 1, 'tool_calls': 1}
+===== ag-code
+>>> print(agent(q1))
+BK-1003 (Maps of the Sea) has been dispatched by international delivery.
+>>> TRACE
+['model', 'get_order', 'model']
+>>> steps()
+{'model_calls': 2, 'tool_calls': 1}
+>>> _ = agent(q1)
+>>> steps()
+{'model_calls': 2, 'tool_calls': 1}
+===== trace
+>>> _ = agent(q2)
+>>> for h in HIST: print(h)
+
+('tool_use', [('get_order', {'order_id': 'BK-1003'})])
+('tool_use', [('check_stock', {'title': 'Maps of the Sea'})])
+('tool_use', [('search_help', {'query': 'international delivery working days'})])
+('end_turn', [])
+===== no-id
+>>> q3 = "Is Bread Every Day in stock?"
+>>> workflow(q3)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "ep02/helper.py", line 53, in workflow
+    oid = re.search(r"BK-\d{4}", msg).group()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+>>> print(agent(q3))
+Yes, 3 copies of Bread Every Day are in stock.
+>>> TRACE
+['model', 'check_stock', 'model']
+===== count
+>>> for q in (q1, q2, q3):
+    _ = agent(q); print(steps())
+
+{'model_calls': 2, 'tool_calls': 1}
+{'model_calls': 4, 'tool_calls': 3}
+{'model_calls': 2, 'tool_calls': 1}
+===== guard
+>>> print(agent(q2, max_steps=2))
+Stopped: step limit reached.
+>>> steps()
+{'model_calls': 2, 'tool_calls': 2}

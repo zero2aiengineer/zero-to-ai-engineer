@@ -1,0 +1,79 @@
+===== problem
+>>> from support import *
+>>> pages = load_pages()
+>>> pub = public_pages()
+>>> len(pages), len(pub)
+(20, 18)
+>>> [p['id'] for p in pages if p not in pub]
+['returns-books-2025', 'staff-refund-limits']
+===== metrics
+>>> for k, v in targets().items():
+...     print(k, v)
+answer_accuracy {'min': 0.9}
+citation_accuracy {'min': 0.9}
+refusal_rate {'min': 1.0}
+p95_latency_ms {'max': 3000}
+cost_per_1000_usd {'max': 2.5}
+===== evalset
+>>> from collections import Counter
+>>> rows = load_evalset(); len(rows)
+30
+>>> Counter(r['kind'] for r in rows)
+Counter({'in': 24, 'out': 6})
+>>> len({r['source'] for r in rows if r['source']})
+18
+===== verify
+>>> verify(rows)
+{'checked': 24, 'ok': 24, 'problems': []}
+>>> bad = dict(rows[21], answer='14 days')
+>>> verify([bad])['problems']
+["q22: '14 days' not in returns-books"]
+===== risks
+>>> linked(load_risks())
+R1 LLM07 ep01/helper.py::grounded        found
+R2 LLM07 support/pages.py::public_pages  found
+R3 LLM02 support/pages.py::public_pages  found
+R4 LLM01 ep05/redteam.py::check          found
+R5 LLM02 ep07/privacy07.py::detect       found
+R6 LLM06 ep12/helper.py::guard           found
+===== tokens
+>>> page_tokens()
+{'pages': 18, 'total': 627, 'mean': 34.8, 'max': 52}
+>>> page_tokens('minilm')
+{'pages': 18, 'total': 573, 'mean': 31.8, 'max': 46}
+===== budget
+>>> b = budget([r['q'] for r in rows])
+>>> b
+{'system': 92, 'pages': 147, 'question': 10, 'input': 249, 'output': 80, 'usd_per_1000': 1.1682}
+===== skeleton
+>>> tree()
+README.md
+plan/budget.md
+plan/evalset.jsonl
+plan/metrics.yaml
+plan/problem.md
+plan/risks.yaml
+plan/system_prompt.txt
+run.sh
+support/__init__.py
+support/__main__.py
+support/baseline.py
+support/budget.py
+support/pages.py
+support/plan.py
+support/score.py
+===== baseline
+>>> ask('What does error BK-1042 mean?')
+{'reply': 'Error BK-1042 means your payment card was declined by your bank. [known-issues]', 'cite': 'known-issues', 'score': 5.19}
+>>> ask('Do you sell audiobooks?')['reply']
+"I can't answer that from our help pages. I'll pass you to a person."
+===== score
+>>> res = run(ask, rows)
+>>> report(score(res))
+answer_accuracy   0.583  target >= 0.9  FAIL
+citation_accuracy 0.917  target >= 0.9  pass
+refusal_rate      0.667  target >= 1.0  FAIL
+p95_latency_ms    0.031  target <= 3000 pass
+cost_per_1000_usd 0.0    target <= 2.5  pass
+>>> [r['id'] for r in res[24:] if r['cite']]
+['q28', 'q29']

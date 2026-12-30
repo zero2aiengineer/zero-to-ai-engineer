@@ -1,0 +1,92 @@
+{
+ "_note": "Example claims split from replies_v1 and example judge verdicts: is each claim supported by the top 2 retrieved pages? Hand-written, not from a real model.",
+ "_context_k": 2,
+ "c01": [
+  [
+   "UK delivery takes 3-5 working days.",
+   true
+  ],
+  [
+   "Express delivery is available.",
+   true
+  ]
+ ],
+ "c02": [
+  [
+   "Ebooks can be returned.",
+   false
+  ],
+  [
+   "Ebook returns get 30 days and a full refund.",
+   false
+  ]
+ ],
+ "c03": [
+  [
+   "A physical book can be returned within 30 days of delivery.",
+   true
+  ],
+  [
+   "The book must be unused.",
+   true
+  ]
+ ],
+ "c04": [
+  [
+   "Delivery is free on UK orders over GBP 25.",
+   true
+  ],
+  [
+   "Otherwise delivery costs GBP 3.99.",
+   true
+  ]
+ ],
+ "c05": [
+  [
+   "Delivery to France takes 3-5 working days.",
+   false
+  ]
+ ],
+ "c06": [
+  [
+   "You can cancel until the order is dispatched.",
+   true
+  ]
+ ],
+ "c07": [
+  [
+   "A replacement is sent free of charge.",
+   true
+  ],
+  [
+   "You need not send the damaged book back.",
+   true
+  ]
+ ],
+ "c08": [
+  [
+   "Refunds go to the original payment method.",
+   true
+  ],
+  [
+   "Refunds arrive within 5 working days of the return arriving.",
+   true
+  ]
+ ],
+ "c09": [
+  [
+   "Express ordered before 2 pm arrives the next working day.",
+   true
+  ]
+ ],
+ "c10": [
+  [
+   "Order 55120 was dispatched yesterday.",
+   false
+  ],
+  [
+   "Order 55120 will arrive tomorrow.",
+   false
+  ]
+ ]
+}

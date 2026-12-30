@@ -1,0 +1,287 @@
+{
+ "note": "Made-up data. Large model = local stub with hand-written example replies. Timings local, one machine.",
+ "new_set": {
+  "messages": 42,
+  "labels": {
+   "orders": 8,
+   "returns": 7,
+   "delivery": 6,
+   "stock": 7,
+   "account": 7,
+   "other": 7
+  },
+  "styles": {
+   "formal": 6,
+   "textspeak": 11,
+   "story": 7,
+   "polite": 9,
+   "fragment": 9
+  },
+  "overlap": {
+   "train": 0,
+   "test": 0,
+   "hard": 0,
+   "slice": 0
+  },
+  "sha256_12": "f4fa96ee4f66"
+ },
+ "large_only": {
+  "test": {
+   "right": 45,
+   "n": 47,
+   "invalid": 0
+  },
+  "hard": {
+   "right": 38,
+   "n": 42,
+   "invalid": 0
+  },
+  "new": {
+   "right": 39,
+   "n": 42,
+   "invalid": 0
+  }
+ },
+ "v1": {
+  "version": "v1",
+  "threshold": 0.87,
+  "test": {
+   "right": 47,
+   "n": 47,
+   "small": 40,
+   "large": 7,
+   "human": 0,
+   "fallback": 0.149,
+   "invalid": 0,
+   "small_right": 40
+  },
+  "hard": {
+   "right": 37,
+   "n": 42,
+   "small": 26,
+   "large": 16,
+   "human": 0,
+   "fallback": 0.381,
+   "invalid": 0,
+   "small_right": 23
+  },
+  "new": {
+   "right": 37,
+   "n": 42,
+   "small": 33,
+   "large": 9,
+   "human": 0,
+   "fallback": 0.214,
+   "invalid": 0,
+   "small_right": 30,
+   "by_style": {
+    "formal": "6/6",
+    "textspeak": "11/11",
+    "story": "6/7",
+    "polite": "6/9",
+    "fragment": "8/9"
+   }
+  },
+  "latency_ms": {
+   "small": {
+    "n": 495,
+    "p50": 2.25,
+    "p95": 3.52
+   },
+   "fallback": {
+    "n": 160,
+    "p50": 5.38,
+    "p95": 8.3
+   }
+  },
+  "cost": {
+   "large_only": 376.49,
+   "small_fallback": 190.07,
+   "share": 0.505,
+   "fallback": 0.214
+  }
+ },
+ "v2": {
+  "version": "v2",
+  "threshold": 0.87,
+  "test": {
+   "right": 47,
+   "n": 47,
+   "small": 42,
+   "large": 5,
+   "human": 0,
+   "fallback": 0.106,
+   "invalid": 0,
+   "small_right": 42
+  },
+  "hard": {
+   "right": 40,
+   "n": 42,
+   "small": 31,
+   "large": 11,
+   "human": 0,
+   "fallback": 0.262,
+   "invalid": 0,
+   "small_right": 30
+  },
+  "new": {
+   "right": 40,
+   "n": 42,
+   "small": 33,
+   "large": 9,
+   "human": 0,
+   "fallback": 0.214,
+   "invalid": 0,
+   "small_right": 32,
+   "by_style": {
+    "formal": "6/6",
+    "textspeak": "11/11",
+    "story": "7/7",
+    "polite": "7/9",
+    "fragment": "9/9"
+   }
+  },
+  "latency_ms": {
+   "small": {
+    "n": 530,
+    "p50": 1.88,
+    "p95": 5.24
+   },
+   "fallback": {
+    "n": 125,
+    "p50": 3.64,
+    "p95": 6.71
+   }
+  },
+  "cost": {
+   "large_only": 376.49,
+   "small_fallback": 190.07,
+   "share": 0.505,
+   "fallback": 0.214
+  }
+ },
+ "attempt": {
+  "slice": 36,
+  "invalid": 0,
+  "disagree": 2,
+  "training": 168,
+  "oof_agree": 146,
+  "threshold": {
+   "th": 0.87,
+   "fallback": 33,
+   "share": 0.196,
+   "agree": 0.919
+  },
+  "met_0.95": false
+ },
+ "drift": {
+  "v1": {
+   "table": [
+    [
+     45,
+     22,
+     18,
+     37,
+     5,
+     5
+    ],
+    [
+     9,
+     6,
+     8,
+     8,
+     5,
+     6
+    ]
+   ],
+   "chi2": 12.6,
+   "dof": 5,
+   "p": 0.028,
+   "cells_expected_under_5": 2,
+   "low_train": 0.197,
+   "low_new": 0.214,
+   "median_train": 0.991,
+   "median_new": 0.978,
+   "ks_p": 0.055,
+   "alerts": [
+    "low confidence"
+   ]
+  },
+  "v2": {
+   "table": [
+    [
+     53,
+     27,
+     23,
+     43,
+     11,
+     11
+    ],
+    [
+     9,
+     6,
+     6,
+     8,
+     7,
+     6
+    ]
+   ],
+   "chi2": 8.3,
+   "dof": 5,
+   "p": 0.14,
+   "cells_expected_under_5": 2,
+   "low_train": 0.196,
+   "low_new": 0.214,
+   "median_train": 0.993,
+   "median_new": 0.986,
+   "ks_p": 0.48,
+   "alerts": [
+    "low confidence"
+   ]
+  }
+ },
+ "rollback_drill": {
+  "right": 39,
+  "n": 42,
+  "small": 0,
+  "large": 42,
+  "human": 0,
+  "fallback": 1.0,
+  "invalid": 0,
+  "small_right": 0,
+  "by_style": {
+   "formal": "6/6",
+   "textspeak": "11/11",
+   "story": "5/7",
+   "polite": "8/9",
+   "fragment": "9/9"
+  }
+ },
+ "risks": {
+  "R1": {
+   "disagree": 8,
+   "of": 168
+  },
+  "R2": {
+   "alerts": [
+    "low confidence"
+   ]
+  },
+  "R3": {
+   "all-MiniLM-L6-v2": "apache-2.0",
+   "read_from": "card"
+  },
+  "R4": {
+   "texts": 210,
+   "hits": 0,
+   "types": []
+  },
+  "R5": {
+   "problems": []
+  },
+  "R6": {
+   "label": "other",
+   "routed_by": "human"
+  }
+ }
+}

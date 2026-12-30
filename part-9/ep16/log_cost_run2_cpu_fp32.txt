@@ -1,0 +1,10 @@
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  28%|██▊       | 82/290 [00:00<00:00, 809.47it/s]
+Loading weights:  57%|█████▋    | 165/290 [00:00<00:00, 799.43it/s]
+Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 840.49it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 853.57it/s]
+
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 272/272 [00:00<00:00, 7085.19it/s]
+{"device": "cpu", "dtype": "fp32", "threads": 8, "draft_1": 10.87, "target_1": 19.89, "target_2": 54.08, "target_3": 57.02, "target_5": 57.35, "target_9": 52.68, "target_21": 56.02, "c": 0.55}

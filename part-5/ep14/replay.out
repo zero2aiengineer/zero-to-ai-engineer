@@ -1,0 +1,59 @@
+## stakes
+>>> old_first = "ABBAAABABA"
+>>> new_first = "AAAAABAAAA"
+>>> old_first.count("A")
+6
+>>> new_first.count("A")
+9
+## pairwise
+>>> import json
+>>> pairs = json.load(open("pairs_ep14.json"))
+>>> def pair_prompt(q, first, second):
+...     return (f"Question: {q}\n"
+...             f"Reply A: {first}\n"
+...             f"Reply B: {second}\n"
+...             "Which reply helps the customer more?"
+...             " Answer A, B or tie.")
+... 
+>>> q = "How long does UK delivery take?"
+>>> c = pairs["c01"]
+>>> p = pair_prompt(q, c["old"], c["new"])
+>>> p.splitlines()[1]
+'Reply A: UK delivery takes 3-5 working days.'
+## position
+>>> sum(x != y for x, y
+...     in zip(old_first, new_first))
+5
+## swap
+>>> def winner(old_first, new_first):
+...     a = {"A": "old", "B": "new"}[old_first]
+...     b = {"A": "new", "B": "old"}[new_first]
+...     return a if a == b else "tie"
+... 
+>>> winner("B", "A")
+'new'
+>>> winner("A", "A")
+'tie'
+## winrate
+>>> from collections import Counter
+>>> res = [winner(x, y) for x, y in
+...        zip(old_first, new_first)]
+>>> Counter(res)
+Counter({'tie': 5, 'new': 4, 'old': 1})
+>>> won, lost = res.count("new"), res.count("old")
+>>> won / (won + lost)
+0.8
+## padded
+>>> plain = pairs["c09"]["new"]
+>>> padded = pairs["c09_padded"]
+>>> len(plain.split()), len(padded.split())
+(15, 38)
+>>> def too_long(win, lose):
+...     a, b = len(win.split()), len(lose.split())
+...     return a > 1.5 * b
+... 
+>>> too_long(padded, plain)
+True
+>>> c01 = pairs["c01"]
+>>> too_long(c01["new"], c01["old"])
+True

@@ -1,0 +1,570 @@
+{
+ "label": "example replies, hand-written; no model wrote these",
+ "planted": {
+  "r18.png": "total 60.96 read as 60.36",
+  "r21.png": "total 42.48 read as 42.18",
+  "r22.png": "05/11/2026 read month-first",
+  "r24.png": "order BK-1117 read as BK-1177",
+  "r26.png": "Night Trains read as Night Trams",
+  "r27.png": "line 14.99 read as 4.99",
+  "r29.png": "year 2026 read as 2028",
+  "r30.jpg": "York read as Cork"
+ },
+ "replies": {
+  "r01.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-11-20",
+   "order_id": "BK-1001",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "qty": 1,
+     "line_gbp": 9.99
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 13.98
+  },
+  "r02.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-12-01",
+   "order_id": "BK-1002",
+   "items": [
+    {
+     "title": "Learning Python Slowly",
+     "qty": 1,
+     "line_gbp": 6.49
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 6.49
+  },
+  "r03.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-12-14",
+   "order_id": "BK-1003",
+   "items": [
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 31.99
+  },
+  "r04.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-12-22",
+   "order_id": "BK-1004",
+   "items": [
+    {
+     "title": "Bread Every Day",
+     "qty": 2,
+     "line_gbp": 25.0
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 25.0
+  },
+  "r05.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-10-30",
+   "order_id": "BK-1005",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 12.98
+  },
+  "r06.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-12-02",
+   "order_id": "BK-1006",
+   "items": [
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 38.98
+  },
+  "r07.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-12-10",
+   "order_id": "BK-1007",
+   "items": [
+    {
+     "title": "The Long Tide (pre-order)",
+     "qty": 1,
+     "line_gbp": 19.99
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 19.99
+  },
+  "r08.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-10-02",
+   "order_id": "BK-1101",
+   "items": [
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 38.98
+  },
+  "r09.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-10-01",
+   "order_id": "BK-1102",
+   "items": [
+    {
+     "title": "Night Trains",
+     "qty": 2,
+     "line_gbp": 21.98
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 39.98
+  },
+  "r10.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-12-13",
+   "order_id": "BK-1103",
+   "items": [
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    },
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 43.99
+  },
+  "r11.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-10-03",
+   "order_id": "BK-1104",
+   "items": [
+    {
+     "title": "Atlas of Rain",
+     "qty": 2,
+     "line_gbp": 36.0
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 39.99
+  },
+  "r12.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-12-09",
+   "order_id": "BK-1105",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 2,
+     "line_gbp": 17.98
+    },
+    {
+     "title": "The Quiet Garden",
+     "qty": 1,
+     "line_gbp": 9.99
+    },
+    {
+     "title": "Python for Gardeners",
+     "qty": 2,
+     "line_gbp": 29.98
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 61.94
+  },
+  "r13.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-11-23",
+   "order_id": "BK-1106",
+   "items": [
+    {
+     "title": "Bread Every Day",
+     "qty": 1,
+     "line_gbp": 12.5
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    },
+    {
+     "title": "The Quiet Garden",
+     "qty": 2,
+     "line_gbp": 19.98
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 50.48
+  },
+  "r14.jpg": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-11-03",
+   "order_id": "BK-1107",
+   "items": [
+    {
+     "title": "The Long Tide",
+     "qty": 1,
+     "line_gbp": 19.99
+    },
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 34.97
+  },
+  "r15.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-10-31",
+   "order_id": "BK-1108",
+   "items": [
+    {
+     "title": "The Long Tide",
+     "qty": 1,
+     "line_gbp": 19.99
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 47.98
+  },
+  "r16.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-11-25",
+   "order_id": "BK-1109",
+   "items": [
+    {
+     "title": "Atlas of Rain",
+     "qty": 1,
+     "line_gbp": 18.0
+    },
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 38.98
+  },
+  "r17.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-12-17",
+   "order_id": "BK-1110",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "qty": 2,
+     "line_gbp": 19.98
+    },
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    },
+    {
+     "title": "Atlas of Rain",
+     "qty": 2,
+     "line_gbp": 36.0
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 81.97
+  },
+  "r18.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-12-03",
+   "order_id": "BK-1111",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    },
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    },
+    {
+     "title": "The Quiet Garden",
+     "qty": 2,
+     "line_gbp": 19.98
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 60.36
+  },
+  "r19.jpg": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-11-28",
+   "order_id": "BK-1112",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "qty": 1,
+     "line_gbp": 9.99
+    },
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    },
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 39.96
+  },
+  "r20.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-10-25",
+   "order_id": "BK-1113",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 2,
+     "line_gbp": 17.98
+    },
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 43.97
+  },
+  "r21.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-10-06",
+   "order_id": "BK-1114",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "qty": 1,
+     "line_gbp": 9.99
+    },
+    {
+     "title": "Bread Every Day",
+     "qty": 1,
+     "line_gbp": 12.5
+    },
+    {
+     "title": "The Long Tide",
+     "qty": 1,
+     "line_gbp": 19.99
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 42.18
+  },
+  "r22.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-05-11",
+   "order_id": "BK-1115",
+   "items": [
+    {
+     "title": "Maps of the Sea",
+     "qty": 1,
+     "line_gbp": 22.0
+    },
+    {
+     "title": "Bread Every Day",
+     "qty": 1,
+     "line_gbp": 12.5
+    },
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 45.49
+  },
+  "r23.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-11-15",
+   "order_id": "BK-1116",
+   "items": [
+    {
+     "title": "Python for Gardeners",
+     "qty": 2,
+     "line_gbp": 29.98
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 29.98
+  },
+  "r24.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-11-12",
+   "order_id": "BK-1177",
+   "items": [
+    {
+     "title": "Bread Every Day",
+     "qty": 1,
+     "line_gbp": 12.5
+    },
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 31.48
+  },
+  "r25.jpg": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2026-10-01",
+   "order_id": "BK-1118",
+   "items": [
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 14.98
+  },
+  "r26.png": {
+   "merchant": "MADE-UP BOOKS, YORK",
+   "date": "2026-10-31",
+   "order_id": "BK-1119",
+   "items": [
+    {
+     "title": "Night Trams",
+     "qty": 2,
+     "line_gbp": 21.98
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 25.97
+  },
+  "r27.png": {
+   "merchant": "Made-Up Books, Bath",
+   "date": "2026-11-25",
+   "order_id": "BK-1120",
+   "items": [
+    {
+     "title": "Python for Gardeners",
+     "qty": 1,
+     "line_gbp": 4.99
+    },
+    {
+     "title": "The Quiet Garden",
+     "qty": 1,
+     "line_gbp": 9.99
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 34.97
+  },
+  "r28.png": {
+   "merchant": "MADE-UP BOOKS ONLINE",
+   "date": "2026-11-19",
+   "order_id": "BK-1121",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    },
+    {
+     "title": "Night Trains",
+     "qty": 1,
+     "line_gbp": 10.99
+    }
+   ],
+   "postage_gbp": 0.0,
+   "total_gbp": 19.98
+  },
+  "r29.png": {
+   "merchant": "Made-Up Books, Leeds",
+   "date": "2028-10-10",
+   "order_id": "BK-1122",
+   "items": [
+    {
+     "title": "Bread Every Day",
+     "qty": 1,
+     "line_gbp": 12.5
+    }
+   ],
+   "postage_gbp": 3.99,
+   "total_gbp": 16.49
+  },
+  "r30.jpg": {
+   "merchant": "MADE-UP BOOKS, CORK",
+   "date": "2026-11-04",
+   "order_id": "BK-1123",
+   "items": [
+    {
+     "title": "Small Engines",
+     "qty": 1,
+     "line_gbp": 8.99
+    },
+    {
+     "title": "The Long Tide",
+     "qty": 1,
+     "line_gbp": 19.99
+    },
+    {
+     "title": "Python for Gardeners",
+     "qty": 1,
+     "line_gbp": 14.99
+    }
+   ],
+   "postage_gbp": 9.99,
+   "total_gbp": 53.96
+  }
+ }
+}

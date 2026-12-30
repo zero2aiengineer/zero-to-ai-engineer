@@ -1,0 +1,11 @@
+>>> from cost18 import *
+>>> rent(1_000), rent(10_000_000)
+(109.5, 109.5)
+>>> f'{busy(10_000_000):.1%}'
+'1.0%'
+>>> api(10_000_000) / api(100_000)
+100.0
+>>> round(rent(1) / api_per_msg())
+270370
+>>> round(MACHINE / MONTHS, 2)
+55.56

@@ -1,0 +1,54 @@
+## cases
+>>> import json
+>>> cases = [json.loads(line)
+...          for line in open("cases.jsonl")]
+>>> len(cases)
+10
+>>> cases[1]["question"]
+'Can I return an ebook?'
+>>> cases[1]["must_include"]
+'cannot be returned'
+## replies
+>>> replies = json.load(open("replies_v1.json"))
+>>> replies["c05"]
+'Delivery to France takes 3-5 working days.'
+>>> replies["_note"]
+'Example replies, hand-written for teaching. Not output from a real model.'
+## inop
+>>> "30 days" in "within 30 days of delivery"
+True
+>>> "30 days" in "within a month"
+False
+>>> "30 days" in "within 30 Days"
+False
+## passes
+>>> def passes(case, reply):
+...     return case["must_include"] in reply
+... 
+>>> passes(cases[0], replies["c01"])
+True
+>>> passes(cases[1], replies["c02"])
+False
+## rate
+>>> failed = [c["id"] for c in cases
+...           if not passes(c, replies[c["id"]])]
+>>> passed = len(cases) - len(failed)
+>>> passed, len(cases)
+(7, 10)
+>>> print(f"pass rate: {passed}/{len(cases)}"
+...       f" = {passed / len(cases):.0%}")
+pass rate: 7/10 = 70%
+## failed
+>>> print("failed:", failed)
+failed: ['c02', 'c05', 'c10']
+>>> replies["c05"]
+'Delivery to France takes 3-5 working days.'
+>>> replies["c10"]
+'Your order 55120 was dispatched yesterday and will arrive tomorrow.'
+## limits
+>>> ok = "Sorry, ebooks can't be returned."
+>>> passes(cases[1], ok)
+False
+>>> bad = "Ebooks cannot be returned? Not true!"
+>>> passes(cases[1], bad)
+True

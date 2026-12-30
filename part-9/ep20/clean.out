@@ -1,0 +1,7 @@
+rows 600 exact unique 313 after normalising 180
+templates 48
+train 133 test 47 templates in both 0
+hard 42  seen in train or test: texts 0, templates 0
+train orders 43 returns 24 delivery 16 stock 37 account 7 other 6
+test orders 13 returns 13 delivery 6 stock 12 account 1 other 2
+hard orders 7 returns 7 delivery 7 stock 7 account 7 other 7

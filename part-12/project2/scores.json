@@ -1,0 +1,78 @@
+{
+ "field_accuracy": {
+  "all": 0.981,
+  "text": 1.0,
+  "scan": 0.953
+ },
+ "field_accuracy_by_route": {
+  "rules": 0.996,
+  "model": 0.948
+ },
+ "fields_right": "314/320",
+ "routes": {
+  "pypdf": 22,
+  "tesseract": 3,
+  "text model": 2,
+  "vision": 3,
+  "vision model": 10
+ },
+ "accepted": 29,
+ "reviewed": 11,
+ "review_rate": 0.275,
+ "accepted_but_wrong": 0,
+ "accepted_but_wrong_files": [],
+ "planted_caught": 7,
+ "planted_total": 7,
+ "model_calls_ok": 12,
+ "http_requests": 21,
+ "retries": 8,
+ "gave_up": [
+  "inv21.pdf"
+ ],
+ "usd_total": 0.087106,
+ "usd_per_doc": 0.002178,
+ "usd_per_model_call": 0.007259,
+ "median_ms": {
+  "text": 1.2,
+  "scan": 668.8
+ },
+ "wall_s": 4.78,
+ "docs_per_minute": 502.3,
+ "targets": {
+  "field_accuracy": [
+   0.981,
+   ">= 0.97",
+   true
+  ],
+  "scan_accuracy": [
+   0.953,
+   ">= 0.95",
+   true
+  ],
+  "accepted_but_wrong": [
+   0,
+   "<= 0",
+   true
+  ],
+  "planted_caught": [
+   7,
+   ">= 7",
+   true
+  ],
+  "review_rate": [
+   0.275,
+   "<= 0.25",
+   false
+  ],
+  "usd_per_doc": [
+   0.002178,
+   "<= 0.01",
+   true
+  ],
+  "docs_per_minute": [
+   502.3,
+   ">= 6",
+   true
+  ]
+ }
+}

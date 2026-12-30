@@ -1,0 +1,96 @@
+===== personal
+>>> from gdpr08 import *
+>>> shop = Shop()
+>>> shop.counts('C001')
+{'customers': 1, 'orders': 2, 'chats': 3, 'logs': 6, 'tuning': 3}
+>>> shop.mine('C001')['logs'][3]['detail']
+'My ebook BK-1002 will not open. Email me at sam@example.com'
+===== principles
+>>> FEAT['logs']['purpose']
+'find and fix faults'
+>>> FEAT['logs']['keep']
+'logs: 30 days'
+>>> FEAT['logs']['data']
+['customer id', 'chat text']
+===== basis
+>>> ropa()
+feature     lawful basis (example)
+answers     6(1)(b) contract
+orders      6(1)(b) contract
+refunds     6(1)(b) contract
+router      6(1)(f) legitimate interests
+logs        6(1)(f) legitimate interests
+tuning      6(1)(f) legitimate interests
+picks       6(1)(a) consent
+autodecline 6(1)(f) legitimate interests
+===== informed
+>>> notice('tuning')
+purpose: improve the router
+basis:   6(1)(f) legitimate interests (example)
+kept:    tuning set: until erased
+shared:  nobody
+AI:      yes: reuses past chats to tune the router
+===== access
+>>> x = sar(Shop(), 'C001', 'sar_C001.json')
+>>> x['processing']
+True
+>>> d = x['personal_data']
+>>> {k: len(d[k]) for k in d}
+{'customers': 1, 'orders': 2, 'chats': 3, 'logs': 6, 'tuning': 3}
+>>> list(x['information'])
+['purposes', 'categories', 'recipients', 'retention', 'rights', 'source', 'automated_decisions']
+>>> pathlib.Path('sar_C001.json').stat().st_size
+4591
+===== export
+>>> d['chats'][2]['turns'][0]['text']
+'I sent a book to my friend [another person] ([another person]). Did it arrive?'
+>>> x['information']['retention']
+['chats: 90 days', 'logs: 30 days', 'orders: 6 years', 'tuning set: until erased']
+>>> x['information']['automated_decisions']
+'none with legal or similar effect'
+===== erase
+>>> shop = Shop()
+>>> r = erase(shop, 'C001')
+>>> r['deleted']
+{'customers': 1, 'chats': 3, 'logs': 6, 'tuning': 3}
+>>> r['kept']
+{'orders': (2, 'Art. 17(3)(b): legal obligation (example: accounts)')}
+===== verify
+>>> shop.counts('C001')
+{'customers': 0, 'orders': 0, 'chats': 0, 'logs': 0, 'tuning': 0}
+>>> leftovers(shop, 'C001')
+{}
+>>> sar(shop, 'C001')['processing']
+False
+>>> [t['customer'] for t in shop.load('tuning')]
+['C002', 'C003', 'C004']
+===== adm
+>>> art22(FEAT['refunds'])
+'no: a person takes part in each one'
+>>> art22(FEAT['picks'])
+'no: not a significant decision'
+>>> for s in art22(FEAT['autodecline']):
+...     print('-', s)
+- tell them about the decision
+- let them make representations
+- human intervention on request
+- let them contest it
+===== dpia
+>>> screening()
+answers     consider; record why
+orders      no flag; record why
+refunds     consider; record why
+router      consider; record why
+logs        no flag; record why
+tuning      consider; record why
+picks       DPIA required
+autodecline DPIA required
+>>> screen(FEAT['autodecline'])[1]
+['denial of service']
+>>> screen(FEAT['picks'])[1]
+['innovative technology', 'evaluation or scoring']
+===== aiguide
+>>> Counter(screen(f)[0] for f in FEATURES)
+Counter({'consider; record why': 4, 'no flag; record why': 2, 'DPIA required': 2})
+>>> [f['id'] for f in FEATURES if f['ai']]
+['answers', 'refunds', 'router', 'tuning', 'picks', 'autodecline']

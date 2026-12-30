@@ -1,0 +1,283 @@
+{
+ "wall_s": 3.9338926250347868,
+ "catalogue_check": true,
+ "rules": "v1",
+ "ocr": "vision",
+ "stub_delay_s": 0.0,
+ "workers": 4,
+ "stub_log": [
+  {
+   "id": "req_stub001",
+   "file": "h01.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub002",
+   "file": "h02.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub003",
+   "file": "h05.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub004",
+   "file": "h08.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub005",
+   "file": "h09.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub006",
+   "file": "h15.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub007",
+   "file": "h16.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub008",
+   "file": "h11.pdf",
+   "try": 1,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub009",
+   "file": "h10.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub010",
+   "file": "h12.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub011",
+   "file": "h11.pdf",
+   "try": 2,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub012",
+   "file": "h17.pdf",
+   "try": 1,
+   "answer": "429",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub013",
+   "file": "h21.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub014",
+   "file": "h23.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub015",
+   "file": "h27.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub016",
+   "file": "h22.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub017",
+   "file": "h30.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub018",
+   "file": "h11.pdf",
+   "try": 3,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub019",
+   "file": "h29.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub020",
+   "file": "h17.pdf",
+   "try": 2,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub021",
+   "file": "h11.pdf",
+   "try": 4,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  }
+ ]
+}

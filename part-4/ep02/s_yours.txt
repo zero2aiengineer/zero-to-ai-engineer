@@ -1,0 +1,3 @@
+from pantry import *
+chat = [{"role": "user", "content": PANTRY}, {"role": "assistant", "content": "Got it. Ask me anything."}, {"role": "user", "content": "And milk?"}]
+send(chat).content[0].text

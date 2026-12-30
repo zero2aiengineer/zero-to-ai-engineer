@@ -1,0 +1,9 @@
+# Fallback design: the small model answers when it is sure; otherwise the large model does (today's path).
+confidence: top softmax probability           # as in Part 9 #20
+threshold:
+  pick_on: out-of-fold predictions on the training set, grouped by template   # never on test or hard
+  rule: lowest threshold whose answered accuracy is at least 0.95
+if_low_confidence: call the large model (plan/system_prompt.txt, same request as today)
+if_large_model_fails: label "other" and add to the human queue     # timeout, error or a reply that is not one of six labels
+log: [text_hash, small_label, confidence, routed_by, large_label]  # no raw text in logs (Part 11 #7)
+alarm: fallback rate over 0.20 for a day → a person looks (drift, Production #22)

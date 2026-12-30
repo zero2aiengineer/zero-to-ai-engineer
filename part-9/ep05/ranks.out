@@ -1,0 +1,16 @@
+rank 1
+trainable params: 11,526 || all params: 22,727,052 || trainable%: 0.0507
+losses 1.729 0.106 seconds 5.7
+acc 0.979
+rank 4
+trainable params: 39,174 || all params: 22,754,700 || trainable%: 0.1722
+losses 1.724 0.039 seconds 5.6
+acc 1.0
+rank 8
+trainable params: 76,038 || all params: 22,791,564 || trainable%: 0.3336
+losses 1.718 0.027 seconds 6.1
+acc 0.979
+rank 16
+trainable params: 149,766 || all params: 22,865,292 || trainable%: 0.6550
+losses 1.707 0.019 seconds 5.8
+acc 1.0

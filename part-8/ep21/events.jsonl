@@ -1,0 +1,4 @@
+{"ts": "2026-12-25T09:24:25.841", "event": "alias", "old": "v6", "new": "v7", "by": "release bot"}
+{"ts": "2026-12-25T09:24:28.164", "event": "alert", "name": "refund_promise", "bad": 4, "window": 50}
+{"ts": "2026-12-25T09:24:28.174", "event": "alias", "old": "v7", "new": "v6", "by": "on-call"}
+{"ts": "2026-12-25T09:24:32.786", "event": "resolved", "name": "refund_promise", "bad": 1, "window": 50}

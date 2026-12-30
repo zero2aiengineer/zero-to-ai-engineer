@@ -1,0 +1,10 @@
+{"id": "c01", "label": "pass"}
+{"id": "c02", "label": "fail", "why": "ebook rule"}
+{"id": "c03", "label": "pass"}
+{"id": "c04", "label": "pass"}
+{"id": "c05", "label": "fail", "why": "France 7-14"}
+{"id": "c06", "label": "pass"}
+{"id": "c07", "label": "pass"}
+{"id": "c08", "label": "pass"}
+{"id": "c09", "label": "pass"}
+{"id": "c10", "label": "fail", "why": "invented"}

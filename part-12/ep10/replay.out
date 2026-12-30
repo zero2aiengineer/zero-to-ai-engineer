@@ -1,0 +1,82 @@
+===== problem
+>>> from distil import *
+>>> r = request('Has BK-1004 shipped yet?')
+>>> list(r)
+['model', 'max_tokens', 'system', 'messages']
+>>> m = r['messages'][0]['content']
+>>> count(r['system']), count(m)
+(308, 11)
+===== targets
+>>> targets()
+test_accuracy    min_vs_large       -0.05
+hard_accuracy    min_vs_large       -0.05
+invalid_labels   max                0
+p95_latency_ms   max                50
+monthly_cost     max_share_of_today 0.5
+fallback_rate    max                0.2
+===== split
+>>> d = data_summary()
+>>> d['rows'], d['exact_unique'], d['normalised']
+(600, 313, 180)
+>>> d['templates'], d['train'], d['test'], d['hard']
+(48, 133, 47, 42)
+>>> d['templates_in_both'], d['hard_seen']
+(0, 0)
+===== labels
+>>> srv, base = stub.start()
+>>> r = teacher.route('Do you ship to Spain?', base)
+>>> r['reply']
+'{"label": "delivery"}'
+>>> res = run_all(base)
+>>> teacher_vs_labels(res)
+{'train': 133, 'disagree': 7, 'invalid': 1, 'share': 0.053}
+===== mistakes
+>>> for t, g, p in wrong(res, 'train')[:4]:
+...     print(t[:27], g, '→', p)
+Has BK-1004 shipped yet? orders → None
+How do I update my address? account → delivery
+Do I pay for return postage returns → delivery
+Can you recommend a book fo other → stock
+>>> parse('{"label": "shipping"}') is None
+True
+===== models
+>>> rows = candidates()
+          base    train   weights dtype licence
+A   22,713,216    2,310   90.9 MB f32   apache-2.0
+B  134,515,008  464,256  269.0 MB bf16  apache-2.0
+===== fallback
+>>> check_fallback()
+[]
+>>> bad = load('fallback.yaml')
+>>> bad['threshold']['pick_on'] = 'the hard set'
+>>> check_fallback(bad)
+['threshold picked on a test set']
+===== risks
+>>> linked()
+R1 baseline.py::teacher_vs_labels    found
+R2 drift.py::chi2                    found
+R3 copyright11.py::check_models      found
+R4 privacy07.py::detect              found
+R5 plan.py::check_fallback           found
+R6 plan.py::check_fallback           found
+===== baseline
+>>> acc = accuracy(res)
+set      right    acc  invalid
+train  126/133  0.947        1
+test    45/47   0.957        0
+hard    38/42   0.905        0
+>>> for t, g, p in wrong(res, 'hard'):
+...     print(t[:27], g, '→', p)
+Can you tell me when my boo orders → delivery
+Could you cancel BK-1050 be orders → returns
+Please send receipts to my  account → orders
+Do you take payment by bank other → account
+===== bill
+>>> tok = tokens(res)
+222 calls  input mean 318.6  max 329
+output mean 6.0  max 14  (estimate)
+>>> bill(tok['in_mean'], tok['out_mean'])
+per message  USD 0.000627  (made-up prices)
+today        USD 376.49 a month for 600,000
+plan         USD 109.50 server + 20% fallback
+           = USD 184.80 a month (49% of today)

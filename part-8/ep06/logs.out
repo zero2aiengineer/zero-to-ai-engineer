@@ -1,0 +1,3 @@
+$ tail -2 guard.log
+{"rid": "req_0012", "gate": "none", "check": "passed", "model_calls": 9}
+{"rid": "req_0013", "gate": "output", "check": "promise", "model_calls": 10}

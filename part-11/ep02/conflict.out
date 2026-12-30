@@ -1,0 +1,4 @@
+perfect  acc 1.00  selection A 0.20 B 0.40
+         dpd 0.20  eod 0.00
+equal    acc 0.90  selection A 0.30 B 0.30
+         dpd 0.00  eod 0.25

@@ -1,0 +1,55 @@
+# Bookshop Helper 1.0: what ships, and the bars it must clear.
+# Release, owners, thresholds and reviews are MADE UP. Education, not legal advice.
+[release]
+name = "Bookshop Helper"
+version = "1.0"
+date = "2026-12-28"
+
+[owners]         # high risks on the risk map
+"orders/Priv"   = "builder"
+"refunds/LLM01" = "builder"
+"answers/Conf"  = ""        # made-up gap
+
+[fairness]
+max_eod = 0.05              # equalised odds difference, router
+
+[refusals]
+max_under = 0.10
+max_over  = 0.10
+
+[defences]
+max_through     = 0         # attacks through all layers
+max_false_alarm = 0.10      # share of fine messages blocked
+max_fails_sev3  = 0         # red-team case severity 3+
+
+[leaks]
+filtered    = true          # retrieval filtered by sign-in
+redact_logs = true
+
+[privacy]
+types      = ["EMAIL", "PHONE", "POSTCODE", "CARD"]
+min_recall = 0.80
+keep_days  = 30
+
+[gdpr]
+features = ["answers", "orders", "refunds", "router", "logs", "tuning"]
+records  = "records.json"
+dpia     = "DPIA.md"
+
+[aiact]
+features = ["chat", "router", "voice"]
+records  = "records.json"
+
+[nist]
+register = "register.yaml"
+
+[licences]
+models  = ["sentence-transformers/all-MiniLM-L6-v2"]
+notices = "NOTICES.md"
+
+[licences.reviewed]         # example reviews, not advice
+"numpy 2.5.5"       = "data lead: all five terms permissive"
+"safetensors 0.8.0" = "data lead: Apache-2.0 in its LICENSE file"
+
+[disclosure]
+helper = "helper_v1"        # made-up gap

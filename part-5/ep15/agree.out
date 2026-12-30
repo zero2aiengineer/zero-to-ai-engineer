@@ -1,0 +1,14 @@
+$ python agree.py labels_r1.json
+raw agreement 0.85
+kappa 0.41
+r07 A: F B: P
+r15 A: P B: F
+r26 A: F B: P
+r31 A: P B: F
+r34 A: F B: P
+r38 A: P B: F
+$ python agree.py labels_r2.json
+raw agreement 0.95
+kappa 0.83
+s12 A: F B: P
+s27 A: P B: F

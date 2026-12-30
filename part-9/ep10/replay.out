@@ -1,0 +1,18 @@
+>>> from models10 import keywords
+>>> from data import LABELS
+>>> LABELS[keywords("Is Small Habits in stock?")]
+'stock'
+>>> LABELS[keywords("Forgot my login details")]
+'other'
+>>> LABELS[keywords("Please stop the marketing newsletters")]
+'other'
+>>> round(1 / 47, 3)
+0.021
+>>> import json, numpy as np
+>>> P = json.load(open("preds.json"))
+>>> pred, y_test = np.array(P["lora"]["te"]), np.array(P["y_te"])
+>>> right = (pred == y_test).astype(float)
+>>> rng = np.random.default_rng(9)
+>>> idx = rng.integers(0, 47, size=(10_000, 47))
+>>> np.percentile(right[idx].mean(1), [2.5, 97.5])
+array([0.93617021, 1.        ])

@@ -1,0 +1,36 @@
+{"id": "s01", "text": "I paid on Thursday and haven't heard anything since", "label": "orders"}
+{"id": "s02", "text": "Has the parcel for BK-1072 been picked up by the courier?", "label": "orders"}
+{"id": "s03", "text": "Can I take one book off my order before you pack it?", "label": "orders"}
+{"id": "s04", "text": "The email said dispatched but there's nothing on the tracking yet, BK-1085", "label": "orders"}
+{"id": "s05", "text": "It's been over a week since I bought three novels from you, are they coming?", "label": "orders"}
+{"id": "s06", "text": "Please hold off sending BK-1090, the house number is wrong", "label": "orders"}
+{"id": "s07", "text": "One of the books came with a bent cover, what can you do?", "label": "returns"}
+{"id": "s08", "text": "I received a children's book I never ordered", "label": "returns"}
+{"id": "s09", "text": "How long does a refund take to show up?", "label": "returns"}
+{"id": "s10", "text": "The binding is coming loose already, I'd like to exchange it", "label": "returns"}
+{"id": "s11", "text": "Can I send back a book I've started reading?", "label": "returns"}
+{"id": "s12", "text": "There's coffee spilled all over the parcel and the book inside is ruined", "label": "returns"}
+{"id": "s13", "text": "Do you post abroad, say to Italy?", "label": "delivery"}
+{"id": "s14", "text": "How long does standard postage usually take?", "label": "delivery"}
+{"id": "s15", "text": "Is there a charge for delivering to the Scottish Highlands?", "label": "delivery"}
+{"id": "s16", "text": "Can a neighbour take the parcel in if I'm out?", "label": "delivery"}
+{"id": "s17", "text": "Do you offer a tracked option?", "label": "delivery"}
+{"id": "s18", "text": "What's the cheapest way to get books sent to my office?", "label": "delivery"}
+{"id": "s19", "text": "Are there any signed copies left of The Lighthouse Keeper?", "label": "stock"}
+{"id": "s20", "text": "I'm looking for a Welsh-language picture book, do you have any?", "label": "stock"}
+{"id": "s21", "text": "When will Maps of the Sea be back?", "label": "stock"}
+{"id": "s22", "text": "Is the boxed set of the trilogy available?", "label": "stock"}
+{"id": "s23", "text": "Could you keep a copy behind the counter until Saturday?", "label": "stock"}
+{"id": "s24", "text": "Do you carry poetry from small presses?", "label": "stock"}
+{"id": "s25", "text": "My password reset link has expired", "label": "account"}
+{"id": "s26", "text": "How can I see what I bought last year?", "label": "account"}
+{"id": "s27", "text": "I want to change the name on my profile", "label": "account"}
+{"id": "s28", "text": "Too many promotional emails, how do I turn them off?", "label": "account"}
+{"id": "s29", "text": "Someone changed my password without me", "label": "account"}
+{"id": "s30", "text": "How do I sign out of all my devices?", "label": "account"}
+{"id": "s31", "text": "Do you have a loyalty scheme?", "label": "other"}
+{"id": "s32", "text": "What time do you close on Saturdays?", "label": "other"}
+{"id": "s33", "text": "Is the shop wheelchair accessible?", "label": "other"}
+{"id": "s34", "text": "Do you run a writing group?", "label": "other"}
+{"id": "s35", "text": "Do you price-match other shops?", "label": "other"}
+{"id": "s36", "text": "Can you suggest a gift for someone who loves gardening?", "label": "other"}

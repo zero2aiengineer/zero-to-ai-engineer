@@ -1,0 +1,102 @@
+toy audio 17.56 s
+===== first
+>>> from shop import get_order
+>>> from tts import speak, length, update
+>>> o = get_order("BK-1003")
+>>> raw = update(o)
+>>> speak(raw, "order.aiff")  # seconds to make
+0.54
+>>> length("order.aiff")  # seconds of audio
+7.53
+===== voices
+>>> import subprocess as sp
+>>> out = sp.run(["say", "-v", "?"], text=True,
+...              capture_output=True).stdout
+>>> v = out.splitlines()
+>>> len(v)
+184
+>>> sum("en_GB" in line for line in v)
+9
+>>> [l.split()[0] for l in v if "en_GB" in l][:4]
+['Daniel', 'Eddy', 'Flo', 'Grandma']
+===== rate
+>>> for r in (120, 180, 240, 360):
+...     t = speak(raw, "r.aiff", rate=r)
+...     print(r, length("r.aiff"))
+120 8.27
+180 7.53
+240 5.82
+360 4.12
+>>> length("order.aiff")  # no -r
+7.53
+===== formats
+>>> _ = sp.run(["afconvert", "-f", "WAVE", "-d",
+...      "LEI16@16000", "order.aiff", "o.wav"])
+>>> _ = sp.run(["afconvert", "-f", "m4af", "-d",
+...      "aac", "order.aiff", "o.m4a"])
+>>> import os
+>>> for f in ("order.aiff", "o.wav", "o.m4a"):
+...     print(f, os.path.getsize(f))
+order.aiff 336012
+o.wav 244942
+o.m4a 37307
+===== sizes
+>>> 22050 * 2  # bytes per second, AIFF
+44100
+>>> 16000 * 2  # bytes per second, WAV 16 kHz
+32000
+>>> round(336012 / 37307, 1)
+9.0
+===== norm
+>>> from tts import say_id, say_money, say_date
+>>> say_id("BK-1003")
+'B K one zero zero three'
+>>> say_money(12.99)
+'twelve pounds ninety-nine'
+>>> say_date("2026-12-24")
+'the twenty-fourth of December, twenty twenty-six'
+===== lengths
+>>> from tts import secs
+>>> secs("BK-1003"), secs(say_id("BK-1003"))
+(1.84, 2.09)
+>>> secs("£12.99"), secs(say_money(12.99))
+(2.24, 1.62)
+>>> d = "2026-12-24"
+>>> secs(d), secs(say_date(d))
+(2.98, 3.09)
+>>> secs(raw), secs(update(o, say=True))
+(7.53, 7.17)
+===== speed
+>>> long = open("long.txt").read()
+>>> g = speak(long, "long.aiff")
+>>> a = length("long.aiff")
+>>> g, a
+(0.59, 17.56)
+>>> round(a / g)
+30
+>>> speak("Hi.", "hi.aiff")
+0.51
+===== stream
+>>> from tts import listen
+>>> URL = os.environ["STUB_URL"]  # local toy
+>>> listen(URL + "/whole")
+(4.4, 4.4, 561988)
+>>> listen(URL + "/stream")
+(0.14, 4.39, 561988)
+===== api
+>>> import json, base64, urllib.request as ur
+>>> API = URL + "/v1/text:synthesize"  # local stub
+>>> cfg = {"audioEncoding": "LINEAR16",
+...        "sampleRateHertz": 16000}
+>>> req = {"input": {"text": update(o, say=True)},
+...        "voice": {"languageCode": "en-GB"},
+...        "audioConfig": cfg}
+>>> h = {"content-type": "application/json"}
+>>> body = json.dumps(req).encode()
+>>> r = ur.urlopen(ur.Request(API, body, h))
+>>> reply = json.load(r)  # example reply
+>>> list(reply)
+['audioContent']
+>>> wav = base64.b64decode(reply["audioContent"])
+>>> wav[:4], len(wav)
+(b'RIFF', 233426)

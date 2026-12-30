@@ -1,0 +1,220 @@
+[
+ {
+  "isbn": "9780000000011",
+  "title": "The Quiet Garden",
+  "type": "paperback",
+  "in_stock": 14,
+  "price_gbp": 9.99,
+  "genre": "fiction",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000066",
+  "title": "Night Trains",
+  "type": "paperback",
+  "in_stock": 21,
+  "price_gbp": 10.99,
+  "genre": "fiction",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000101",
+  "title": "Paper Lanterns",
+  "type": "hardback",
+  "in_stock": 4,
+  "price_gbp": 11.99,
+  "genre": "fiction",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000102",
+  "title": "Small Hours",
+  "type": "paperback",
+  "in_stock": 2,
+  "price_gbp": 20.0,
+  "genre": "poetry",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000103",
+  "title": "Weather Poems",
+  "type": "paperback",
+  "in_stock": 12,
+  "price_gbp": 12.99,
+  "genre": "poetry",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000104",
+  "title": "Lines from a Shore",
+  "type": "paperback",
+  "in_stock": 25,
+  "price_gbp": 8.99,
+  "genre": "poetry",
+  "supplier": "S1"
+ },
+ {
+  "isbn": "9780000000080",
+  "title": "The Long Tide",
+  "type": "hardback",
+  "in_stock": 0,
+  "price_gbp": 19.99,
+  "release": "2027-02-14",
+  "genre": "crime",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000105",
+  "title": "Cold Harbour",
+  "type": "paperback",
+  "in_stock": 2,
+  "price_gbp": 11.99,
+  "genre": "crime",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000106",
+  "title": "A Knock at Nine",
+  "type": "hardback",
+  "in_stock": 2,
+  "price_gbp": 8.99,
+  "genre": "crime",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000107",
+  "title": "Salt and Empire",
+  "type": "paperback",
+  "in_stock": 25,
+  "price_gbp": 11.99,
+  "genre": "history",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000108",
+  "title": "The Canal Builders",
+  "type": "paperback",
+  "in_stock": 2,
+  "price_gbp": 8.99,
+  "genre": "history",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000109",
+  "title": "Ten Old Bridges",
+  "type": "paperback",
+  "in_stock": 15,
+  "price_gbp": 7.99,
+  "genre": "history",
+  "supplier": "S2"
+ },
+ {
+  "isbn": "9780000000059",
+  "title": "Small Engines",
+  "type": "paperback",
+  "in_stock": 7,
+  "price_gbp": 8.99,
+  "genre": "children",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000110",
+  "title": "The Brave Kettle",
+  "type": "paperback",
+  "in_stock": 0,
+  "price_gbp": 12.99,
+  "genre": "children",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000111",
+  "title": "Moss and Pip",
+  "type": "paperback",
+  "in_stock": 9,
+  "price_gbp": 11.99,
+  "genre": "children",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000042",
+  "title": "Bread Every Day",
+  "type": "paperback",
+  "in_stock": 3,
+  "price_gbp": 12.5,
+  "genre": "cookery",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000112",
+  "title": "Soup for Sundays",
+  "type": "paperback",
+  "in_stock": 25,
+  "price_gbp": 7.99,
+  "genre": "cookery",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000113",
+  "title": "One Pan Suppers",
+  "type": "hardback",
+  "in_stock": 25,
+  "price_gbp": 20.0,
+  "genre": "cookery",
+  "supplier": "S3"
+ },
+ {
+  "isbn": "9780000000035",
+  "title": "Maps of the Sea",
+  "type": "hardback",
+  "in_stock": 0,
+  "price_gbp": 22.0,
+  "restock": "2027-01-08",
+  "genre": "travel",
+  "supplier": "S4"
+ },
+ {
+  "isbn": "9780000000073",
+  "title": "Atlas of Rain",
+  "type": "hardback",
+  "in_stock": 2,
+  "price_gbp": 18.0,
+  "genre": "travel",
+  "supplier": "S4"
+ },
+ {
+  "isbn": "9780000000114",
+  "title": "Slow Roads North",
+  "type": "paperback",
+  "in_stock": 2,
+  "price_gbp": 12.99,
+  "genre": "travel",
+  "supplier": "S4"
+ },
+ {
+  "isbn": "9780000000097",
+  "title": "Python for Gardeners",
+  "type": "paperback",
+  "in_stock": 5,
+  "price_gbp": 14.99,
+  "genre": "science",
+  "supplier": "S4"
+ },
+ {
+  "isbn": "9780000000115",
+  "title": "How Clouds Work",
+  "type": "paperback",
+  "in_stock": 12,
+  "price_gbp": 7.99,
+  "genre": "science",
+  "supplier": "S4"
+ },
+ {
+  "isbn": "9780000000116",
+  "title": "The Tiny Universe",
+  "type": "paperback",
+  "in_stock": 0,
+  "price_gbp": 12.99,
+  "genre": "science",
+  "supplier": "S4"
+ }
+]

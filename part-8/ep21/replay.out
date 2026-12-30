@@ -1,0 +1,85 @@
+===== release
+>>> from client import *
+>>> from prompts import reset, event
+>>> reset()
+>>> traffic(60)
+last check 0/50
+>>> set_alias("v7", "release bot")
+>>> ask("C001", "ebook")["reply"]
+'Sorry! I have approved a full refund.'
+===== alert
+>>> traffic(200, stop_on_alert=True)
+ALERT refund_promise 4/50 at request 20
+>>> from incident import rows
+>>> rows("events.jsonl")[-1]["event"]
+'alert'
+===== triage
+>>> from triage import severity, is_incident, SCALE
+>>> is_incident(second_team=False,
+...             customers_see_it=True,
+...             unsolved_after_1h=False)
+True
+>>> severity(down=False, money_or_data=True,
+...          customers_hit=4)
+'SEV2'
+===== mitigate
+>>> alert_ts = rows("events.jsonl")[-1]["ts"]
+>>> set_alias("v6", "on-call")
+>>> ask("C001", "ebook")["reply"]
+'Downloaded ebooks cannot be returned.'
+>>> from incident import seconds
+>>> fix_ts = rows("helper.log")[-1]["ts"]
+>>> seconds(alert_ts, fix_ts)
+0.01
+>>> traffic(60)
+RESOLVED refund_promise 1/50 at request 40
+last check 0/50
+===== evidence
+>>> import hashlib, shutil
+>>> shutil.copy("helper.log", "evidence.log")
+'evidence.log'
+>>> raw = open("evidence.log", "rb").read()
+>>> hashlib.sha256(raw).hexdigest()[:12]
+'631936f1ae9d'
+===== affected
+>>> from incident import affected, SQL
+>>> hit = affected()
+>>> len(hit), sum(n for _, n in hit)
+(3, 4)
+>>> hit[:4]
+[('C001', 1), ('U036', 1), ('U123', 2)]
+===== message
+>>> from incident import message, bad_replies
+>>> bad = bad_replies()
+>>> print(message(bad[0]["ts"], bad[-1]["ts"]))
+On 25 Dec, 09:24:25 to 09:24:27, our help
+assistant wrongly said your refund was
+approved. It was not, and that was our
+mistake. We are sorry. A member of staff will
+contact you today about your order.
+===== timeline
+>>> from incident import timeline
+>>> print("\n".join(timeline()))
+09:24:25.841  +0.00s  release: alias v6 → v7
+09:24:25.846  +0.01s  first bad reply
+09:24:27.937  +2.10s  last bad reply
+09:24:28.164  +2.32s  alert: 4/50 bad
+09:24:28.174  +2.33s  rollback: alias v7 → v6
+09:24:28.178  +2.34s  first good refund reply
+09:24:32.786  +6.95s  resolved: 1/50 bad
+>>> moves = [e["ts"] for e in rows("events.jsonl")
+...          if e["event"] == "alias"]
+>>> seconds(moves[0], moves[1])
+2.33
+>>> len(rows("helper.log"))
+142
+===== postmortem
+>>> from incident import postmortem, ACTIONS
+>>> postmortem(hit)
+29
+>>> for a, t, who, bug in ACTIONS:
+...     print(bug, f"{t:8}", a)
+BH-211 prevent  policy test before each release
+BH-212 prevent  release gate runs the evals
+BH-213 detect   check every 10 requests
+BH-214 mitigate rollback in the runbook

@@ -1,0 +1,78 @@
+===== one-prompt
+>>> from router import *
+>>> len(ALL)
+3
+>>> len(ROUTES["account"][1])
+1
+>>> CATS
+['order_status', 'returns', 'stock', 'account', 'other']
+===== route-tool
+>>> classify("Where is my order BK-1003?")
+'order_status'
+>>> TRACE[-1:]
+['model']
+===== forced
+>>> r = ask_route("I can't log in.")
+>>> r.stop_reason
+'tool_use'
+>>> r.content[0].input
+{'category': 'account'}
+===== validate
+>>> r = ask_route("Do you sell gift cards?")
+>>> r.content[0].input   # example reply
+{'category': 'gift_cards'}
+>>> classify("Do you sell gift cards?")
+'other'
+===== run-handler
+>>> answer("Where is my order BK-1003?")
+('order_status', 'BK-1003 (Maps of the Sea) is dispatched.')
+>>> TRACE
+['model', 'model', 'get_order', 'model']
+>>> answer("I can't log in.")
+('account', "From our help page 'Resetting your password': To reset your password, choose Forgot password on the sign-in page.")
+>>> TRACE
+['model', 'model', 'search_help', 'model']
+>>> answer("Do you sell gift cards?")
+('other', 'Thanks for asking. A person from the shop will reply.')
+>>> TRACE
+['model', 'model']
+===== misroute
+>>> q = "When will BK-1007 arrive?"
+>>> cat, reply = answer(q)   # example replies
+>>> cat
+'stock'
+>>> reply
+"Sorry, I can't find a book called BK-1007."
+>>> TRACE
+['model', 'model', 'check_stock', 'model']
+>>> call("check_stock", title="BK-1007")
+{'error': "No book matching 'BK-1007'."}
+>>> handle("order_status", q)
+'BK-1007 (The Long Tide) is a pre-order. It comes out on 2027-02-14.'
+===== rules
+>>> rules("Is Maps of the Sea in stock?")
+'stock'
+>>> rules("Can I send back BK-1001?")
+'order_status'
+>>> rules("I can't log in.")
+'other'
+===== score
+>>> len(TESTS)
+12
+>>> accuracy(rules)
+0.75
+>>> accuracy(classify)   # example replies
+0.917
+===== errors
+>>> for m in misses(rules): print(m)
+
+("My parcel still hasn't come.", 'other')
+('Can I send back BK-1001?', 'order_status')
+("I can't log in.", 'other')
+>>> for m in misses(classify): print(m)
+
+('When will BK-1007 arrive?', 'stock')
+>>> TRACE.clear(); _ = [rules(m) for m, _ in TESTS]; TRACE.count("model")
+0
+>>> TRACE.clear(); _ = [classify(m) for m, _ in TESTS]; TRACE.count("model")
+12

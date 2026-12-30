@@ -1,0 +1,107 @@
+## setup
+>>> import os, torch
+>>> from lora_ep05 import *
+## slow
+>>> from transformers import AutoModel
+>>> enc = AutoModel.from_pretrained(NAME)
+>>> sum(p.numel() for p in enc.parameters())
+22713216
+>>> from huggingface_hub import hf_hub_download
+>>> full = hf_hub_download(NAME, "model.safetensors")
+>>> os.path.getsize(full)
+90868376
+## matrix
+>>> q = enc.encoder.layer[0].attention.self.query
+>>> q.weight.shape
+torch.Size([384, 384])
+>>> q.weight.numel()
+147456
+>>> q.weight.requires_grad = False
+## delta
+>>> r = 8
+>>> A = torch.randn(r, 384) * 0.01
+>>> B = torch.zeros(384, r)
+>>> A.shape, B.shape
+(torch.Size([8, 384]), torch.Size([384, 8]))
+>>> (B @ A).shape
+torch.Size([384, 384])
+## rank
+>>> def lora_params(r):
+...     A = torch.zeros(r, 384)  # r x k
+...     B = torch.zeros(384, r)  # d x r
+...     return A.numel() + B.numel()
+>>> [lora_params(r) for r in (1, 4, 8, 16)]
+[768, 3072, 6144, 12288]
+>>> round(lora_params(8) / q.weight.numel(), 3)
+0.042
+## zero
+>>> msg = "Has BK-1004 shipped yet?"
+>>> ids = tok(msg, return_tensors="pt").input_ids
+>>> x = enc.embeddings(input_ids=ids)
+>>> x.shape
+torch.Size([1, 10, 384])
+>>> old = q(x)
+>>> new = q(x) + x @ A.T @ B.T
+>>> torch.equal(old, new)
+True
+## peft
+>>> from transformers import AutoModelForSequenceClassification as Seq
+>>> from peft import LoraConfig, get_peft_model
+>>> cfg = LoraConfig(r=8, lora_alpha=8,
+...     lora_dropout=0.1,
+...     target_modules=["query", "value"],
+...     task_type="SEQ_CLS")
+>>> _ = torch.manual_seed(9)
+>>> base = Seq.from_pretrained(NAME, num_labels=6)
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key               | Status  | 
+------------------+---------+-
+classifier.bias   | MISSING | 
+classifier.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+>>> before = logits(base)
+>>> model = get_peft_model(base, cfg)
+>>> model.print_trainable_parameters()
+trainable params: 76,038 || all params: 22,791,564 || trainable%: 0.3336
+## step0
+>>> torch.equal(before, logits(model))
+True
+>>> acc(model)
+0.298
+## train
+>>> losses, secs = train(model, epochs=20)
+>>> losses[0], losses[-1]
+(1.718, 0.027)
+>>> secs
+5.6
+>>> acc(model)
+0.979
+>>> misses(model)
+[('how do i return maps of the sea?', 'stock')]
+## save
+>>> model.save_pretrained("router-lora")
+>>> sorted(os.listdir("router-lora"))
+['README.md', 'adapter_config.json', 'adapter_model.safetensors']
+>>> path = "router-lora/adapter_model.safetensors"
+>>> os.path.getsize(path)
+307680
+>>> os.path.getsize(full)
+90868376
+>>> from safetensors.torch import load_file
+>>> sd = load_file(path)
+>>> len(sd), sum(v.numel() for v in sd.values())
+(26, 76038)
+## merge
+>>> before = logits(model)
+>>> merged = model.merge_and_unload()
+>>> type(merged).__name__
+'BertForSequenceClassification'
+>>> after = logits(merged)
+>>> p0, p1 = before.argmax(1), after.argmax(1)
+>>> torch.equal(p0, p1)
+True
+>>> (before - after).abs().max()
+tensor(4.4703e-06)
+>>> acc(merged)
+0.979

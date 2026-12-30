@@ -1,0 +1,122 @@
+Data format:     1 ch,  16000 Hz, Int16
+estimated duration: 3.165062 sec
+audio bytes: 101282
+audio packets: 50641
+105378 voice.wav
+===== samples
+>>> import os, wave, numpy as np
+>>> w = wave.open("voice.wav")
+>>> w.getframerate(), w.getnchannels()
+(16000, 1)
+>>> raw = w.readframes(w.getnframes())
+>>> x = np.frombuffer(raw, dtype=np.int16)
+>>> sr = w.getframerate()
+>>> len(x), len(x) / sr
+(50641, 3.1650625)
+>>> x[16000:16004]
+array([ -506, -2665, -3884, -4027], dtype=int16)
+>>> len(raw), os.path.getsize("voice.wav")
+(101282, 105378)
+===== wave
+>>> int(x.max()), int(x.min())
+(26411, -16375)
+>>> quiet = np.abs(x) < 100
+>>> round(float(quiet.mean()), 2)
+0.18
+===== frames
+>>> win, hop = int(0.025 * sr), int(0.010 * sr)
+>>> win, hop
+(400, 160)
+>>> 1 + (len(x) - win) // hop
+315
+>>> from lab import frames
+>>> F = frames(x, sr)  # 25 ms, 10 ms hop
+>>> F.shape
+(315, 400)
+===== spectro
+>>> from lab import logmel
+>>> S = logmel(x, sr)  # numpy, in lab.py
+>>> S.shape
+(80, 315)
+>>> S.size, F.size
+(25200, 126000)
+===== whisper
+>>> from stt import PROC  # whisper-tiny's
+>>> fe = PROC.feature_extractor
+>>> fe.sampling_rate, fe.n_fft, fe.hop_length
+(16000, 400, 160)
+>>> f = fe(x / 32768, sampling_rate=sr)
+>>> f.input_features[0].shape
+(80, 3000)
+===== request
+>>> import time; from stt import transcribe
+>>> t = time.perf_counter()
+>>> text = transcribe("voice.wav"); text
+'High, where is order BK-1000 and 3?'
+>>> round(time.perf_counter() - t, 2)  # seconds
+0.35
+===== mishear
+>>> from lab import add_noise, save
+>>> noisy = add_noise(x, snr_db=5)
+>>> save("voice_noisy.wav", sr, noisy)
+>>> bad = transcribe("voice_noisy.wav"); bad
+'High, where is order BK1000 in free?'
+===== wer
+>>> import jiwer
+>>> from lab import norm  # lower case, no commas
+>>> ref = norm("Hi, where is order BK-1003?"); ref
+'hi where is order bk-1003'
+>>> norm(text)
+'high where is order bk-1000 and 3'
+>>> jiwer.wer(ref, norm(text))
+0.8
+>>> r = jiwer.process_words(ref, norm(text))
+>>> r.substitutions, r.insertions, r.deletions
+(2, 2, 0)
+>>> jiwer.wer(ref, norm(bad))
+0.8
+===== catch
+>>> import json, re
+>>> rows = json.load(open("orders.json"))
+>>> orders = {o["id"]: o for o in rows}
+>>> pat = r"BK-?\d{4}\b"  # hyphen optional
+>>> oid = re.search(pat, text)[0]; oid
+'BK-1000'
+>>> oid in orders
+False
+>>> re.search(pat, bad)[0] in orders
+False
+>>> c = "C002"  # who sent it
+>>> [o["id"] for o in rows if o["customer"] == c]
+['BK-1003', 'BK-1007']
+===== whole.py
+16000 50641 (315, 400) (80, 315)
+High, where is order BK-1000 and 3? 0.8
+order id unclear: ask to confirm
+===== sweep.py
+  20 dB seed 0  WER 0.60  id BK-1000  in orders False  'Hi, where is Order BK-1000 and 3?'
+  20 dB seed 1  WER 0.20  id None     in orders False  'Hi, where is Order BK-10003?'
+  20 dB seed 2  WER 0.60  id BK-1000  in orders False  'Hi, where is Order BK-1000 and 3?'
+  10 dB seed 0  WER 0.80  id BK1000   in orders False  'High, where is order BK1000 and free?'
+  10 dB seed 1  WER 1.00  id None     in orders False  'High, where is order BTA 1000 and 3?'
+  10 dB seed 2  WER 1.00  id None     in orders False  'High, where is order B.K. 1000 in 3?'
+   5 dB seed 0  WER 0.80  id BK1000   in orders False  'High, where is order BK1000 in free?'
+   5 dB seed 1  WER 1.00  id None     in orders False  'Where is order BTA 1000 and 3?'
+   5 dB seed 2  WER 1.40  id None     in orders False  'Where is all the BPA 1000 in free?'
+   0 dB seed 0  WER 1.20  id None     in orders False  'Where is all the BPA-1000 in 3?'
+   0 dB seed 1  WER 1.40  id None     in orders False  'Where is all the BTA 1000 in 3?'
+   0 dB seed 2  WER 1.20  id None     in orders False  'Where is all the B.P.1,000 in place?'
+  -5 dB seed 0  WER 1.00  id None     in orders False  'Where are all the DC-170?'
+  -5 dB seed 1  WER 1.20  id None     in orders False  'Where is all the B.C.1,000 in here?'
+  -5 dB seed 2  WER 2.20  id None     in orders False  'Where would all the people want to tell them to go?'
+ -10 dB seed 0  WER 1.00  id None     in orders False  'The End'
+ -10 dB seed 1  WER 1.00  id None     in orders False  'You'
+ -10 dB seed 2  WER 1.00  id None     in orders False  'Oh'
+whisper features (80, 3000) ours (80, 315)
+pad value after the speech: -0.733 -0.733
+correlation, first 315 frames: 0.897
+Whisper's own text normaliser: 'high where is order bk 1000 and 3' vs 'hi where is order bk 1003'
+parameters: 37760640
+waveform.png 50651 bytes
+spectrogram.png 88972 bytes
+spectrogram_noisy.png 93754 bytes

@@ -1,0 +1,50 @@
+{
+ "documents": 30,
+ "field_errors": {
+  "supplier": 1,
+  "invoice_number": 0,
+  "invoice_date": 0,
+  "currency": 0,
+  "lines": 2,
+  "net_total": 0,
+  "vat_total": 0,
+  "total": 0
+ },
+ "field_accuracy_by_field": {
+  "supplier": 0.967,
+  "invoice_number": 1.0,
+  "invoice_date": 1.0,
+  "currency": 1.0,
+  "lines": 0.933,
+  "net_total": 1.0,
+  "vat_total": 1.0,
+  "total": 1.0
+ },
+ "slices": {
+  "text": 1.0,
+  "scan": 0.963,
+  "new layouts": 0.975,
+  "old layouts": 0.994
+ },
+ "review": {
+  "reviewed": 10,
+  "really_needed": 6,
+  "precision": 0.6,
+  "needed": 8,
+  "recall": 0.75,
+  "false_alarms": [
+   "h02.pdf",
+   "h16.pdf",
+   "h23.pdf",
+   "h30.pdf"
+  ],
+  "missed": [
+   "h21.pdf",
+   "h29.pdf"
+  ]
+ },
+ "review_rate_95ci": [
+  0.192,
+  0.512
+ ]
+}

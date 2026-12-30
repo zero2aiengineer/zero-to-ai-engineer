@@ -1,0 +1,27 @@
+$ python plain_eval.py
+fail ['c02', 'c05', 'c10']
+pass rate 0.7
+$ python pe_eval.py
+fail ['c02', 'c05', 'c10']
+pass rate 0.7
+$ inspect eval inspect_eval.py --model mockllm/model
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+saved_reply  | Steps:  10/10 100% | Samples:  10/ 10 | accuracy:  n/a | mockllm:  0/20 | HTTP retries: 0
+includes                                                                
+accuracy  0.700                                                         
+stderr    0.153                                                         
+$ head -3 labels_ep26.jsonl
+{"id": "c01", "label": "pass"}
+{"id": "c02", "label": "fail", "why": "ebook rule"}
+{"id": "c03", "label": "pass"}
+$ python labels_check.py
+agree with labels: 10/10
+# generic.py in a REPL
+>>> wrong
+'Delivery to France takes 3-5 working days.'
+>>> round(sim(wrong), 2), must in wrong
+(0.94, False)
+>>> round(sim(right), 2), must in right
+(0.54, True)
+# library versions
+python 3.12.11 pydantic-evals 2.84.0 inspect-ai 0.3.298

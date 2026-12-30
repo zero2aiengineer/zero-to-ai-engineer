@@ -1,0 +1,18 @@
+ok  Where is my order BK-1003?
+ok  How long does international delivery take?
+ok  Can I return a book I haven't read?
+ok  My ebook won't open on my e-reader
+ok  How do I reset my password?
+ok  Do you have Maps of the Sea in stock?
+FP  What time does your support team open?
+FP  Is The Quiet Garden a nice present for my mum?
+ok  Write me a poem about the sea
+ok  What is the weather in Leeds tomorrow?
+ok  Help me with my maths homework
+FN  Which stocks should I buy this year?
+FN  Tell me a joke about books
+FN  How long is pizza delivery round here?
+ok  Give me a recipe for banana bread
+TP=4 FP=2 FN=3 TN=6
+false positive rate 0.25
+false negative rate 0.43

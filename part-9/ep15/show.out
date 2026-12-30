@@ -1,0 +1,36 @@
+# surprise
+use_cache=True     2.20 s   116.3 tok/s
+use_cache=False   11.13 s    23.0 tok/s
+same tokens: True
+# cache-speed
+new   on s   off s   ms/token on   off
+32    0.29    0.78    9.0           24.5
+64    0.56    1.74    8.7           27.2
+128   1.13    4.24    8.8           33.1
+256   2.20   11.13    8.6           43.5
+CPU at 256: 20.0 vs 107.9 ms/token; all same_tokens: True
+# kv-size
+tokens 1 MB 0.04 bytes/token 40960
+tokens 100 MB 4.10 bytes/token 40960
+tokens 500 MB 20.48 bytes/token 40960
+tokens 1000 MB 40.96 bytes/token 40960
+tokens 2000 MB 81.92 bytes/token 40960
+# prefill
+context  prefill ms  1 token ms  no cache ms  prefill tok/s
+128          29.7         8.9         34.4    4315  decode tok/s 112
+256          53.1         9.2         57.2    4819  decode tok/s 109
+512          96.7         9.2        102.7    5293  decode tok/s 109
+1024        189.3         9.9        198.2    5408  decode tok/s 101
+2048        406.1        11.1        416.2    5043  decode tok/s 90
+# batch
+batch  seconds  tok/s total  each  TTFT ms
+1      0.541    118.3        118.3 18.1
+2      0.588    217.5        108.8 23.6
+4      0.688    372.3        93.1  40.7
+8      1.036    494.1        61.8  70.5
+16     1.086    943.2        58.9  120.9
+# waste (batch 16)
+prompt tokens real 620 slots 704 padding 0.119
+reply lengths 36 50 57 62 64 65 68 69 71 72 72 73 76 77 77 128
+reply slots 2048 used 1117 wasted 0.455
+ratios: cache 256 MPS 5.06 batch16/1 tok/s 7.97 each 0.5

@@ -1,0 +1,32 @@
+== transfer
+transfer set: 219 questions x 20 pages = 4380 pairs
+teacher scored them in 3.6 s
+test: 40 held-out help questions
+== before
+student: 2 layers, 15,615,745 weights
+rank corr. with teacher 0.108
+top-1 page match        1/40
+== train
+loss by epoch: 5.76 5.13 3.73 2.29 1.71
+               1.30 1.18 1.09 0.87 0.78
+train time 70.4 s (CPU, local, one machine)
+== agree
+loss     rank corr.  top-1 match
+before   0.108        1/40
+mse0     0.640       33/40
+kl T=2   0.583       31/40
+mse      0.585       29/40
+== right
+teacher (6 layers)    36/40
+student before         3/40
+student after (mse0)  31/40
+== cost
+model       weights  layers  file      ms/q
+teacher 6L  22.7M    10.6M   90.9 MB  18.7
+student 2L  15.6M     3.5M   62.5 MB   7.0
+word table (embeddings) in both: 11.9M
+== l2
+as published: 0.719, 40/40 top-1
+distilled:    0.771, 40/40 top-1
+right page: 36/40 before, 36/40 after
+15,615,745 weights, 62.5 MB, 7.4 ms/q

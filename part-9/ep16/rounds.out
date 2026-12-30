@@ -1,0 +1,23 @@
+prompt: damaged | question: My book arrived with a torn cover. What should I do?
+round 1: draft ['If', ' your', ' book', ' arrives'] | target ['If', ' your', ' book', ' arrived', ' with'] | accepted 3 | kept ['If', ' your', ' book', ' arrived']
+round 2: draft [' with', ' a', ' torn', ' cover'] | target [' with', ' a', ' torn', ' cover', ','] | accepted 4 | kept [' with', ' a', ' torn', ' cover', ',']
+round 3: draft [' we', ' recommend', ' sending', ' it'] | target [' you', ' will', ' sending', ' it', ' back'] | accepted 0 | kept [' you']
+round 4: draft ["'ll", ' need', ' to', ' address'] | target [' should', ' need', ' to', ' report', ' the'] | accepted 0 | kept [' should']
+round 5: draft [' report', ' it', ' to', ' the'] | target [' report', ' it', ' to', ' the', ' Books'] | accepted 4 | kept [' report', ' it', ' to', ' the', ' Books']
+round 6: draft ['hop', ' Customer', ' Service', ' team'] | target ['hop', ' Hel', ' Service', ' immediately', '.'] | accepted 1 | kept ['hop', ' Hel']
+round 7: draft ['per', ' immediately', '.', ' We'] | target ['per', ' within', '.', '<|im_end|>', ' will'] | accepted 1 | kept ['per', ' within']
+round 8: draft [' ', '1', '4', ' days'] | target [' ', '1', '4', ' days', ' with'] | accepted 4 | kept [' ', '1', '4', ' days', ' with']
+round 9: draft [' a', ' photo', '.', ' This'] | target [' a', ' photo', '.', '<|im_end|>', ' will'] | accepted 3 | kept [' a', ' photo', '.', '<|im_end|>']
+reply: 'If your book arrived with a torn cover, you should report it to the Bookshop Helper within 14 days with a photo.'
+
+round  draft guesses               kept
+  1    If your book arrives        3 + 1
+  2    with a torn cover           4 + 1
+  3    we recommend sending it     0 + 1
+  4    'll need to address         0 + 1
+  5    report it to the            4 + 1
+  6    hop Customer Service team   1 + 1
+  7    per immediately. We         1 + 1
+  8    14 days                     4 + 1
+  9    a photo. This               3 + end
+29 tokens from 9 target passes; 20 of 36 guesses kept

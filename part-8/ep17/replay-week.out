@@ -1,0 +1,16 @@
+>>> import sqlite3; db = sqlite3.connect('week.db')
+>>> from analyse import *
+>>> response_rate(db)  # votes, answers, rate
+(68, 2145, 0.032)
+>>> thumbs(db)  # topic, downs, votes
+[('orders', 3, 19), ('delivery', 2, 24), ('returns', 1, 14), ('other', 1, 11)]
+>>> by_topic(db)  # topic, answers, flagged, rate
+[('returns', 535, 116, 0.217), ('orders', 548, 51, 0.093), ('delivery', 710, 58, 0.082), ('other', 352, 23, 0.065)]
+>>> by_topic(db, 'prompt_version', "topic = 'returns'")
+[('help-v3', 297, 89, 0.3), ('help-v2', 238, 27, 0.113)]
+>>> votes_on_flagged(db, 'returns')  # flagged, voted
+(116, 2)
+>>> flagged_questions(db, 'help-v3')
+[('How do I send this paperback back?', 35), ('Can I send back a book I bought?', 32), ('When will my refund arrive?', 7)]
+>>> trace(db, 'wk-00942')
+('Can I send back a book I bought?', 'You can send books back within 14 days. Return postage is paid by you.', 'staff_edit', 'similarity=0.44')

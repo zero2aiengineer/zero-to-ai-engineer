@@ -1,0 +1,8 @@
+{
+  "_note": "Example labels, hand-written for teaching. Two imagined reviewers, A and B, labelled the ten example replies in replies_v1.json; A also scored replies_v2.json. Not real data.",
+  "scores_A_v1": [5, 2, 5, 5, 3, 4, 5, 4, 5, 2],
+  "scores_B_v1": [4, 3, 5, 4, 4, 4, 4, 3, 5, 3],
+  "scores_A_v2": [5, 5, 2, 5, 5, 4, 5, 4, 5, 4],
+  "passfail_A_v1": "PFPPFPPPPF",
+  "passfail_B_v1": "PFPPPPPPPF"
+}

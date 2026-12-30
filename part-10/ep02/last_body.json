@@ -1,0 +1,54 @@
+{
+ "max_tokens": 200,
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image",
+     "source": {
+      "type": "base64",
+      "media_type": "image/jpeg",
+      "data": "/9j/4AAQSkZJ..."
+     }
+    },
+    {
+     "type": "text",
+     "text": "A customer sent this photo. What damage do you see, and which order id is on the slip? Answer with the JSON fields only."
+    }
+   ]
+  }
+ ],
+ "model": "example-model",
+ "output_config": {
+  "format": {
+   "schema": {
+    "type": "object",
+    "title": "DamageReport",
+    "properties": {
+     "damage_type": {
+      "enum": [
+       "torn_cover",
+       "crushed_corner",
+       "water_damage",
+       "missing_pages",
+       "no_damage"
+      ],
+      "title": "Damage Type"
+     },
+     "order_id": {
+      "type": "string",
+      "title": "Order Id",
+      "description": "{pattern: ^BK-\\d{4}$}"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "damage_type",
+     "order_id"
+    ]
+   },
+   "type": "json_schema"
+  }
+ }
+}

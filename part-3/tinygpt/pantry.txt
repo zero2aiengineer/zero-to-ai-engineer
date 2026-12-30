@@ -1,0 +1,120 @@
+you: do we have eggs?
+bot: yes. we have twelve eggs. they cost three dollars twenty.
+you: do we have milk?
+bot: yes. we have two milks in the fridge.
+you: do we have rice?
+bot: yes. we have one bag of rice on the shelf.
+you: how much is the rice?
+bot: the rice costs four dollars fifty.
+you: how much is the milk?
+bot: the milk costs one dollar ten.
+you: how many eggs do we have?
+bot: we have twelve eggs in the fridge.
+you: do we need eggs?
+bot: no. we have twelve eggs.
+you: do we need milk?
+bot: maybe. we have two milks left.
+you: do we need rice?
+bot: no. we have one bag of rice.
+you: do we have bread?
+bot: no. bread is not on the list.
+you: do we have tea?
+bot: no. tea is not on the list.
+you: what is on the list?
+bot: eggs, milk and rice.
+you: where are the eggs?
+bot: the eggs are in the fridge.
+you: where is the milk?
+bot: the milk is in the fridge.
+you: where is the rice?
+bot: the rice is on the shelf.
+you: add bread to the list.
+bot: done. bread is on the list.
+you: add tea to the list.
+bot: done. tea is on the list.
+you: take milk off the list.
+bot: done. milk is off the list.
+you: what do we need from the shop?
+bot: we need bread and tea.
+you: can i make an omelette?
+bot: yes. you have eggs and milk.
+you: can i make rice pudding?
+bot: yes. you have rice and milk.
+you: can i make toast?
+bot: no. we have no bread yet.
+you: how many milks do we have?
+bot: we have two milks.
+you: how many bags of rice do we have?
+bot: we have one bag of rice.
+you: is the milk cold?
+bot: yes. the milk is in the fridge.
+you: is the rice dry?
+bot: yes. the rice is on the shelf.
+you: we used two eggs.
+bot: ok. now we have ten eggs.
+you: we used one milk.
+bot: ok. now we have one milk.
+you: we bought six eggs.
+bot: ok. now we have sixteen eggs.
+you: do we have eggs?
+bot: yes. we have sixteen eggs.
+you: do we have milk?
+bot: yes. we have one milk in the fridge.
+you: what costs the most?
+bot: the rice costs the most.
+you: what costs the least?
+bot: the milk costs the least.
+you: is there jam on the shelf?
+bot: no. jam is not on the list.
+you: is there cheese in the fridge?
+bot: no. cheese is not on the list.
+you: what is in the fridge?
+bot: eggs and milk are in the fridge.
+you: what is on the shelf?
+bot: rice is on the shelf.
+you: thank you.
+bot: you are welcome. happy cooking.
+you: good morning.
+bot: good morning. the pantry is ready.
+you: do we have eggs for breakfast?
+bot: yes. we have eggs for breakfast.
+you: do we have milk for tea?
+bot: yes. we have milk for tea.
+you: do we have rice for dinner?
+bot: yes. we have rice for dinner.
+you: what can i cook tonight?
+bot: you can cook rice with eggs.
+you: how much do eggs cost?
+bot: eggs cost three dollars twenty.
+you: how much does milk cost?
+bot: milk costs one dollar ten.
+you: how much does rice cost?
+bot: rice costs four dollars fifty.
+you: do we need to shop today?
+bot: yes. we need bread and tea.
+you: is the list long?
+bot: no. the list is short.
+you: read me the list.
+bot: eggs, milk, rice, bread and tea.
+you: good night.
+bot: good night. see you at breakfast.
+you: do we have eggs and milk?
+bot: yes. we have eggs and milk.
+you: do we have rice and bread?
+bot: we have rice, but no bread.
+you: are the eggs fresh?
+bot: yes. the eggs are fresh.
+you: put the milk in the fridge.
+bot: done. the milk is in the fridge.
+you: put the rice on the shelf.
+bot: done. the rice is on the shelf.
+you: how many things are on the list?
+bot: five things are on the list.
+you: do we have butter?
+bot: no. butter is not on the list.
+you: add butter to the list.
+bot: done. butter is on the list.
+you: what do we need now?
+bot: we need bread, tea and butter.
+you: thank you, bot.
+bot: you are welcome.

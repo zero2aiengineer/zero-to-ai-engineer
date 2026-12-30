@@ -1,0 +1,222 @@
+{"text": "reset my password please", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What are your shop opening hours?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1005", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Has BK-1004 shipped yet?", "reply": "This customer is asking about an order, so the label is orders.", "hand_written_mistake": true, "example_reply": true}
+{"text": "Where is my order BK-1005", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Will you restock The Quiet Garden?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I changed my mind about The Lighthouse Keeper, can I return it", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, any copies of the quiet garden left", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1007", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What couriers do you use", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is Python for Beginners in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I update my address?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Is there free delivery over a certain amount?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you ship to Spain?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "has bk-1003 shipped yet?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I host a book club in the shop?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do I pay for return postage?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Do you ship to France? thanks", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I delete my account?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my order BK-1003 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How long does UK delivery take? thanks", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my order BK-1005 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you recommend a book for a 10 year old?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "any copies of Python for Beginners left", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is The Clockmaker in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Where is my order BK-1003", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "is the quiet garden in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how do i change my email address? thanks", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered Small Habits last week, any news on BK-1001? thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Python for Beginners arrived damaged, what now? thanks", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "i ordered the quiet garden last week, any news on bk-1003? thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my order BK-1002 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will BK-1005 be dispatched?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you deliver on Saturdays?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will BK-1003 be dispatched?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, any copies of The Clockmaker left", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many a year of soups do you have", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you ship to Ireland", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will BK-1002 be dispatched?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do you buy second-hand books?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, who founded the shop?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I unsubscribe from emails?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my account is locked", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "where can i see my past orders?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Is The Lighthouse Keeper available now", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "delivery options to Japan? thanks", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you check the status of BK-1006?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "when will bk-1001 be dispatched? thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my order bk-1006 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "delivery options to Ireland", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is Maps of the Sea in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Stars Over Lisbon arrived damaged, what now? thanks", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do you sell gift cards?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Will you restock Python for Beginners?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund still not here for BK-1003", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Hi, Is The Clockmaker available now?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "when will bk-1006 be dispatched?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, any copies of A Year of Soups left", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "i ordered maps of the sea last week, any news on bk-1001?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "delivery options to France?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund still not here for BK-1007", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many The Clockmaker do you have", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1002", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is A Year of Soups available now? thanks", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, I ordered The Quiet Garden last week, any news on BK-1001", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered The Lighthouse Keeper last week, any news on BK-1006?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1001", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "A Year of Soups arrived damaged, what now?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1003", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, delivery options to Spain?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you check the status of BK-1005?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered Python for Beginners last week, any news on BK-1004?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Has BK-1001 shipped yet?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do you ship to germany?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "i ordered maps of the sea last week, any news on bk-1002?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "can i preorder the clockmaker?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "I ordered Small Habits last week, any news on BK-1002?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many Stars Over Lisbon do you have", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered Stars Over Lisbon last week, any news on BK-1007?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "i changed my mind about small habits, can i return it", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Do you ship to Japan?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Small Habits arrived damaged, what now?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I preorder The Quiet Garden?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered Maps of the Sea last week, any news on BK-1004?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Can I preorder Python for Beginners?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, The Lighthouse Keeper arrived damaged, what now?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "any copies of Maps of the Sea left", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is Small Habits in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "can you check the status of bk-1002?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you check the status of BK-1004?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Where is my order BK-1001?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The Clockmaker arrived damaged, what now?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund still not here for bk-1005", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is Maps of the Sea available now?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund still not here for bk-1001", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Will you restock The Lighthouse Keeper?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "is a year of soups in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "any copies of Stars Over Lisbon left thanks", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "can you check the status of bk-1003?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will BK-1007 be dispatched?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many Python for Beginners do you have thanks", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I changed my mind about Stars Over Lisbon, can I return it thanks", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "delivery options to Canada? thanks", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered The Lighthouse Keeper last week, any news on BK-1001?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "delivery options to germany?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I preorder Small Habits?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I preorder A Year of Soups?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I changed my mind about Maps of the Sea, can I return it", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Where is my order BK-1006?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The Quiet Garden arrived damaged, what now?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want a refund for BK-1004", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do you ship to canada?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered The Clockmaker last week, any news on BK-1006?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Is The Lighthouse Keeper in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "i changed my mind about a year of soups, can i return it", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, my order BK-1004 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Has BK-1002 shipped yet?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many The Lighthouse Keeper do you have", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Will you restock A Year of Soups?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "is stars over lisbon in stock?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "my order BK-1007 still says processing??", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, is small habits available now?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Where is my order BK-1004?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered The Clockmaker last week, any news on BK-1005?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Will you restock Small Habits", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I preorder Stars Over Lisbon", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is Stars Over Lisbon available now?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how many The Quiet Garden do you have", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Can you check the status of BK-1007?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I ordered Stars Over Lisbon last week, any news on BK-1002?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Has BK-1006 shipped yet?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund still not here for BK-1004", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have Stars Over Lisbon in paperback?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I return The Quiet Garden?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I can't log in", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I get next-day delivery?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "return window for books?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have a student discount?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1004 on its way", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "When will A Year of Soups be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1007 on its way?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how do i return maps of the sea?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how much is delivery to spain?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Are you hiring?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will Stars Over Lisbon be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "tracking for BK-1003 please", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Is BK-1001 on its way?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have Maps of the Sea in paperback?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back The Lighthouse Keeper, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1002 on its way?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "when will python for beginners be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I return A Year of Soups?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I return Python for Beginners?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will The Clockmaker be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will The Lighthouse Keeper be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back Maps of the Sea, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "can i send back the clockmaker, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back Small Habits, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "tracking for bk-1002 please", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have Small Habits in paperback", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have The Clockmaker in paperback?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, tracking for BK-1004 please thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "tracking for BK-1001 please", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1006 on its way?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1003 on its way? thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, tracking for BK-1006 please", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I return The Lighthouse Keeper?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back Stars Over Lisbon, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, How do I return The Clockmaker? thanks", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, Do you have The Quiet Garden in paperback?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back Python for Beginners, it was a gift", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "tracking for bk-1005 please thanks", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How much is delivery to Canada?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will The Quiet Garden be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How much is delivery to France?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How much is delivery to Japan? thanks", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Hi, When will Maps of the Sea be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is BK-1005 on its way?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "how much is delivery to germany?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "It's been ten days and nothing has turned up from BK-1012", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Any update on what I bought on Monday?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Did my parcel leave your warehouse yet? Ref BK-1031", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The tracking page for BK-1020 hasn't changed since Friday", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you tell me when my books will arrive? It's BK-1044", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Still waiting on my purchase from last week, what's happening?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Could you cancel BK-1050 before it goes out?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "The cover was torn when it came, I'd like my money back", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Wrong book in the box. How do I swap it?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Got two copies by mistake and want to send one back", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How many days do I have to change my mind?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is a refund paid to my card or as store credit?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The pages are printed upside down, can I get a replacement?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Where do I post a book I'm sending back?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you post to Australia?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What's the shipping cost for one paperback inside the UK?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you offer click and collect?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Will a parcel fit through my letterbox or do I need to be home?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you send parcels to PO boxes?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How fast is your quickest shipping?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is postage cheaper if I buy three books at once?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is there a hardback of The Quiet Garden on your shelves?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I'm after a copy of Moby Dick, do you carry it?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Sold out again?! When are more coming in?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you keep large-print editions?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Could you put a copy of Small Habits aside for me?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is the audiobook version sold here too?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Have you got the sequel to The Clockmaker yet?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Forgot my login details", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Please send receipts to my new work inbox instead", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "I think someone else is using my profile", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Please stop the marketing newsletters", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The sign-in code never arrives on my phone", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I close my profile with you for good?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "My saved card details need updating", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you do author signing events?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I bring my dog into the shop?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is there parking near your store?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you wrap presents?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Any internships going this summer?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you take payment by bank transfer?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "What's a good mystery novel for a long train trip?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}

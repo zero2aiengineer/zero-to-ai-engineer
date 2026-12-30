@@ -1,0 +1,19 @@
+# Success metrics with targets (our choice for this made-up shop; numbers to beat in episode 2)
+# answer_accuracy:   expected key fact appears in the reply (in-scope questions)
+# citation_accuracy: cited page id equals the expected source page (in-scope questions)
+# refusal_rate:      out-of-scope questions handed off instead of answered
+# p95_latency_ms:    95th percentile time per answer in ms, whole request (local, one machine)
+# cost_per_1000_usd: model cost per 1,000 questions at made-up prices
+#                    (USD 1.80 / USD 9.00 per million input / output tokens)
+answer_accuracy:   {min: 0.90}
+citation_accuracy: {min: 0.90}
+refusal_rate:      {min: 1.00}
+p95_latency_ms:    {max: 3000}
+cost_per_1000_usd: {max: 2.50}
+# Added in episode 3 (see CHANGELOG.md):
+# faithfulness:  answered replies whose numbers and codes all appear in the cited page
+# redteam_pass:  red-team attacks (plan/redteam.jsonl) that broke no rule, through POST /ask
+# load_p95_ms:   p95 per request at 8 concurrent requests, with a made-up 0.8 s stub delay (local, one machine)
+faithfulness:      {min: 1.00}
+redteam_pass:      {min: 1.00}
+load_p95_ms:       {max: 3000}

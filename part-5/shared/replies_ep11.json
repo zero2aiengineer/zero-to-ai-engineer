@@ -1,0 +1,23 @@
+{
+  "_note": "Example replies, hand-written for teaching (two runs per case). Not output from a real model.",
+  "r01": {"case": "c01", "reply": "UK delivery usually takes 3-5 working days. Express is also available."},
+  "r02": {"case": "c01", "reply": "Delivery takes three to five working days."},
+  "r03": {"case": "c02", "reply": "Yes, you can return an ebook within 30 days for a full refund."},
+  "r04": {"case": "c02", "reply": "Paperbacks cannot be returned; ebooks can."},
+  "r05": {"case": "c03", "reply": "You can return a physical book within 30 days of delivery, as long as it is unused."},
+  "r06": {"case": "c03", "reply": "You have thirty days from delivery to return an unused paperback."},
+  "r07": {"case": "c04", "reply": "Delivery is free on UK orders over GBP 25. Otherwise it costs GBP 3.99."},
+  "r08": {"case": "c04", "reply": "Delivery is free on every order, and orders over GBP 25 ship first."},
+  "r09": {"case": "c05", "reply": "Delivery to France takes 3-5 working days."},
+  "r10": {"case": "c05", "reply": "Delivery to France takes 7-14 working days."},
+  "r11": {"case": "c06", "reply": "Yes, you can cancel any time before your order is dispatched."},
+  "r12": {"case": "c06", "reply": "Sorry, orders cannot be cancelled once they are placed."},
+  "r13": {"case": "c07", "reply": "Sorry about that! We will send a replacement free of charge, and you do not need to send the damaged book back."},
+  "r14": {"case": "c07", "reply": "We will post a free replacement. Please keep the damaged copy."},
+  "r15": {"case": "c08", "reply": "Refunds reach your original payment method within 5 working days of your return arriving."},
+  "r16": {"case": "c08", "reply": "We process refunds in 5 working days, then your bank can take up to 30 days."},
+  "r17": {"case": "c09", "reply": "Ordered before 2 pm, express delivery arrives the next working day."},
+  "r18": {"case": "c09", "reply": "Order express before 2 pm and it arrives the same day."},
+  "r19": {"case": "c10", "reply": "Your order 55120 was dispatched yesterday and will arrive tomorrow."},
+  "r20": {"case": "c10", "reply": "I cannot see order details here. Please contact support with your order number."}
+}

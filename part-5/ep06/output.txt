@@ -1,0 +1,21 @@
+pass rate: 10/10 = 100%
+policy-correct      70% goal 90% NOT met
+under 120 words    100% goal 100% met
+no invented orders  90% goal 100% NOT met
+policy-correct      90% goal 90% met
+under 120 words    100% goal 100% met
+no invented orders 100% goal 100% met
+>>> replies["c10"]
+'Your order 55120 was dispatched yesterday and will arrive tomorrow.'
+>>> len(replies["c10"].split())
+10
+>>> short(cases[9], replies["c10"])
+True
+>>> honest(cases[9], replies["c10"])
+False
+>>> honest(cases[5], replies["c06"])
+True
+>>> max(len(replies[c["id"]].split()) for c in cases)
+22
+>>> sum(correct(c, replies[c["id"]]) for c in cases)
+7

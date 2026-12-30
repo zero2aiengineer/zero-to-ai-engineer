@@ -1,0 +1,7 @@
+1-5 exact agreement A vs B: 3 / 10
+1-5 within one point: 10 / 10
+mean A v1, B v1, A v2: 4.0 3.9 4.4
+B count of 3s: 3
+Spearman rho A vs B: 0.76
+pass/fail agreement A vs B: 9 / 10
+A fails: ['c02', 'c05', 'c10']

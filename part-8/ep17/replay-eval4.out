@@ -1,0 +1,4 @@
+>>> from eval import run
+>>> run('cases_ep17.jsonl')  # helper now on help-v4
+pass rate: 12/12 = 100%
+failed: []

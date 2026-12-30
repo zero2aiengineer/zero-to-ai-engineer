@@ -1,0 +1,8 @@
+Installed 40 packages in 339ms
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3555.36it/s]
+
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 272/272 [00:00<00:00, 6703.99it/s]
+{"device": "cpu", "dtype": "fp32", "threads": 8, "draft_1": 17.1, "target_1": 33.42, "target_2": 72.97, "target_3": 84.26, "target_5": 95.94, "target_9": 86.12, "target_21": 107.21, "c": 0.51}

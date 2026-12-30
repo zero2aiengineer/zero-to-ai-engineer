@@ -1,0 +1,8 @@
+from pantry import *
+chat = []
+ask(chat, PANTRY + " How many eggs?")
+[m["role"] for m in chat]
+chat[1]["content"][0].text
+ask(chat, "How much do they cost?")
+len(chat)
+[m["role"] for m in chat]

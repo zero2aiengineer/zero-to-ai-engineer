@@ -1,0 +1,53 @@
+{
+ "_note": "Example retrieval results, hand-written: the top 3 page ids per case, best first. Not from a real retriever.",
+ "c01": [
+  "p1",
+  "p2",
+  "p5"
+ ],
+ "c02": [
+  "p3",
+  "p4",
+  "p5"
+ ],
+ "c03": [
+  "p3",
+  "p4",
+  "p1"
+ ],
+ "c04": [
+  "p2",
+  "p1",
+  "p5"
+ ],
+ "c05": [
+  "p1",
+  "p3",
+  "p4"
+ ],
+ "c06": [
+  "p5",
+  "p3",
+  "p1"
+ ],
+ "c07": [
+  "p3",
+  "p4",
+  "p5"
+ ],
+ "c08": [
+  "p3",
+  "p5",
+  "p4"
+ ],
+ "c09": [
+  "p1",
+  "p2",
+  "p4"
+ ],
+ "c10": [
+  "p5",
+  "p1",
+  "p2"
+ ]
+}

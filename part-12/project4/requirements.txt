@@ -1,0 +1,10 @@
+# Pinned versions used in this course (Python 3.12). Evaluation (distil.evaluate) also needs scipy==1.18.1.
+scikit-learn==1.10.0
+pyyaml==6.0.2
+tokenizers
+torch==2.16.0
+transformers==5.27.1
+peft==0.22.0
+anthropic==2.25.0
+fastapi==0.168.5
+uvicorn==0.58.0

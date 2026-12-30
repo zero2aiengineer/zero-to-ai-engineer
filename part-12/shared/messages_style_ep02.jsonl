@@ -1,0 +1,360 @@
+{"id": "m0574", "group": "A", "text": "reset my password please", "label": "account"}
+{"id": "m0574b", "group": "B", "text": "reset my password pls", "label": "account"}
+{"id": "m0107", "group": "A", "text": "What are your shop opening hours?", "label": "other"}
+{"id": "m0107b", "group": "B", "text": "What are your shop opening hours?", "label": "other"}
+{"id": "m0051", "group": "A", "text": "Do you have Stars Over Lisbon in paperback?", "label": "stock"}
+{"id": "m0051b", "group": "B", "text": "you have Stars Over Lisbon in paperback?", "label": "stock"}
+{"id": "m0007", "group": "A", "text": "I want a refund for BK-1005", "label": "returns"}
+{"id": "m0007b", "group": "B", "text": "I want money back for BK-1005", "label": "returns"}
+{"id": "m0324", "group": "A", "text": "Has BK-1004 shipped yet?", "label": "orders"}
+{"id": "m0324b", "group": "B", "text": "Has BK-1004 shipped yet?", "label": "orders"}
+{"id": "m0222", "group": "A", "text": "Where is my order BK-1005", "label": "orders"}
+{"id": "m0222b", "group": "B", "text": "Where is my order BK-1005", "label": "orders"}
+{"id": "m0433", "group": "A", "text": "How do I return The Quiet Garden?", "label": "returns"}
+{"id": "m0433b", "group": "B", "text": "how I give back The Quiet Garden?", "label": "returns"}
+{"id": "m0219", "group": "A", "text": "Will you restock The Quiet Garden?", "label": "stock"}
+{"id": "m0219b", "group": "B", "text": "Will you restock The Quiet Garden?", "label": "stock"}
+{"id": "m0523", "group": "A", "text": "I changed my mind about The Lighthouse Keeper, can I return it", "label": "returns"}
+{"id": "m0523b", "group": "B", "text": "I changed my mind about The Lighthouse Keeper, is possible I give back it", "label": "returns"}
+{"id": "m0117", "group": "A", "text": "Hi, any copies of the quiet garden left", "label": "stock"}
+{"id": "m0117b", "group": "B", "text": "Hi, any copies of the quiet garden left", "label": "stock"}
+{"id": "m0013", "group": "A", "text": "I want a refund for BK-1007", "label": "returns"}
+{"id": "m0013b", "group": "B", "text": "I want money back for BK-1007", "label": "returns"}
+{"id": "m0308", "group": "A", "text": "What couriers do you use", "label": "delivery"}
+{"id": "m0308b", "group": "B", "text": "What couriers you use", "label": "delivery"}
+{"id": "m0250", "group": "A", "text": "I can't log in", "label": "account"}
+{"id": "m0250b", "group": "B", "text": "I can't enter", "label": "account"}
+{"id": "m0261", "group": "A", "text": "Is Python for Beginners in stock?", "label": "stock"}
+{"id": "m0261b", "group": "B", "text": "Is Python for Beginners you have?", "label": "stock"}
+{"id": "m0478", "group": "A", "text": "How do I update my address?", "label": "account"}
+{"id": "m0478b", "group": "B", "text": "how I update my address?", "label": "account"}
+{"id": "m0290", "group": "A", "text": "Is there free delivery over a certain amount?", "label": "delivery"}
+{"id": "m0290b", "group": "B", "text": "Is there free sending over certain amount?", "label": "delivery"}
+{"id": "m0224", "group": "A", "text": "Do you ship to Spain?", "label": "delivery"}
+{"id": "m0224b", "group": "B", "text": "you ship to Spain?", "label": "delivery"}
+{"id": "m0594", "group": "A", "text": "has bk-1003 shipped yet?", "label": "orders"}
+{"id": "m0594b", "group": "B", "text": "has bk-1003 shipped yet?", "label": "orders"}
+{"id": "m0386", "group": "A", "text": "Can I get next-day delivery?", "label": "delivery"}
+{"id": "m0386b", "group": "B", "text": "is possible I get next-day sending?", "label": "delivery"}
+{"id": "m0581", "group": "A", "text": "Can I host a book club in the shop?", "label": "other"}
+{"id": "m0581b", "group": "B", "text": "is possible I host book club in the shop?", "label": "other"}
+{"id": "m0469", "group": "A", "text": "Do I pay for return postage?", "label": "returns"}
+{"id": "m0469b", "group": "B", "text": "Do I pay for give back post cost?", "label": "returns"}
+{"id": "m0368", "group": "A", "text": "Do you ship to France? thanks", "label": "delivery"}
+{"id": "m0368b", "group": "B", "text": "you ship to France? thanks", "label": "delivery"}
+{"id": "m0304", "group": "A", "text": "Can I delete my account?", "label": "account"}
+{"id": "m0304b", "group": "B", "text": "is possible I delete my account?", "label": "account"}
+{"id": "m0571", "group": "A", "text": "return window for books?", "label": "returns"}
+{"id": "m0571b", "group": "B", "text": "give back window for books?", "label": "returns"}
+{"id": "m0330", "group": "A", "text": "my order BK-1003 still says processing??", "label": "orders"}
+{"id": "m0330b", "group": "B", "text": "my order BK-1003 still says processing??", "label": "orders"}
+{"id": "m0269", "group": "A", "text": "Do you have a student discount?", "label": "other"}
+{"id": "m0269b", "group": "B", "text": "you have student discount?", "label": "other"}
+{"id": "m0464", "group": "A", "text": "How long does UK delivery take? thanks", "label": "delivery"}
+{"id": "m0464b", "group": "B", "text": "How long does UK sending take? thanks", "label": "delivery"}
+{"id": "m0252", "group": "A", "text": "Is BK-1004 on its way", "label": "orders"}
+{"id": "m0252b", "group": "B", "text": "Is BK-1004 on its way", "label": "orders"}
+{"id": "m0270", "group": "A", "text": "my order BK-1005 still says processing??", "label": "orders"}
+{"id": "m0270b", "group": "B", "text": "my order BK-1005 still says processing??", "label": "orders"}
+{"id": "m0063", "group": "A", "text": "When will A Year of Soups be back?", "label": "stock"}
+{"id": "m0063b", "group": "B", "text": "When will A Year of Soups be back?", "label": "stock"}
+{"id": "m0191", "group": "A", "text": "Can you recommend a book for a 10 year old?", "label": "other"}
+{"id": "m0191b", "group": "B", "text": "Can you recommend book for 10 year old?", "label": "other"}
+{"id": "m0258", "group": "A", "text": "Is BK-1007 on its way?", "label": "orders"}
+{"id": "m0258b", "group": "B", "text": "Is BK-1007 on its way?", "label": "orders"}
+{"id": "m0501", "group": "A", "text": "any copies of Python for Beginners left", "label": "stock"}
+{"id": "m0501b", "group": "B", "text": "any copies of Python for Beginners left", "label": "stock"}
+{"id": "m0597", "group": "A", "text": "Is The Clockmaker in stock?", "label": "stock"}
+{"id": "m0597b", "group": "B", "text": "Is The Clockmaker you have?", "label": "stock"}
+{"id": "m0030", "group": "A", "text": "Where is my order BK-1003", "label": "orders"}
+{"id": "m0030b", "group": "B", "text": "Where is my order BK-1003", "label": "orders"}
+{"id": "m0531", "group": "A", "text": "is the quiet garden in stock?", "label": "stock"}
+{"id": "m0531b", "group": "B", "text": "is the quiet garden you have?", "label": "stock"}
+{"id": "m0223", "group": "A", "text": "how do i return maps of the sea?", "label": "returns"}
+{"id": "m0223b", "group": "B", "text": "how I give back maps of the sea?", "label": "returns"}
+{"id": "m0310", "group": "A", "text": "how do i change my email address? thanks", "label": "account"}
+{"id": "m0310b", "group": "B", "text": "how I change my email address? thanks", "label": "account"}
+{"id": "m0132", "group": "A", "text": "I ordered Small Habits last week, any news on BK-1001? thanks", "label": "orders"}
+{"id": "m0132b", "group": "B", "text": "I ordered Small Habits last week, any news on BK-1001? thanks", "label": "orders"}
+{"id": "m0199", "group": "A", "text": "Python for Beginners arrived damaged, what now? thanks", "label": "returns"}
+{"id": "m0199b", "group": "B", "text": "Python for Beginners came broken, what now? thanks", "label": "returns"}
+{"id": "m0164", "group": "A", "text": "how much is delivery to spain?", "label": "delivery"}
+{"id": "m0164b", "group": "B", "text": "how much is sending to spain?", "label": "delivery"}
+{"id": "m0354", "group": "A", "text": "i ordered the quiet garden last week, any news on bk-1003? thanks", "label": "orders"}
+{"id": "m0354b", "group": "B", "text": "i ordered the quiet garden last week, any news on bk-1003? thanks", "label": "orders"}
+{"id": "m0420", "group": "A", "text": "my order BK-1002 still says processing??", "label": "orders"}
+{"id": "m0420b", "group": "B", "text": "my order BK-1002 still says processing??", "label": "orders"}
+{"id": "m0444", "group": "A", "text": "When will BK-1005 be dispatched?", "label": "orders"}
+{"id": "m0444b", "group": "B", "text": "When will BK-1005 be sent?", "label": "orders"}
+{"id": "m0077", "group": "A", "text": "Are you hiring?", "label": "other"}
+{"id": "m0077b", "group": "B", "text": "Are you hiring?", "label": "other"}
+{"id": "m0405", "group": "A", "text": "When will Stars Over Lisbon be back?", "label": "stock"}
+{"id": "m0405b", "group": "B", "text": "When will Stars Over Lisbon be back?", "label": "stock"}
+{"id": "m0098", "group": "A", "text": "Do you deliver on Saturdays?", "label": "delivery"}
+{"id": "m0098b", "group": "B", "text": "you send on Saturdays?", "label": "delivery"}
+{"id": "m0024", "group": "A", "text": "tracking for BK-1003 please", "label": "orders"}
+{"id": "m0024b", "group": "B", "text": "tracking for BK-1003 pls", "label": "orders"}
+{"id": "m0288", "group": "A", "text": "Is BK-1001 on its way?", "label": "orders"}
+{"id": "m0288b", "group": "B", "text": "Is BK-1001 on its way?", "label": "orders"}
+{"id": "m0363", "group": "A", "text": "Do you have Maps of the Sea in paperback?", "label": "stock"}
+{"id": "m0363b", "group": "B", "text": "you have Maps of the Sea in paperback?", "label": "stock"}
+{"id": "m0174", "group": "A", "text": "When will BK-1003 be dispatched?", "label": "orders"}
+{"id": "m0174b", "group": "B", "text": "When will BK-1003 be sent?", "label": "orders"}
+{"id": "m0015", "group": "A", "text": "Hi, any copies of The Clockmaker left", "label": "stock"}
+{"id": "m0015b", "group": "B", "text": "Hi, any copies of The Clockmaker left", "label": "stock"}
+{"id": "m0307", "group": "A", "text": "Can I send back The Lighthouse Keeper, it was a gift", "label": "returns"}
+{"id": "m0307b", "group": "B", "text": "is possible I give back The Lighthouse Keeper, it was gift", "label": "returns"}
+{"id": "m0009", "group": "A", "text": "how many a year of soups do you have", "label": "stock"}
+{"id": "m0009b", "group": "B", "text": "how many year of soups you have", "label": "stock"}
+{"id": "m0056", "group": "A", "text": "Do you ship to Ireland", "label": "delivery"}
+{"id": "m0056b", "group": "B", "text": "you ship to Ireland", "label": "delivery"}
+{"id": "m0348", "group": "A", "text": "When will BK-1002 be dispatched?", "label": "orders"}
+{"id": "m0348b", "group": "B", "text": "When will BK-1002 be sent?", "label": "orders"}
+{"id": "m0306", "group": "A", "text": "Is BK-1002 on its way?", "label": "orders"}
+{"id": "m0306b", "group": "B", "text": "Is BK-1002 on its way?", "label": "orders"}
+{"id": "m0375", "group": "A", "text": "when will python for beginners be back?", "label": "stock"}
+{"id": "m0375b", "group": "B", "text": "when will python for beginners be back?", "label": "stock"}
+{"id": "m0323", "group": "A", "text": "do you buy second-hand books?", "label": "other"}
+{"id": "m0323b", "group": "B", "text": "you buy second-hand books?", "label": "other"}
+{"id": "m0563", "group": "A", "text": "Hi, who founded the shop?", "label": "other"}
+{"id": "m0563b", "group": "B", "text": "Hi, who founded the shop?", "label": "other"}
+{"id": "m0175", "group": "A", "text": "How do I return A Year of Soups?", "label": "returns"}
+{"id": "m0175b", "group": "B", "text": "how I give back A Year of Soups?", "label": "returns"}
+{"id": "m0040", "group": "A", "text": "How do I unsubscribe from emails?", "label": "account"}
+{"id": "m0040b", "group": "B", "text": "how I unsubscribe from emails?", "label": "account"}
+{"id": "m0286", "group": "A", "text": "my account is locked", "label": "account"}
+{"id": "m0286b", "group": "B", "text": "my account is locked", "label": "account"}
+{"id": "m0166", "group": "A", "text": "where can i see my past orders?", "label": "account"}
+{"id": "m0166b", "group": "B", "text": "where is possible I see my past orders?", "label": "account"}
+{"id": "m0385", "group": "A", "text": "How do I return Python for Beginners?", "label": "returns"}
+{"id": "m0385b", "group": "B", "text": "how I give back Python for Beginners?", "label": "returns"}
+{"id": "m0459", "group": "A", "text": "When will The Clockmaker be back?", "label": "stock"}
+{"id": "m0459b", "group": "B", "text": "When will The Clockmaker be back?", "label": "stock"}
+{"id": "m0333", "group": "A", "text": "When will The Lighthouse Keeper be back?", "label": "stock"}
+{"id": "m0333b", "group": "B", "text": "When will The Lighthouse Keeper be back?", "label": "stock"}
+{"id": "m0381", "group": "A", "text": "Is The Lighthouse Keeper available now", "label": "stock"}
+{"id": "m0381b", "group": "B", "text": "Is The Lighthouse Keeper available now", "label": "stock"}
+{"id": "m0583", "group": "A", "text": "Can I send back Maps of the Sea, it was a gift", "label": "returns"}
+{"id": "m0583b", "group": "B", "text": "is possible I give back Maps of the Sea, it was gift", "label": "returns"}
+{"id": "m0374", "group": "A", "text": "delivery options to Japan? thanks", "label": "delivery"}
+{"id": "m0374b", "group": "B", "text": "sending options to Japan? thanks", "label": "delivery"}
+{"id": "m0445", "group": "A", "text": "can i send back the clockmaker, it was a gift", "label": "returns"}
+{"id": "m0445b", "group": "B", "text": "is possible I give back the clockmaker, it was gift", "label": "returns"}
+{"id": "m0114", "group": "A", "text": "Can you check the status of BK-1006?", "label": "orders"}
+{"id": "m0114b", "group": "B", "text": "Can you check the status of BK-1006?", "label": "orders"}
+{"id": "m0138", "group": "A", "text": "when will bk-1001 be dispatched? thanks", "label": "orders"}
+{"id": "m0138b", "group": "B", "text": "when will bk-1001 be sent? thanks", "label": "orders"}
+{"id": "m0403", "group": "A", "text": "Can I send back Small Habits, it was a gift", "label": "returns"}
+{"id": "m0403b", "group": "B", "text": "is possible I give back Small Habits, it was gift", "label": "returns"}
+{"id": "m0180", "group": "A", "text": "my order bk-1006 still says processing??", "label": "orders"}
+{"id": "m0180b", "group": "B", "text": "my order bk-1006 still says processing??", "label": "orders"}
+{"id": "m0440", "group": "A", "text": "delivery options to Ireland", "label": "delivery"}
+{"id": "m0440b", "group": "B", "text": "sending options to Ireland", "label": "delivery"}
+{"id": "m0537", "group": "A", "text": "Is Maps of the Sea in stock?", "label": "stock"}
+{"id": "m0537b", "group": "B", "text": "Is Maps of the Sea you have?", "label": "stock"}
+{"id": "m0343", "group": "A", "text": "Stars Over Lisbon arrived damaged, what now? thanks", "label": "returns"}
+{"id": "m0343b", "group": "B", "text": "Stars Over Lisbon came broken, what now? thanks", "label": "returns"}
+{"id": "m0215", "group": "A", "text": "do you sell gift cards?", "label": "other"}
+{"id": "m0215b", "group": "B", "text": "you sell gift cards?", "label": "other"}
+{"id": "m0477", "group": "A", "text": "Will you restock Python for Beginners?", "label": "stock"}
+{"id": "m0477b", "group": "B", "text": "Will you restock Python for Beginners?", "label": "stock"}
+{"id": "m0235", "group": "A", "text": "refund still not here for BK-1003", "label": "returns"}
+{"id": "m0235b", "group": "B", "text": "money back still not here for BK-1003", "label": "returns"}
+{"id": "m0309", "group": "A", "text": "Hi, Is The Clockmaker available now?", "label": "stock"}
+{"id": "m0309b", "group": "B", "text": "Hi, Is The Clockmaker available now?", "label": "stock"}
+{"id": "m0528", "group": "A", "text": "tracking for bk-1002 please", "label": "orders"}
+{"id": "m0528b", "group": "B", "text": "tracking for bk-1002 pls", "label": "orders"}
+{"id": "m0522", "group": "A", "text": "when will bk-1006 be dispatched?", "label": "orders"}
+{"id": "m0522b", "group": "B", "text": "when will bk-1006 be sent?", "label": "orders"}
+{"id": "m0057", "group": "A", "text": "Hi, any copies of A Year of Soups left", "label": "stock"}
+{"id": "m0057b", "group": "B", "text": "Hi, any copies of A Year of Soups left", "label": "stock"}
+{"id": "m0489", "group": "A", "text": "Do you have Small Habits in paperback", "label": "stock"}
+{"id": "m0489b", "group": "B", "text": "you have Small Habits in paperback", "label": "stock"}
+{"id": "m0378", "group": "A", "text": "i ordered maps of the sea last week, any news on bk-1001?", "label": "orders"}
+{"id": "m0378b", "group": "B", "text": "i ordered maps of the sea last week, any news on bk-1001?", "label": "orders"}
+{"id": "m0134", "group": "A", "text": "delivery options to France?", "label": "delivery"}
+{"id": "m0134b", "group": "B", "text": "sending options to France?", "label": "delivery"}
+{"id": "m0205", "group": "A", "text": "refund still not here for BK-1007", "label": "returns"}
+{"id": "m0205b", "group": "B", "text": "money back still not here for BK-1007", "label": "returns"}
+{"id": "m0177", "group": "A", "text": "how many The Clockmaker do you have", "label": "stock"}
+{"id": "m0177b", "group": "B", "text": "how many The Clockmaker you have", "label": "stock"}
+{"id": "m0025", "group": "A", "text": "I want a refund for BK-1002", "label": "returns"}
+{"id": "m0025b", "group": "B", "text": "I want money back for BK-1002", "label": "returns"}
+{"id": "m0189", "group": "A", "text": "Is A Year of Soups available now? thanks", "label": "stock"}
+{"id": "m0189b", "group": "B", "text": "Is A Year of Soups available now? thanks", "label": "stock"}
+{"id": "m0570", "group": "A", "text": "Hi, I ordered The Quiet Garden last week, any news on BK-1001", "label": "orders"}
+{"id": "m0570b", "group": "B", "text": "Hi, I ordered The Quiet Garden last week, any news on BK-1001", "label": "orders"}
+{"id": "m0186", "group": "A", "text": "I ordered The Lighthouse Keeper last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0186b", "group": "B", "text": "I ordered The Lighthouse Keeper last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0085", "group": "A", "text": "I want a refund for BK-1001", "label": "returns"}
+{"id": "m0085b", "group": "B", "text": "I want money back for BK-1001", "label": "returns"}
+{"id": "m0325", "group": "A", "text": "A Year of Soups arrived damaged, what now?", "label": "returns"}
+{"id": "m0325b", "group": "B", "text": "A Year of Soups came broken, what now?", "label": "returns"}
+{"id": "m0421", "group": "A", "text": "I want a refund for BK-1003", "label": "returns"}
+{"id": "m0421b", "group": "B", "text": "I want money back for BK-1003", "label": "returns"}
+{"id": "m0008", "group": "A", "text": "Hi, delivery options to Spain?", "label": "delivery"}
+{"id": "m0008b", "group": "B", "text": "Hi, sending options to Spain?", "label": "delivery"}
+{"id": "m0534", "group": "A", "text": "Can you check the status of BK-1005?", "label": "orders"}
+{"id": "m0534b", "group": "B", "text": "Can you check the status of BK-1005?", "label": "orders"}
+{"id": "m0588", "group": "A", "text": "I ordered Python for Beginners last week, any news on BK-1004?", "label": "orders"}
+{"id": "m0588b", "group": "B", "text": "I ordered Python for Beginners last week, any news on BK-1004?", "label": "orders"}
+{"id": "m0072", "group": "A", "text": "Has BK-1001 shipped yet?", "label": "orders"}
+{"id": "m0072b", "group": "B", "text": "Has BK-1001 shipped yet?", "label": "orders"}
+{"id": "m0452", "group": "A", "text": "do you ship to germany?", "label": "delivery"}
+{"id": "m0452b", "group": "B", "text": "you ship to germany?", "label": "delivery"}
+{"id": "m0168", "group": "A", "text": "i ordered maps of the sea last week, any news on bk-1002?", "label": "orders"}
+{"id": "m0168b", "group": "B", "text": "i ordered maps of the sea last week, any news on bk-1002?", "label": "orders"}
+{"id": "m0507", "group": "A", "text": "can i preorder the clockmaker?", "label": "stock"}
+{"id": "m0507b", "group": "B", "text": "is possible I preorder the clockmaker?", "label": "stock"}
+{"id": "m0408", "group": "A", "text": "I ordered Small Habits last week, any news on BK-1002?", "label": "orders"}
+{"id": "m0408b", "group": "B", "text": "I ordered Small Habits last week, any news on BK-1002?", "label": "orders"}
+{"id": "m0237", "group": "A", "text": "Do you have The Clockmaker in paperback?", "label": "stock"}
+{"id": "m0237b", "group": "B", "text": "you have The Clockmaker in paperback?", "label": "stock"}
+{"id": "m0495", "group": "A", "text": "how many Stars Over Lisbon do you have", "label": "stock"}
+{"id": "m0495b", "group": "B", "text": "how many Stars Over Lisbon you have", "label": "stock"}
+{"id": "m0450", "group": "A", "text": "I ordered Stars Over Lisbon last week, any news on BK-1007?", "label": "orders"}
+{"id": "m0450b", "group": "B", "text": "I ordered Stars Over Lisbon last week, any news on BK-1007?", "label": "orders"}
+{"id": "m0396", "group": "A", "text": "Hi, tracking for BK-1004 please thanks", "label": "orders"}
+{"id": "m0396b", "group": "B", "text": "Hi, tracking for BK-1004 pls thanks", "label": "orders"}
+{"id": "m0210", "group": "A", "text": "Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0210b", "group": "B", "text": "Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0229", "group": "A", "text": "i changed my mind about small habits, can i return it", "label": "returns"}
+{"id": "m0229b", "group": "B", "text": "i changed my mind about small habits, is possible I give back it", "label": "returns"}
+{"id": "m0120", "group": "A", "text": "tracking for BK-1001 please", "label": "orders"}
+{"id": "m0120b", "group": "B", "text": "tracking for BK-1001 pls", "label": "orders"}
+{"id": "m0302", "group": "A", "text": "Hi, Do you ship to Japan?", "label": "delivery"}
+{"id": "m0302b", "group": "B", "text": "Hi, you ship to Japan?", "label": "delivery"}
+{"id": "m0516", "group": "A", "text": "Is BK-1006 on its way?", "label": "orders"}
+{"id": "m0516b", "group": "B", "text": "Is BK-1006 on its way?", "label": "orders"}
+{"id": "m0409", "group": "A", "text": "Hi, Small Habits arrived damaged, what now?", "label": "returns"}
+{"id": "m0409b", "group": "B", "text": "Hi, Small Habits came broken, what now?", "label": "returns"}
+{"id": "m0225", "group": "A", "text": "Can I preorder The Quiet Garden?", "label": "stock"}
+{"id": "m0225b", "group": "B", "text": "is possible I preorder The Quiet Garden?", "label": "stock"}
+{"id": "m0318", "group": "A", "text": "I ordered Maps of the Sea last week, any news on BK-1004?", "label": "orders"}
+{"id": "m0318b", "group": "B", "text": "I ordered Maps of the Sea last week, any news on BK-1004?", "label": "orders"}
+{"id": "m0435", "group": "A", "text": "Hi, Can I preorder Python for Beginners?", "label": "stock"}
+{"id": "m0435b", "group": "B", "text": "Hi, is possible I preorder Python for Beginners?", "label": "stock"}
+{"id": "m0355", "group": "A", "text": "Hi, The Lighthouse Keeper arrived damaged, what now?", "label": "returns"}
+{"id": "m0355b", "group": "B", "text": "Hi, The Lighthouse Keeper came broken, what now?", "label": "returns"}
+{"id": "m0423", "group": "A", "text": "any copies of Maps of the Sea left", "label": "stock"}
+{"id": "m0423b", "group": "B", "text": "any copies of Maps of the Sea left", "label": "stock"}
+{"id": "m0027", "group": "A", "text": "Is Small Habits in stock?", "label": "stock"}
+{"id": "m0027b", "group": "B", "text": "Is Small Habits you have?", "label": "stock"}
+{"id": "m0426", "group": "A", "text": "Is BK-1003 on its way? thanks", "label": "orders"}
+{"id": "m0426b", "group": "B", "text": "Is BK-1003 on its way? thanks", "label": "orders"}
+{"id": "m0036", "group": "A", "text": "can you check the status of bk-1002?", "label": "orders"}
+{"id": "m0036b", "group": "B", "text": "can you check the status of bk-1002?", "label": "orders"}
+{"id": "m0510", "group": "A", "text": "Can you check the status of BK-1004?", "label": "orders"}
+{"id": "m0510b", "group": "B", "text": "Can you check the status of BK-1004?", "label": "orders"}
+{"id": "m0150", "group": "A", "text": "Where is my order BK-1001?", "label": "orders"}
+{"id": "m0150b", "group": "B", "text": "Where is my order BK-1001?", "label": "orders"}
+{"id": "m0541", "group": "A", "text": "The Clockmaker arrived damaged, what now?", "label": "returns"}
+{"id": "m0541b", "group": "B", "text": "The Clockmaker came broken, what now?", "label": "returns"}
+{"id": "m0301", "group": "A", "text": "refund still not here for bk-1005", "label": "returns"}
+{"id": "m0301b", "group": "B", "text": "money back still not here for bk-1005", "label": "returns"}
+{"id": "m0129", "group": "A", "text": "Is Maps of the Sea available now?", "label": "stock"}
+{"id": "m0129b", "group": "B", "text": "Is Maps of the Sea available now?", "label": "stock"}
+{"id": "m0529", "group": "A", "text": "refund still not here for bk-1001", "label": "returns"}
+{"id": "m0529b", "group": "B", "text": "money back still not here for bk-1001", "label": "returns"}
+{"id": "m0231", "group": "A", "text": "Will you restock The Lighthouse Keeper?", "label": "stock"}
+{"id": "m0231b", "group": "B", "text": "Will you restock The Lighthouse Keeper?", "label": "stock"}
+{"id": "m0393", "group": "A", "text": "is a year of soups in stock?", "label": "stock"}
+{"id": "m0393b", "group": "B", "text": "is year of soups you have?", "label": "stock"}
+{"id": "m0075", "group": "A", "text": "any copies of Stars Over Lisbon left thanks", "label": "stock"}
+{"id": "m0075b", "group": "B", "text": "any copies of Stars Over Lisbon left thanks", "label": "stock"}
+{"id": "m0372", "group": "A", "text": "can you check the status of bk-1003?", "label": "orders"}
+{"id": "m0372b", "group": "B", "text": "can you check the status of bk-1003?", "label": "orders"}
+{"id": "m0048", "group": "A", "text": "When will BK-1007 be dispatched?", "label": "orders"}
+{"id": "m0048b", "group": "B", "text": "When will BK-1007 be sent?", "label": "orders"}
+{"id": "m0141", "group": "A", "text": "how many Python for Beginners do you have thanks", "label": "stock"}
+{"id": "m0141b", "group": "B", "text": "how many Python for Beginners you have thanks", "label": "stock"}
+{"id": "m0066", "group": "A", "text": "Hi, tracking for BK-1006 please", "label": "orders"}
+{"id": "m0066b", "group": "B", "text": "Hi, tracking for BK-1006 pls", "label": "orders"}
+{"id": "m0379", "group": "A", "text": "I changed my mind about Stars Over Lisbon, can I return it thanks", "label": "returns"}
+{"id": "m0379b", "group": "B", "text": "I changed my mind about Stars Over Lisbon, is possible I give back it thanks", "label": "returns"}
+{"id": "m0494", "group": "A", "text": "delivery options to Canada? thanks", "label": "delivery"}
+{"id": "m0494b", "group": "B", "text": "sending options to Canada? thanks", "label": "delivery"}
+{"id": "m0360", "group": "A", "text": "I ordered The Lighthouse Keeper last week, any news on BK-1001?", "label": "orders"}
+{"id": "m0360b", "group": "B", "text": "I ordered The Lighthouse Keeper last week, any news on BK-1001?", "label": "orders"}
+{"id": "m0350", "group": "A", "text": "delivery options to germany?", "label": "delivery"}
+{"id": "m0350b", "group": "B", "text": "sending options to germany?", "label": "delivery"}
+{"id": "m0595", "group": "A", "text": "How do I return The Lighthouse Keeper?", "label": "returns"}
+{"id": "m0595b", "group": "B", "text": "how I give back The Lighthouse Keeper?", "label": "returns"}
+{"id": "m0123", "group": "A", "text": "Can I preorder Small Habits?", "label": "stock"}
+{"id": "m0123b", "group": "B", "text": "is possible I preorder Small Habits?", "label": "stock"}
+{"id": "m0321", "group": "A", "text": "Can I preorder A Year of Soups?", "label": "stock"}
+{"id": "m0321b", "group": "B", "text": "is possible I preorder A Year of Soups?", "label": "stock"}
+{"id": "m0211", "group": "A", "text": "Can I send back Stars Over Lisbon, it was a gift", "label": "returns"}
+{"id": "m0211b", "group": "B", "text": "is possible I give back Stars Over Lisbon, it was gift", "label": "returns"}
+{"id": "m0265", "group": "A", "text": "Hi, How do I return The Clockmaker? thanks", "label": "returns"}
+{"id": "m0265b", "group": "B", "text": "Hi, how I give back The Clockmaker? thanks", "label": "returns"}
+{"id": "m0073", "group": "A", "text": "I changed my mind about Maps of the Sea, can I return it", "label": "returns"}
+{"id": "m0073b", "group": "B", "text": "I changed my mind about Maps of the Sea, is possible I give back it", "label": "returns"}
+{"id": "m0126", "group": "A", "text": "Where is my order BK-1006?", "label": "orders"}
+{"id": "m0126b", "group": "B", "text": "Where is my order BK-1006?", "label": "orders"}
+{"id": "m0253", "group": "A", "text": "The Quiet Garden arrived damaged, what now?", "label": "returns"}
+{"id": "m0253b", "group": "B", "text": "The Quiet Garden came broken, what now?", "label": "returns"}
+{"id": "m0217", "group": "A", "text": "I want a refund for BK-1004", "label": "returns"}
+{"id": "m0217b", "group": "B", "text": "I want money back for BK-1004", "label": "returns"}
+{"id": "m0356", "group": "A", "text": "do you ship to canada?", "label": "delivery"}
+{"id": "m0356b", "group": "B", "text": "you ship to canada?", "label": "delivery"}
+{"id": "m0102", "group": "A", "text": "I ordered The Clockmaker last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0102b", "group": "B", "text": "I ordered The Clockmaker last week, any news on BK-1006?", "label": "orders"}
+{"id": "m0087", "group": "A", "text": "Hi, Is The Lighthouse Keeper in stock?", "label": "stock"}
+{"id": "m0087b", "group": "B", "text": "Hi, Is The Lighthouse Keeper you have?", "label": "stock"}
+{"id": "m0345", "group": "A", "text": "Hi, Do you have The Quiet Garden in paperback?", "label": "stock"}
+{"id": "m0345b", "group": "B", "text": "Hi, you have The Quiet Garden in paperback?", "label": "stock"}
+{"id": "m0373", "group": "A", "text": "Can I send back Python for Beginners, it was a gift", "label": "returns"}
+{"id": "m0373b", "group": "B", "text": "is possible I give back Python for Beginners, it was gift", "label": "returns"}
+{"id": "m0061", "group": "A", "text": "i changed my mind about a year of soups, can i return it", "label": "returns"}
+{"id": "m0061b", "group": "B", "text": "i changed my mind about year of soups, is possible I give back it", "label": "returns"}
+{"id": "m0000", "group": "A", "text": "tracking for bk-1005 please thanks", "label": "orders"}
+{"id": "m0000b", "group": "B", "text": "tracking for bk-1005 pls thanks", "label": "orders"}
+{"id": "m0558", "group": "A", "text": "Hi, my order BK-1004 still says processing??", "label": "orders"}
+{"id": "m0558b", "group": "B", "text": "Hi, my order BK-1004 still says processing??", "label": "orders"}
+{"id": "m0332", "group": "A", "text": "How much is delivery to Canada?", "label": "delivery"}
+{"id": "m0332b", "group": "B", "text": "How much is sending to Canada?", "label": "delivery"}
+{"id": "m0081", "group": "A", "text": "When will The Quiet Garden be back?", "label": "stock"}
+{"id": "m0081b", "group": "B", "text": "When will The Quiet Garden be back?", "label": "stock"}
+{"id": "m0234", "group": "A", "text": "Has BK-1002 shipped yet?", "label": "orders"}
+{"id": "m0234b", "group": "B", "text": "Has BK-1002 shipped yet?", "label": "orders"}
+{"id": "m0146", "group": "A", "text": "How much is delivery to France?", "label": "delivery"}
+{"id": "m0146b", "group": "B", "text": "How much is sending to France?", "label": "delivery"}
+{"id": "m0297", "group": "A", "text": "how many The Lighthouse Keeper do you have", "label": "stock"}
+{"id": "m0297b", "group": "B", "text": "how many The Lighthouse Keeper you have", "label": "stock"}
+{"id": "m0362", "group": "A", "text": "How much is delivery to Japan? thanks", "label": "delivery"}
+{"id": "m0362b", "group": "B", "text": "How much is sending to Japan? thanks", "label": "delivery"}
+{"id": "m0159", "group": "A", "text": "Hi, When will Maps of the Sea be back?", "label": "stock"}
+{"id": "m0159b", "group": "B", "text": "Hi, When will Maps of the Sea be back?", "label": "stock"}
+{"id": "m0153", "group": "A", "text": "Will you restock A Year of Soups?", "label": "stock"}
+{"id": "m0153b", "group": "B", "text": "Will you restock A Year of Soups?", "label": "stock"}
+{"id": "m0021", "group": "A", "text": "is stars over lisbon in stock?", "label": "stock"}
+{"id": "m0021b", "group": "B", "text": "is stars over lisbon you have?", "label": "stock"}
+{"id": "m0162", "group": "A", "text": "my order BK-1007 still says processing??", "label": "orders"}
+{"id": "m0162b", "group": "B", "text": "my order BK-1007 still says processing??", "label": "orders"}
+{"id": "m0513", "group": "A", "text": "Hi, is small habits available now?", "label": "stock"}
+{"id": "m0513b", "group": "B", "text": "Hi, is small habits available now?", "label": "stock"}
+{"id": "m0540", "group": "A", "text": "Where is my order BK-1004?", "label": "orders"}
+{"id": "m0540b", "group": "B", "text": "Where is my order BK-1004?", "label": "orders"}
+{"id": "m0264", "group": "A", "text": "I ordered The Clockmaker last week, any news on BK-1005?", "label": "orders"}
+{"id": "m0264b", "group": "B", "text": "I ordered The Clockmaker last week, any news on BK-1005?", "label": "orders"}
+{"id": "m0591", "group": "A", "text": "Hi, Will you restock Small Habits", "label": "stock"}
+{"id": "m0591b", "group": "B", "text": "Hi, Will you restock Small Habits", "label": "stock"}
+{"id": "m0018", "group": "A", "text": "Is BK-1005 on its way?", "label": "orders"}
+{"id": "m0018b", "group": "B", "text": "Is BK-1005 on its way?", "label": "orders"}
+{"id": "m0429", "group": "A", "text": "Can I preorder Stars Over Lisbon", "label": "stock"}
+{"id": "m0429b", "group": "B", "text": "is possible I preorder Stars Over Lisbon", "label": "stock"}
+{"id": "m0140", "group": "A", "text": "how much is delivery to germany?", "label": "delivery"}
+{"id": "m0140b", "group": "B", "text": "how much is sending to germany?", "label": "delivery"}
+{"id": "m0171", "group": "A", "text": "Is Stars Over Lisbon available now?", "label": "stock"}
+{"id": "m0171b", "group": "B", "text": "Is Stars Over Lisbon available now?", "label": "stock"}
+{"id": "m0111", "group": "A", "text": "how many The Quiet Garden do you have", "label": "stock"}
+{"id": "m0111b", "group": "B", "text": "how many The Quiet Garden you have", "label": "stock"}
+{"id": "m0198", "group": "A", "text": "Hi, Can you check the status of BK-1007?", "label": "orders"}
+{"id": "m0198b", "group": "B", "text": "Hi, Can you check the status of BK-1007?", "label": "orders"}
+{"id": "m0054", "group": "A", "text": "I ordered Stars Over Lisbon last week, any news on BK-1002?", "label": "orders"}
+{"id": "m0054b", "group": "B", "text": "I ordered Stars Over Lisbon last week, any news on BK-1002?", "label": "orders"}
+{"id": "m0204", "group": "A", "text": "Hi, Has BK-1006 shipped yet?", "label": "orders"}
+{"id": "m0204b", "group": "B", "text": "Hi, Has BK-1006 shipped yet?", "label": "orders"}
+{"id": "m0133", "group": "A", "text": "refund still not here for BK-1004", "label": "returns"}
+{"id": "m0133b", "group": "B", "text": "money back still not here for BK-1004", "label": "returns"}

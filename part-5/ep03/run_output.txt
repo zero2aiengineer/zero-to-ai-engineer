@@ -1,0 +1,50 @@
+## pick
+>>> BOARD = {"Model A": 88.0, "Model B": 84.0}
+>>> max(BOARD, key=BOARD.get)
+'Model A'
+## flip
+>>> from bookshop_eval import *
+>>> rate("replies_model_a.json")
+'6/10'
+>>> rate("replies_model_b.json")
+'9/10'
+## bench
+>>> from bench_item import *
+>>> score("carbon dioxide")
+True
+>>> score("It is carbon dioxide.")
+False
+## board
+>>> from made_up_board import *
+>>> sorted(BOARD, key=BOARD.get, reverse=True)
+['Model A', 'Model B', 'Model C']
+## memo
+>>> from memoriser import *
+>>> [memoriser(q) for q in TEST]
+['56', 'Paris']
+>>> [memoriser(q) for q in NEW]
+['no idea', 'no idea']
+## overlap
+>>> from overlap import *
+>>> [c["id"] for c in cases
+>>>     if leaked(c["question"], EXAMPLES)]
+['c01']
+>>> 
+## own
+>>> from bookshop_eval import *
+>>> len(cases)
+10
+>>> cases[1]["question"]
+'Can I return an ebook?'
+>>> cases[1]["must_include"]
+'cannot be returned'
+## compare
+>>> from bookshop_eval import *
+>>> a = run("replies_model_a.json")
+>>> [k for k, ok in a.items() if not ok]
+['c02', 'c04', 'c05', 'c10']
+>>> b = run("replies_model_b.json")
+>>> [k for k, ok in b.items() if not ok]
+['c04']
+a 6/10
+b 9/10

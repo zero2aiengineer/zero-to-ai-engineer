@@ -1,0 +1,21 @@
+== before
+overall accuracy 0.839
+group A: accuracy 0.894  selection 0.200  FNR 0.135 (5/37)  FPR 0.028
+group B: accuracy 0.783  selection 0.100  FNR 0.649 (24/37)  FPR 0.035
+demographic parity diff 0.100   equalised odds diff 0.514
+fairlearn: acc A 0.894 B 0.783  FNR A 0.135 B 0.649  dpd 0.100  eod 0.514
+own code matches fairlearn: True
+== varied
+overall accuracy 0.911
+group A: accuracy 0.917  selection 0.189  FNR 0.135 (5/37)  FPR 0.014
+group B: accuracy 0.906  selection 0.178  FNR 0.216 (8/37)  FPR 0.021
+demographic parity diff 0.011   equalised odds diff 0.081
+fairlearn: acc A 0.917 B 0.906  FNR A 0.135 B 0.216  dpd 0.011  eod 0.081
+own code matches fairlearn: True
+-- group B refund messages missed before:
+  'I want money back for BK-1005' -> orders
+  'I want money back for BK-1007' -> orders
+  'give back window for books?' -> stock
+  'how I give back maps of the sea?' -> stock
+  'Python for Beginners came broken, what now? thanks' -> stock
+  'Stars Over Lisbon came broken, what now? thanks' -> stock

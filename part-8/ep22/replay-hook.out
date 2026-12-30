@@ -1,0 +1,10 @@
+>>> from client import ask
+>>> r = ask('Is delivery free?')
+>>> r['reply'], r['index_built']
+('UK delivery is free on orders over GBP 25.', '2026-11-30')
+>>> from pages import read_pages, LIVE
+>>> page = read_pages(LIVE)['delivery-cost']
+>>> page['updated'], page['text'][:42]
+('2026-12-20', 'Delivery is free on UK orders over GBP 30.')
+>>> ask('Do you sell audiobooks?')['reply']
+'I can help with orders, delivery and returns.'

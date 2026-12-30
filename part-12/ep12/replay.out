@@ -1,0 +1,74 @@
+===== newset
+>>> from distil.evaluate import *
+>>> from distil.fresh import NEW, check_new
+>>> c = check_new(); c['overlap'], c['sha256_12']
+({'train': 0, 'test': 0, 'hard': 0, 'slice': 0}, 'f4fa96ee4f66')
+>>> e1 = evaluate(V1, 'v1')
+>>> show('new', e1['new'])
+new    right 37/42  small 33  large 9  human 0  fallback 21%
+>>> e1['new']['by_style']
+{'formal': '6/6', 'textspeak': '11/11', 'story': '6/7', 'polite': '6/9', 'fragment': '8/9'}
+===== drift
+>>> P, Y = oof_v1()
+>>> d = drift_of(e1, P, Y)
+>>> d['chi2'], d['p'], d['cells_expected_under_5']
+(12.6, 0.028, 2)
+>>> d['low_train'], d['low_new'], d['ks_p']
+(0.197, 0.214, 0.055)
+>>> d['alerts']
+['low confidence']
+===== attempt
+>>> extra = slice_labels()
+>>> len(extra)
+36
+>>> sum(r['teacher'] != r['shop'] for r in extra)
+2
+>>> head, pick, met, info = retrain(extra)
+>>> info['n'], pick['th'], pick['fallback'], met
+(168, 0.87, 33, False)
+>>> save_router('A', head, pick['th'], to=V2)
+===== after
+>>> e2 = evaluate(V2, 'v2')
+>>> for s in ('test', 'hard', 'new'):
+...     show(s, e2[s])
+test   right 47/47  small 42  large 5  human 0  fallback 11%
+hard   right 40/42  small 31  large 11  human 0  fallback 26%
+new    right 40/42  small 33  large 9  human 0  fallback 21%
+===== cost
+>>> bill(e1['new']['fallback'])
+{'large_only': 376.49, 'small_fallback': 190.07, 'share': 0.505, 'fallback': 0.214}
+>>> bill(e2['new']['fallback'])
+{'large_only': 376.49, 'small_fallback': 190.07, 'share': 0.505, 'fallback': 0.214}
+===== latency
+>>> ev = json.load(open(RESULTS / 'eval.json'))
+>>> for k, v in ev['v2']['latency_ms'].items():
+...     print(k, v)
+small {'n': 530, 'p50': 1.88, 'p95': 5.24}
+fallback {'n': 125, 'p50': 3.64, 'p95': 6.71}
+===== gate
+>>> from distil import gate
+>>> gate.main(['v2'])
+== gate: v2, targets plan
+  PASS  test_accuracy   47/47 vs 45            gap >= -0.05
+  PASS  hard_accuracy   40/42 vs 38            gap >= -0.05
+  PASS  new_accuracy    40/42 vs 39            gap >= -0.05
+  PASS  invalid_labels  0                      <= 0
+  PASS  p95_latency_ms  5.24                   <= 50
+  PASS  fallback_test   5/47 = 0.106           <= 0.2
+  FAIL  fallback_hard   11/42 = 0.262          <= 0.2
+  FAIL  fallback_new    9/42 = 0.214           <= 0.2
+  FAIL  monthly_cost    0.505 of today         <= 0.5
+RELEASE: BLOCKED (3 failed)
+1
+===== change
+>>> gate.verdict('v1', 'v2')
+['fallback_hard']
+>>> gate.verdict('v2', 'v2')
+[]
+>>> gate.wilson(9, 42)
+(0.117, 0.359)
+===== rollback
+>>> with running(V2, mode='large_only') as post:
+...     rb = score(post, NEW)
+>>> show('new', rb)
+new    right 39/42  small 0  large 42  human 0  fallback 100%

@@ -1,0 +1,53 @@
+===== tokens
+>>> tokens("What does error BK-1042 mean?")
+['what', 'does', 'error', 'bk-1042', 'mean']
+>>> tokens("Delivery is FREE over GBP 25.")
+['delivery', 'is', 'free', 'over', 'gbp', '25']
+===== index
+>>> len(docs)
+20
+>>> docs[ids.index("known-issues")][:5]
+['error', 'bk-1042', 'means', 'your', 'payment']
+>>> round(bm25.avgdl, 1)
+25.6
+>>> bm25.k1, bm25.b
+(1.5, 0.75)
+===== topk
+>>> search("What does error BK-1042 mean?")
+known-issues 5.41
+student-discount 2.79
+delivery-uk 0.0
+===== idf
+>>> for w in ["bk-1042", "delivery", "the"]:
+...     print(w, round(bm25.idf[w], 2))
+...
+bk-1042 2.56
+delivery 0.59
+the 0.0
+===== saturation
+>>> score("error", "known-issues")
+3.24
+>>> score("bk-1042", "known-issues")
+2.17
+===== length
+>>> score("physical", "returns-books-2025")
+1.9
+>>> score("physical", "student-discount")
+1.75
+>>> score("physical", "returns-books")
+1.36
+>>> flat = BM25Okapi(docs, b=0)
+>>> flat.get_scores(["physical"]).round(2).max()
+np.float64(1.61)
+>>> [round(float(x),2) for x in flat.get_scores(["physical"]) if x]
+[1.61, 1.61, 1.61]
+===== spain
+>>> q = "How long does delivery to Spain take?"
+>>> search(q, 5)
+student-discount 3.0
+contact 2.96
+returns-books 2.67
+delivery-cost 0.87
+delivery-international 0.82
+>>> "spain" in bm25.idf
+False

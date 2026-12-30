@@ -1,0 +1,94 @@
+===== build.py
+20
+===== gone
+>>> from sentence_transformers import (
+...     SentenceTransformer)
+... 
+>>> from help import ids, texts, metas
+>>> name = "all-MiniLM-L6-v2"
+>>> model = SentenceTransformer(name)
+>>> vecs = model.encode(texts)
+>>> vecs.shape
+(20, 384)
+===== bare
+>>> vecs[0][:3].round(3)
+array([ 0.015, -0.031, -0.034], dtype=float32)
+>>> len(vecs[0])
+384
+===== every
+>>> q = model.encode("Is shipping free?")
+>>> sims = vecs @ q
+>>> len(sims)
+20
+>>> ids[sims.argmax()]
+'delivery-cost'
+===== collection
+>>> import chromadb
+>>> client = chromadb.Client()
+>>> cfg = {"hnsw": {"space": "cosine"}}
+>>> col = client.create_collection(
+...     "help", configuration=cfg)
+... 
+>>> col.count()
+0
+===== add
+>>> col.add(ids=ids, embeddings=vecs,
+...         documents=texts, metadatas=metas)
+... 
+>>> col.count()
+20
+>>> col.add(ids=[ids[0]], embeddings=vecs[:1])
+>>> col.count()
+20
+===== query
+>>> uk = "How long does UK delivery take?"
+>>> res = col.query(
+...     query_embeddings=model.encode([uk]),
+...     n_results=3)
+... 
+>>> top = res["ids"][0]
+>>> dist = res["distances"][0]
+>>> for i, d in zip(top, dist):
+...     print(i, round(d, 3))
+... 
+delivery-uk 0.147
+delivery-international 0.275
+delivery-express 0.345
+===== meta
+>>> r = "Can I return a book after 3 weeks?"
+>>> res = col.query(
+...     query_embeddings=model.encode([r]),
+...     n_results=2)
+... 
+>>> for m in res["metadatas"][0]:
+...     print(m["id"], m["updated"])
+... 
+returns-books 2026-10-15
+returns-books-2025 2025-03-01
+>>> [round(d, 3) for d in res["distances"][0]]
+[0.231, 0.268]
+===== same
+>>> e = model.encode(uk)
+>>> sims = vecs @ e
+>>> ids[sims.argmax()]
+'delivery-uk'
+>>> round(1 - float(sims.max()), 3)
+0.147
+===== knobs
+>>> h = col.configuration["hnsw"]
+>>> h["space"], h["max_neighbors"]
+('cosine', 16)
+>>> h["ef_construction"], h["ef_search"]
+(100, 100)
+===== persist
+>>> import chromadb
+>>> client = chromadb.PersistentClient("helpdb")
+>>> col = client.get_collection("help")
+>>> col.count()
+20
+===== whole.py
+['delivery-uk', 'delivery-international', 'delivery-express']
+===== timing.py (times depend on the machine)
+exact, every vector: 6.3 ms per query
+HNSW ef_search=10: 0.49 ms per query, recall@10 0.73, build 15 s
+HNSW ef_search=100: 0.86 ms per query, recall@10 1.00, build 15 s

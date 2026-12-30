@@ -1,0 +1,102 @@
+===== hook
+>>> from graphrag import *
+>>> import graphrag as g
+>>> q = "What are the main themes in our pages?"
+>>> top(q)
+0.123 preorders
+0.120 ebook-devices
+0.057 student-discount
+>>> show(vector_answer(q))
+The main themes are pre-orders, reading
+ebooks on your devices and the student
+discount.
+===== local
+>>> q1 = "How long does UK delivery take?"
+>>> top(q1)
+0.853 delivery-uk
+0.725 delivery-international
+0.655 delivery-express
+>>> show(vector_answer(q1))
+Standard UK delivery takes 3-5 working days
+from dispatch.
+===== extract
+>>> x = extract("returns-books")
+>>> x["entities"][0]
+['physical book', 'product', 'A printed book']
+===== relations
+>>> s, t, d = x["relations"][0]
+>>> s, t
+('physical book', 'return')
+>>> d
+'returnable within 30 days if unused'
+>>> g.calls = 0
+>>> X = {p: extract(p) for p in text}
+>>> len(X), g.calls
+(18, 18)
+>>> sum(len(x["relations"]) for x in X.values())
+34
+===== graph
+>>> G = build(X)
+>>> G.number_of_nodes(), G.number_of_edges()
+(31, 33)
+>>> G["return"]["refund"]["weight"]
+2
+>>> G["return"]["refund"]["pages"]
+['refunds', 'returns-books']
+===== communities
+>>> cs = find(G)
+>>> [len(c) for c in cs]
+[5, 5, 5, 4, 4, 3, 3, 2]
+>>> show(", ".join(hub(G, c) for c in cs))
+dispatch, delivery charge, ebook, account,
+return, support team, damaged item, BK-1042
+>>> show(", ".join(sorted(cs[0])))
+UK delivery, dispatch, order, pre-order,
+reader points
+===== summary
+>>> for l in links(G, cs[0])[:3]: print(l)
+ebook - pre-order: pre-ordered ebooks download on release day
+order - return: dispatched orders must be returned instead
+order - dispatch: can be cancelled until dispatch
+>>> sums = [summarise(G, c) for c in cs]
+>>> show(sums[0])
+Orders: cancel until dispatch. UK delivery
+takes 3-5 working days from dispatch. Pre-
+orders are charged at dispatch. Orders earn
+points.
+>>> g.calls
+26
+===== mapstep
+>>> parts = [partial(q, s) for s in sums]
+>>> [s for s, a in parts]
+[75, 80, 90, 60, 85, 50, 40, 20]
+>>> best = sorted(parts, key=lambda p: -p[0])
+>>> best[0]
+(90, 'Ebooks have their own rules.')
+>>> best[-1]
+(20, 'Payment errors such as BK-1042.')
+===== reduce
+>>> a = global_answer(q, sums)
+>>> show(a)
+Eight themes: ebooks vs print, returns and
+refunds, delivery prices, orders and
+dispatch, accounts, support, damaged items,
+card errors.
+>>> cov = {p for c in cs for p in pages_of(G, c)}
+>>> len(cov), len(text)
+(18, 18)
+===== cost
+>>> sum(len(t.split()) for t in text.values())
+516
+>>> sum(len(s.split()) for s in sums)
+154
+===== whole.py
+index calls: 26
+Eight themes: ebooks vs print, returns and
+refunds, delivery prices, orders and
+dispatch, accounts, support, damaged items,
+card errors.
+global question calls: 9
+Standard UK delivery takes 3-5 working days
+from dispatch.
+vector RAG calls: 1

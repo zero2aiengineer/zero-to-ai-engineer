@@ -1,0 +1,119 @@
+===== bill
+>>> from month import *
+>>> month()  # made-up volumes and prices
+{'photos': 7.68, 'pdfs': 7.89, 'voice': 0.78, 'video': 3.23, 'replies': 4.01}
+>>> total(month())
+23.59
+===== where
+>>> photo_tokens(4032, 3024)  # one phone photo
+4740
+>>> pdf_tokens(4)  # one 4-page invoice
+18272
+>>> round(NOTE_S * AUDIO_TOK_S)  # one voice note
+241
+>>> frame_tokens(200)  # one 20 s clip, 10 fps
+59800
+===== photo
+>>> image_tokens(4032, 3024)  # before any resize
+15552
+>>> resized_size(4032, 3024, *STANDARD)
+(1270, 952)
+>>> photo_tokens(4032, 3024, STANDARD)
+1564
+>>> resized_size(4032, 3024, *HIGH)
+(2212, 1659)
+>>> photo_tokens(4032, 3024, HIGH)
+4740
+===== resize
+>>> for side in (4032, 2016, 1008, 504):
+...     im = shrink('photo.jpg', side)
+...     print(im.size, photo_tokens(*im.size))
+(4032, 3024) 4740
+(2016, 1512) 3888
+(1008, 756) 972
+(504, 378) 252
+>>> round(1 - 972 / 4740, 2)
+0.79
+===== pdf
+>>> pages('invoice4.pdf')
+4
+>>> pdf_tokens(4), pdf_tokens(2)
+(18272, 9136)
+>>> keep_pages('invoice4.pdf', 'inv2.pdf', 2)
+>>> pages('inv2.pdf')
+2
+===== voice
+>>> [round(seconds(f'note{i}.wav'), 2) for i in (1, 2, 3)]
+[8.18, 8.38, 6.02]
+>>> NOTE_S
+7.53
+>>> mins = 600 * NOTE_S / 60  # made-up volume
+>>> round(mins, 1), round(mins * PER_MIN, 2)
+(75.3, 0.35)
+===== transcript
+>>> AUDIO_TOK_S * 60  # audio tokens a minute
+1920
+>>> round(voice('resend'), 2)  # audio, 3 asks
+0.78
+>>> TEXT_TOK  # rough tokens, one transcript
+33
+>>> round(voice('transcript'), 2)  # once, then text
+0.46
+===== frames
+>>> image_tokens(640, 360)  # one frame
+299
+>>> frame_tokens(200), frame_tokens(20)
+(59800, 5980)
+>>> image_tokens(320, 180)  # half-size frame
+84
+>>> round(usd(30 * frame_tokens(200)), 2)
+3.23
+>>> round(usd(30 * frame_tokens(20)), 2)
+0.32
+===== month
+>>> m = month()
+>>> for k, v in m.items():
+...     print(f'{k:<8} USD {v:6.2f}')
+photos   USD   7.68
+pdfs     USD   7.89
+voice    USD   0.78
+video    USD   3.23
+replies  USD   4.01
+>>> total(m)
+23.59
+===== levers
+>>> l = month(**LEVERS)
+>>> for k in m:
+...     print(f'{k:<8} {m[k]:6.2f} -> {l[k]:6.2f}')
+photos     7.68 ->   1.57
+pdfs       7.89 ->   3.95
+voice      0.78 ->   0.46
+video      3.23 ->   0.32
+replies    4.01 ->   4.01
+>>> total(l), round(1 - total(l) / total(m), 2)
+(10.31, 0.56)
+===== sens
+>>> sensitivity()
+change            USD  vs base
+base            23.59      +0%
+standard tier   18.44     -22%
+photos 1008px   17.48     -26%
+2-page PDFs     19.65     -17%
+transcripts     23.27      -1%
+1 fps video     20.68     -12%
+prices x2       47.19    +100%
+prices x0.5     11.79     -50%
+===== batch
+>>> wait = m['pdfs'] + m['video']  # can wait
+>>> round(total(m) - wait * 0.5, 2)
+18.03
+>>> round(total(l) - (l['pdfs'] + l['video']) * 0.5, 2)
+8.18
+===== cache
+>>> t = pdf_tokens(4)  # one invoice, 3 questions
+>>> t * 3  # no cache
+54816
+>>> round(t * (1.25 + 0.1 + 0.1))  # write, 2 reads
+26494
+>>> round(26494 / 54816, 2)
+0.48

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bookshop-research": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--with", "mcp==2.4.1", "--with", "jsonschema==4.23.0",
+               "--with", "pyyaml==6.0.2", "--with", "tokenizers==0.21.1",
+               "python", "-I", "-B", "research/server.py"],
+      "env": {"HF_HUB_OFFLINE": "1"}
+    }
+  }
+}

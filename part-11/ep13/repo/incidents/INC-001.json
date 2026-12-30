@@ -1,0 +1,11 @@
+{"id": "INC-001", "sev": "SEV2", "date": "2026-12-05", "made_up": true,
+ "what": "helper told 3 customers refunds were approved",
+ "found_by": "a customer email",
+ "timeline": [["Fri 16:40", "prompt edited, no review"],
+              ["Sat 10:12", "first wrong refund promise"],
+              ["Sat 11:30", "customer email; cleo leads"],
+              ["Sat 11:50", "prompt rolled back"]],
+ "cause": "refund line deleted; no log, no gate",
+ "actions": [["change log + pre-commit check", "ben", true],
+             ["release gate on every change", "ben", true],
+             ["re-read gate thresholds in Q1", "asha", false]]}

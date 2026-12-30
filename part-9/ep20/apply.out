@@ -1,0 +1,6 @@
+set   to human    answered right   all   errors caught
+test   4/47 (9%)  43/43 = 1.000    0.979   1 of 1
+hard  16/42 (38%)  24/26 = 0.923    0.714  10 of 12
+hard answered, 95% interval: 0.808 to 1.000
+sure but wrong: 'Sold out again?! When are more coming in?' returns 0.80
+sure but wrong: "What's a good mystery novel for a long train trip?" stock 0.85

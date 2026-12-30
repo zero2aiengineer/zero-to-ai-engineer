@@ -1,0 +1,61 @@
+===== resend
+>>> from pantry import ask, show
+>>> r = ask("How many eggs?", cache=False)
+>>> r.content[0].text
+'You have 12 eggs.'
+>>> r.usage.input_tokens
+2003
+>>> r = ask("Is there milk?", cache=False)
+>>> r.usage.input_tokens
+2003
+===== bill
+>>> 1000 * 2003 * 1.80 / 1_000_000
+3.6054
+>>> round(2000 / 2003 * 100, 1)
+99.9
+===== mark
+>>> show(ask("How many eggs?"))
+write 2000  read 0  new 3
+===== hit
+>>> show(ask("Is there milk?"))
+write 0  read 2000  new 3
+>>> show(ask("Any rice?"))
+write 0  read 2000  new 2
+===== usage
+>>> u = ask("Any rice?").usage
+>>> u.cache_read_input_tokens
+2000
+>>> u.input_tokens
+2
+>>> total = (u.cache_read_input_tokens
+...          + u.cache_creation_input_tokens
+...          + u.input_tokens)
+>>> total
+2002
+===== price
+>>> base = 1.80   # made-up USD per million
+>>> [round(base * m, 2) for m in (1.25, 2, 0.1)]
+[2.25, 3.6, 0.18]
+===== maths
+>>> M = 1_000_000
+>>> plain = 100 * 2000 * 1.80 / M
+>>> cache = (2000*2.25 + 99*2000*0.18) / M
+>>> round(plain, 2), round(cache, 4)
+(0.36, 0.0401)
+>>> 1.25 + 0.1, 1 + 1
+(1.35, 2)
+===== stable
+>>> from pantry import ask_now
+>>> show(ask_now("How many eggs?"))
+write 2002  read 0  new 3
+>>> show(ask_now("Is there milk?"))
+write 2002  read 0  new 3
+===== minimum
+>>> from pantry import ask_short
+>>> show(ask_short("Any rice?"))
+write 0  read 0  new 9
+>>> show(ask_short("Any rice?"))
+write 0  read 0  new 9
+===== whole.py (fresh stub cache)
+2000 0 3
+0 2000 2

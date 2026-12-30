@@ -1,0 +1,53 @@
+>>> from client import ask, get
+>>> import sqlite3; db = sqlite3.connect('logs.db')
+>>> from costs import cost, by
+>>> W = "ts < '2026-12-24'"
+>>> by(db, 'substr(ts,1,10)', W)
+[('2026-12-21', 321, 1.5), ('2026-12-20', 305, 1.49), ('2026-12-23', 316, 1.44), ('2026-12-22', 306, 1.42), ('2026-12-19', 294, 0.71), ('2026-12-18', 300, 0.7), ('2026-12-17', 287, 0.68)]
+>>> r = ask('C003', 'recommend', 'Cosy read?')
+>>> r
+{'mode': 'model', 'cost_usd': 0.01242, 'reply': 'Try The Quiet Garden: calm, short chapters.'}
+>>> LAST = 'SELECT * FROM calls ORDER BY ts DESC'
+>>> db.execute(LAST).fetchone()
+('2026-12-24T00:15:53', 'msg_stub_0001', 'C003', 'recommend', 'rec-v2', 4500, 480, 0, 0)
+>>> N = f'SELECT COUNT(*) FROM calls WHERE {W}'
+>>> db.execute(N).fetchone()
+(2129,)
+>>> u = {'input_tokens': 4500, 'output_tokens': 480,
+...      'cache_creation_input_tokens': 0,
+...      'cache_read_input_tokens': 0}
+>>> 
+>>> h = dict(u, input_tokens=300, output_tokens=150,
+...          cache_read_input_tokens=1800)
+>>> 
+>>> cost(u)  # the recommend call above
+0.01242
+>>> cost(h)  # a help call, mostly cached
+0.002214
+>>> by(db, 'feature', W)
+[('recommend', 558, 4.82), ('help', 720, 1.59), ('order', 851, 1.53)]
+>>> by(db, 'customer', W)
+[('C003', 837, 3.02), ('C001', 641, 2.41), ('C002', 408, 1.58), ('C004', 243, 0.94)]
+>>> by(db, 'prompt_version', W)
+[('rec-v2', 324, 4.02), ('help-v2', 720, 1.59), ('order-v1', 851, 1.53), ('rec-v1', 234, 0.8)]
+>>> print(get('/dashboard.txt'))
+day         USD   (made-up prices)
+12-17   0.68  #######
+12-18   0.70  #######
+12-19   0.71  #######
+12-20   1.49  ###############  ALERT 80%
+12-21   1.50  ###############  ALERT 80%
+12-22   1.42  ##############  ALERT 80%
+12-23   1.44  ##############  ALERT 80%
+12-24   0.01  
+>>> by(db, 'feature', "ts < '2026-12-20'")
+[('recommend', 234, 0.8), ('help', 306, 0.68), ('order', 341, 0.61)]
+>>> A = "ts >= '2026-12-20' AND " + W
+>>> by(db, 'feature', A)
+[('recommend', 324, 4.02), ('order', 510, 0.92), ('help', 414, 0.91)]
+>>> Q = '''SELECT prompt_version, COUNT(*),
+...   ROUND(AVG(input_tokens)), ROUND(AVG(output_tokens))
+...   FROM calls WHERE feature = 'recommend' AND ts < '2026-12-24'
+...   GROUP BY 1'''
+>>> db.execute(Q).fetchall()
+[('rec-v1', 234, 911.0, 199.0), ('rec-v2', 324, 4491.0, 480.0)]

@@ -1,0 +1,73 @@
+===== ask
+>>> from orchestra import *
+>>> orders_of("C003")
+[{'id': 'BK-1004', 'status': 'processing'}, {'id': 'BK-1005', 'status': 'delivered'}]
+>>> customer("C003")["loyalty_points"]
+1200
+===== why
+>>> print(RUI["email"])
+Tracking says delivered. Did both books come?
+>>> orders_of("C004")
+[{'id': 'BK-1006', 'status': 'delivered'}]
+===== plan
+>>> pl = plan(JO)
+>>> for s in pl.subtasks: print(s.target, s.job)
+BK-1004 Say when Bread Every Day will arrive.
+BK-1005 Check the damaged cover claim against policy.
+reader points Say what Jo's 1200 points are worth.
+>>> calls()
+1
+===== rui
+>>> [s.target for s in plan(RUI).subtasks]
+['BK-1006']
+>>> calls()
+2
+===== worker
+>>> LOG.clear(); TOOLLOG.clear()
+>>> print(worker(2, pl.subtasks[1]))  # example reply
+BK-1005 arrived 51 days ago; damage must be reported within 14 days, so no automatic replacement. Pass to staff.
+>>> TOOLLOG
+[(2, 'order_facts', 190), (2, 'help_search', 215)]
+>>> LOG
+[('worker 2', 631), ('worker 2', 1102), ('worker 2', 1585)]
+===== run
+>>> reply = run(JO)
+>>> calls()
+10
+>>> sizes()
+{'orchestrator': 674, 'worker 1': 1537, 'worker 2': 1585, 'worker 3': 857}
+>>> sum(n for _, _, n in TOOLLOG)
+926
+>>> sum(len(f) for f in LAST["found"])
+305
+===== synth
+>>> print(reply)  # example reply
+Hi Jo, Bread Every Day (BK-1004) is still being prepared; standard UK delivery takes 3-5 working days once it is dispatched. Sorry about the Small Engines cover: damage must be reported within 14 days and BK-1005 arrived 51 days ago, so I can't promise a replacement, but our team will review it. Your 1200 points are worth GBP 12 off your next order.
+>>> len(reply)
+351
+===== sections
+>>> SECTIONS
+['order status', 'returns policy']
+>>> len(SECTIONS)
+2
+>>> [s.target for s in plan(JO).subtasks]
+['BK-1004', 'BK-1005', 'reader points']
+>>> [s.target for s in plan(RUI).subtasks]
+['BK-1006']
+===== compare
+>>> reply = run(RUI)
+>>> calls()
+4
+>>> sizes()
+{'orchestrator': 567, 'worker 1': 1060}
+>>> print(reply)  # example reply
+Hi Rui, yes: order BK-1006, with Night Trains and Atlas of Rain, shows as delivered on 2026-12-12. If either book is missing, just reply and we will look into it.
+===== counts (not on screen)
+>>> r = run(JO); LOG
+[('orchestrator', 674), ('worker 1', 623), ('worker 2', 631), ('worker 3', 425), ('worker 2', 1102), ('worker 1', 1011), ('worker 3', 857), ('worker 1', 1537), ('worker 2', 1585), ('orchestrator', 666)]
+>>> TOOLLOG
+[(2, 'order_facts', 190), (1, 'order_facts', 115), (3, 'help_search', 154), (1, 'help_search', 252), (2, 'help_search', 215)]
+>>> LAST["found"]
+['BK-1004 (Bread Every Day) is still processing, not yet dispatched. Standard UK delivery takes 3-5 working days from dispatch.', 'BK-1005 arrived 51 days ago; damage must be reported within 14 days, so no automatic replacement. Pass to staff.', "100 points give GBP 1 off, so Jo's 1200 points are worth GBP 12 off."]
+>>> help_search("standard UK delivery")
+[{'id': 'delivery-uk', 'text': 'Standard UK delivery takes 3-5 working days from dispatch. Orders placed at weekends are dispatched on Monday.\nWe deliver to all UK addresses, including the Scottish Highlands and Northern Ireland, at the same price.'}]

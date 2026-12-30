@@ -1,0 +1,21 @@
+torch 2.16.0 transformers 5.27.1
+load s 1.69
+params 361821120 361.8M
+fp32 1447 MB (params x 4)
+bf16 724 MB (params x 2)
+fp16 724 MB (params x 2)
+footprint fp32 1447 MB
+footprint bf16 724 MB
+'<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nCan I return a book I bought 3 weeks ago?<|im_end|>\n<|im_start|>assistant\n'
+prompt tokens 42
+gen config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "pad_token_id": 2
+}
+
+GREEDY1 "As an AI assistant, I don't have access to your personal data or the specifics of your purchase history. I'm here to assist you with any questions or issues you might have, but I'm not equipped to provide information about your specific purchase."
+GREEDY2 "As an AI assistant, I don't have access to your personal data or the specifics of your purchase history. I'm here to assist you with any questions or issues you might have, but I'm not equipped to provide information about your specific purchase."
+SAMPLE seed 1 "Yes, you can return a book you bought 3 weeks ago. However, it's important to note that the return policy may vary depending on the store, the type of book, and the country you're in. I can guide you on how to check the return policy for your specific store."
+SAMPLE seed 2 "As an AI assistant, I don't have access to your personal data unless you've explicitly shared it with me. I'm here to assist you with any book-related questions or queries. However, I can guide you on how to return a book:\n\n1. **Check the Return Policy**:"
+SAMPLE seed 1 "Yes, you can return a book you bought 3 weeks ago. However, it's important to note that the return policy may vary depending on the store, the type of book, and the country you're in. I can guide you on how to check the return policy for your specific store."

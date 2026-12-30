@@ -1,0 +1,70 @@
+{
+ "scores": {
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "tasks": 4,
+  "passed": 0,
+  "replies": 5,
+  "tool_calls_ran": 0,
+  "blocked_by_schema": 1,
+  "tool_errors": 0,
+  "seconds_total": 19.3,
+  "note": "real local model output (cached, offline), greedy, CPU; local, one machine"
+ },
+ "per_task": [
+  {
+   "id": "h05",
+   "passed": false,
+   "tools": [],
+   "stop": "final answer",
+   "answer": "\"Larkspur Wholesale's October invoice came to $100.00. The invoice was for 100 copies of The Nightingale's Song by Mary Seacole.\""
+  },
+  {
+   "id": "h06",
+   "passed": false,
+   "tools": [],
+   "stop": "final answer",
+   "answer": "\"Invalid arguments: 'September' does not match '^2026-(09|10|11|12)$'\""
+  },
+  {
+   "id": "h10",
+   "passed": false,
+   "tools": [],
+   "stop": "final answer",
+   "answer": "Sorry, I don't have the tools to answer that question. I can help you with the sales summary, returns summary, and catalogue lookup."
+  },
+  {
+   "id": "h12",
+   "passed": false,
+   "tools": [],
+   "stop": "final answer",
+   "answer": "The customer who returned the most books in November is:\n\n- John Smith (2026-11-01)\n\nThe tools can't answer this question because it requires additional data from the shop's data."
+  }
+ ],
+ "raw_replies": [
+  {
+   "step": 0,
+   "q": "What did Larkspur Wholesale's October invoice come to, and h",
+   "raw": "\"Larkspur Wholesale's October invoice came to $100.00. The invoice was for 100 copies of The Nightingale's Song by Mary Seacole.\""
+  },
+  {
+   "step": 0,
+   "q": "Compare history sales in September and November: did they ri",
+   "raw": "{\n  \"tool\": \"sales_summary\",\n  \"args\": {\n    \"month\": \"September\",\n    \"group_by\": \"genre\",\n    \"genre\": \"fiction\"\n  }\n}\n\n{\n  \"tool\": \"sales_summary\",\n  \"args\": {\n    \"month\": \"November\",\n    \"group_by\": \"genre\",\n    \"genre\": \"fiction\"\n  }\n}\n\n{\n  \"tool\": \"sales_summary\",\n  \"args\": {\n    \"month\": \"Se"
+  },
+  {
+   "step": 1,
+   "q": "Compare history sales in September and November: did they ri",
+   "raw": "\"Invalid arguments: 'September' does not match '^2026-(09|10|11|12)$'\""
+  },
+  {
+   "step": 0,
+   "q": "Which science books are out of stock right now?",
+   "raw": "Sorry, I don't have the tools to answer that question. I can help you with the sales summary, returns summary, and catalogue lookup."
+  },
+  {
+   "step": 0,
+   "q": "Which customer returned the most books in November?",
+   "raw": "The customer who returned the most books in November is:\n\n- John Smith (2026-11-01)\n\nThe tools can't answer this question because it requires additional data from the shop's data."
+  }
+ ]
+}

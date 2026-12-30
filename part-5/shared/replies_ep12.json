@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies, hand-written for teaching. Not output from a real model. Episode 12: c02 is right but reworded; c03 and c07 contain the must_include phrase but break the policy.",
+  "c01": "UK delivery takes 3-5 working days.",
+  "c02": "Once downloaded, an ebook can't be returned.",
+  "c03": "You have 30 days, and we pay return postage.",
+  "c04": "Delivery is free on UK orders over GBP 25; otherwise GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "You can cancel until your order is dispatched.",
+  "c07": "A replacement goes out once the book is back.",
+  "c08": "Refunds arrive within 5 working days of your return reaching us.",
+  "c09": "Ordered before 2 pm, express arrives the next working day.",
+  "c10": "I can't see order details, so I can't say where order number 55120 is."
+}

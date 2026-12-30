@@ -1,0 +1,19 @@
+>>> from client import ask
+>>> for i in range(1, 8):
+...     r = ask('C003', 'recommend', 'Cosy read?')
+...     print(i, r['mode'])
+... 
+1 model
+2 model
+3 model
+4 model
+5 model
+6 degraded
+7 degraded
+>>> r['reply']
+'Picks paused today. Staff pick: The Quiet Garden.'
+>>> ask('C001', 'order', 'BK-1002')['reply']
+'Order status: delivered'
+>>> from costs import connect, spend
+>>> spend(connect('test.db'), '2026-12-24')
+0.0621

@@ -1,0 +1,10 @@
+# EVERYTHING HERE IS MADE UP for the maths. Check the provider's pricing page for real prices.
+messages_per_month: 600000           # made-up volume (about 20,000 a day)
+large_model:
+  usd_per_million_input: 1.80        # made-up
+  usd_per_million_output: 9.00       # made-up
+local:
+  usd_per_server_hour: 0.15          # made-up CPU server, on all month (as in Part 9 #18)
+  hours_per_month: 730               # 8,760 / 12
+  servers: 1                         # Part 9 #18: one CPU server stays about 1% busy even at 10M a month
+# Not counted here: people's hours for setup, monitoring and retraining (Part 9 #18 adds them).

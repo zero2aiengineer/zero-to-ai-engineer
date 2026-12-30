@@ -1,0 +1,61 @@
+=== ship
+>>> import json
+>>> v2 = json.load(open("replies_v2.json"))
+>>> v2["c02"]
+'Ebooks cannot be returned once downloaded.'
+>>> v2["c05"]
+'Delivery to France takes 7-14 working days.'
+=== nobody
+>>> v2["c08"]
+'Refunds can take up to 30 days.'
+=== ask-again
+>>> f = open("runs_c09_v1.json")
+>>> runs = json.load(f)["runs"]
+>>> ["next working day" in r for r in runs]
+[True, True, True, False, True]
+>>> runs[3]
+'Express delivery takes 3-5 working days.'
+=== odds
+>>> ok = 4 / 5
+>>> round(ok ** 2, 2)
+0.64
+>>> round(ok ** 10, 2)
+0.11
+=== fix
+>>> from evals import *
+>>> v1 = json.load(open("replies_v1.json"))
+>>> v2["c02"]
+'Ebooks cannot be returned once downloaded.'
+>>> passed(cases[1], v1), passed(cases[1], v2)
+(False, True)
+=== spot
+>>> for c in [cases[1], cases[4]]:
+...     print(c["id"], passed(c, v2))
+... 
+c02 True
+c05 True
+=== leak
+>>> v2["c07"]
+'Please return it within 30 days for a refund.'
+>>> passed(cases[6], v2), passed(cases[7], v2)
+(False, False)
+=== run-all
+>>> len(cases)
+10
+>>> score(v1), score(v2)
+(7, 7)
+=== per-case
+>>> for c in cases:
+...     a, b = passed(c, v1), passed(c, v2)
+...     if a != b: print(c["id"], a, b)
+... 
+c02 False True
+c05 False True
+c07 True False
+c08 True False
+=== v3
+>>> v3 = json.load(open("replies_v3.json"))
+>>> score(v3)
+9
+>>> fails(v1), fails(v3)
+(['c02', 'c05', 'c10'], ['c10'])

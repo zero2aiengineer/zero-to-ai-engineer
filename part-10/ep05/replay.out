@@ -1,0 +1,73 @@
+===== schedule
+>>> import torch
+>>> from toy import T, betas, abar
+>>> T
+1000
+>>> round(betas[0].item(), 4)
+0.0001
+>>> round(betas[-1].item(), 4)
+0.02
+>>> s = abar.sqrt()  # how much image is kept
+>>> ts = (250, 500, 1000)
+>>> [round(s[t - 1].item(), 3) for t in ts]
+[0.724, 0.28, 0.006]
+===== forward
+>>> from toy import noisy
+>>> from lab import book, similarity
+>>> x0 = book()  # 28 x 28, scaled to [-1, 1]
+>>> g = torch.Generator().manual_seed(1)
+>>> eps = torch.randn(x0.shape, generator=g)
+>>> xs = {t: noisy(x0, torch.tensor([t]), eps)
+...       for t in (250, 500, 1000)}
+>>> [similarity(xs[t], x0) for t in xs]
+[0.531, 0.182, 0.018]
+===== predict
+>>> from toy import Net
+>>> from lab import load, batch_loss
+>>> _ = torch.manual_seed(0)
+>>> fresh = Net()
+>>> sum(p.numel() for p in fresh.parameters())
+572001
+>>> batch_loss(fresh)  # untrained
+1.039
+>>> net = load()
+>>> batch_loss(net)    # after training
+0.011
+===== loss
+>>> import json
+>>> log = json.load(open("loss.json"))
+>>> log["steps"], log["batch"], log["seconds"]
+(6000, 128, 1312.2)
+>>> L = log["loss"]
+>>> round(L[0], 3)                 # first step
+1.038
+>>> round(sum(L[-500:]) / 500, 3)  # last 500
+0.012
+===== sample
+>>> from toy import sample
+>>> import time; t0 = time.perf_counter()
+>>> x, frames = sample(net, label=0, seed=7,
+...     keep=(1000, 750, 500, 250, 100, 0))
+>>> round(time.perf_counter() - t0, 1)  # seconds
+3.1
+>>> from lab import nearest
+>>> nearest(x[0])
+'book'
+===== steer
+>>> outs = [sample(net, label=c, seed=7)[0]
+...         for c in (0, 1, 2)]
+>>> [nearest(o[0]) for o in outs]
+['book', 'B', 'star']
+>>> from collections import Counter
+>>> mix = sample(net, label=3, n=48, seed=2)[0]
+>>> Counter(nearest(m) for m in mix)  # no label
+Counter({'B': 20, 'book': 16, 'star': 12})
+===== guidance
+>>> from lab import match, spread
+>>> G = {}
+>>> for w in (0, 3):
+...     G[w], _ = sample(net, 0, n=48, w=w, seed=2)
+...     print(w, match(G[w], 0), spread(G[w]))
+0 1.0 19.74
+3 1.0 18.08
+saved forward.png frames.png labels.png guide0.png guide3.png

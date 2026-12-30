@@ -1,0 +1,94 @@
+===== run 1 (as shipped)
+{"answer": "Sorry, BK-1001 arrived on 2026-11-24, so the 14-day return window has closed."}
+POST /ask 200 2.28s
+trace cd613e30d8f16adf91b7584a2265b1f5
+POST /ask           2280 ms  helper
+  retrieve          1338 ms  helper
+    POST /search    1315 ms  search
+      load index    1311 ms  search
+      score pages      0 ms  search
+  model call 1       360 ms  helper
+  tool get_order      17 ms  helper
+  model call 2       560 ms  helper
+===== run 2 (search skips archived pages)
+{"answer": "Yes. BK-1001 arrived on 2026-11-24, and today is the last day of the 30-day window."}
+POST /ask 200 2.13s
+trace 7ce42c8218072e8c35bf992dc9e9c616
+POST /ask           2124 ms  helper
+  retrieve          1213 ms  helper
+    POST /search    1212 ms  search
+      load index    1210 ms  search
+      score pages      0 ms  search
+  model call 1       354 ms  helper
+  tool get_order       1 ms  helper
+  model call 2       553 ms  helper
+[{'help.ids': ['returns-books', 'account-delete'], 'help.archived': 0}]
+===== replay
+===== first
+>>> start = tracer.start_as_current_span
+>>> with start("POST /ask"):
+...     time.sleep(0.2)
+>>> s = mem.get_finished_spans()[0]
+>>> s.name, s.parent
+('POST /ask', None)
+>>> f"{s.context.trace_id:032x}"
+'216363698b529b4a97b750923ceb3ffd'
+>>> round((s.end_time - s.start_time) / 1e6)
+207
+===== nest
+>>> mem.clear()
+>>> with start("POST /ask"):
+...     with start("retrieve"):
+...         time.sleep(0.1)
+...     with start("model call 1"):
+...         time.sleep(0.05)
+>>> spans = mem.get_finished_spans()
+>>> [s.name for s in spans]
+['retrieve', 'model call 1', 'POST /ask']
+>>> len({s.context.trace_id for s in spans})
+1
+>>> root = spans[-1]
+>>> spans[0].parent == root.context
+True
+===== attrs
+>>> mem.clear()
+>>> with start("model call 1") as span:
+...     span.set_attribute("model.stub", True)
+...     span.set_attribute("stop_reason", "tool_use")
+>>> dict(mem.get_finished_spans()[0].attributes)
+{'model.stub': True, 'stop_reason': 'tool_use'}
+===== found
+>>> from glob import glob
+>>> from tree import load, ms
+>>> spans = load(glob("run1/*.jsonl"))
+>>> by = {s["name"]: s for s in spans}
+>>> slow = ms(by["load index"])
+>>> total = ms(by["POST /ask"])
+>>> slow, total
+(1311, 2280)
+>>> round(100 * slow / total)
+58
+>>> a = by["score pages"]["attributes"]
+>>> a["help.ids"]
+['returns-books-2025', 'returns-books']
+>>> a["help.archived"]
+1
+===== inject
+>>> mem.clear()
+>>> headers = {}
+>>> with start("retrieve") as span:
+...     inject(headers)
+>>> print(headers["traceparent"])
+00-8cb4a0d7d62256758a7d43b578633074-65aa9c8279f248b0-03
+>>> f"{span.context.span_id:016x}"
+'65aa9c8279f248b0'
+===== extract
+>>> ctx = extract(headers)
+>>> with start("POST /search", context=ctx) as s:
+...     pass
+>>> s.context.trace_id == span.context.trace_id
+True
+>>> s.parent.span_id == span.context.span_id
+True
+>>> s.parent.is_remote
+True

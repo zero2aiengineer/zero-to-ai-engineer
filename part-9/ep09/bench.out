@@ -1,0 +1,3 @@
+{"model": "teacher (6 layers)", "layers": 6, "params": 22713601, "embeddings": 11918592, "layers_params": 10646784, "other": 148225, "ms_per_query": 18.7}
+{"model": "student (2 layers, ours)", "layers": 2, "params": 15615745, "embeddings": 11918592, "layers_params": 3548928, "other": 148225, "ms_per_query": 7.0}
+{"model": "MiniLM-L2-v2 (as published)", "layers": 2, "params": 15615745, "embeddings": 11918592, "layers_params": 3548928, "other": 148225, "ms_per_query": 7.4}

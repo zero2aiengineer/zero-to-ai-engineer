@@ -1,0 +1,48 @@
+== surprise
+>>> flop_per_token = 2 * 361_821_120
+>>> round(flop_per_token * 174.8 / 1e9, 1)
+126.5
+>>> round(126.5 / 5462.5 * 100, 1)
+2.3
+== matmul
+>>> n = 4096
+>>> n * n
+16777216
+>>> 2 * n ** 3
+137438953472
+== intensity
+>>> n, B = 4096, 4
+>>> moved = 3 * n * n * B
+>>> round(2 * n**3 / moved, 1)
+682.7
+>>> round(n * n / moved, 3)
+0.083
+>>> round(5462.5 / 221.9)
+25
+== pertoken
+>>> n = 361_821_120
+>>> round(n * 2 / 1e9 * 174.8, 1)
+126.5
+>>> round(n * 4 / 1e9 * 117.1, 1)
+169.5
+>>> round(174.8 / 117.1, 2)
+1.49
+== dtypes
+>>> import torch
+>>> for dt in [torch.float32, torch.bfloat16,
+...            torch.float16, torch.int8]:
+...     print(dt, torch.zeros(1, dtype=dt).element_size())
+torch.float32 4
+torch.bfloat16 2
+torch.float16 2
+torch.int8 1
+>>> torch.tensor(70000.0, dtype=torch.float16)
+tensor(inf, dtype=torch.float16)
+>>> torch.tensor(70000.0, dtype=torch.bfloat16)
+tensor(70144., dtype=torch.bfloat16)
+== sizing
+>>> weights = 8e9 * 2 / 1e9
+>>> kv_tok = 2 * 32 * 8 * 128 * 2
+>>> kv = kv_tok * 8192 * 4 / 1e9
+>>> round(weights, 1), kv_tok, round(kv, 1)
+(16.0, 131072, 4.3)

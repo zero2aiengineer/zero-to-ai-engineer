@@ -1,0 +1,11 @@
+SmolLM2-360M-Instruct as planner: 0/4 tasks, 17.9 s (local, one machine)
+  h05 FAIL tools [] stop final answer
+  h06 FAIL tools [] stop final answer
+  h10 FAIL tools [] stop final answer
+  h12 FAIL tools [] stop final answer
+blocked by schema 1, tool errors 0
+  raw step 0: '"Larkspur Wholesale\'s October invoice came to $100.00. The invoice was for 100 copies of The Nightingale\'s Son'
+  raw step 0: '{\n  "tool": "sales_summary",\n  "args": {\n    "month": "September",\n    "group_by": "genre",\n    "genre": "fict'
+  raw step 1: '"Invalid arguments: \'September\' does not match \'^2026-(09|10|11|12)$\'"'
+  raw step 0: "Sorry, I don't have the tools to answer that question. I can help you with the sales summary, returns summary,"
+  raw step 0: "The customer who returned the most books in November is:\n\n- John Smith (2026-11-01)\n\nThe tools can't answer th"

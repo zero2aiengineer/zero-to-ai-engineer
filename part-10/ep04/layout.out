@@ -1,0 +1,5 @@
+tesseract default, slip01: total = 38.
+Vision as returned, slip01: total = None
+tesseract --psm 6, slip03: total = 28.98
+Vision slip01 lines 9-11: ['Total GBP', 'Paid by card', '10.99']
+Vision slip01 last amounts: ['38.98', '38.98']

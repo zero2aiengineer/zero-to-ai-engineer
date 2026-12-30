@@ -1,0 +1,183 @@
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key               | Status  | 
+------------------+---------+-
+classifier.weight | MISSING | 
+classifier.bias   | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] early stopping required metric_for_best_model, but did not find eval_accuracy so early stopping is disabled
+## dataset
+>>> files = {"train": "train.jsonl",
+...          "validation": "validation.jsonl",
+...          "test": "test.jsonl"}
+>>> ds = load_dataset("json", data_files=files)
+... 
+>>> {k: v.num_rows for k, v in ds.items()}
+{'train': 110, 'validation': 16, 'test': 54}
+>>> ds["train"][0]["text"]
+'reset my password please'
+>>> ds["train"][0]
+{'text': 'reset my password please', 'label': 'account'}
+>>> ds["train"].features
+{'text': Value('string'), 'label': Value('string')}
+## map
+>>> tok = AutoTokenizer.from_pretrained(NAME)
+>>> label2id = {l: i for i, l in enumerate(LABELS)}
+>>> def prep(batch):
+...     enc = tok(batch["text"], truncation=True)
+...     enc["label"] = [label2id[l]
+...                     for l in batch["label"]]
+...     return enc
+... 
+>>> ds = ds.map(prep, batched=True)
+>>> ds["train"][0]["input_ids"]
+[101, 25141, 2026, 20786, 3531, 102]
+>>> tok.decode(ds["train"][0]["input_ids"])
+'[CLS] reset my password please [SEP]'
+>>> ds["train"][0]["label"]
+4
+>>> [len(x) for x in ds["train"][:4]["input_ids"]]
+[6, 9, 10, 10]
+>>> tok.model_max_length
+512
+## model
+>>> id2label = {i: l for l, i in label2id.items()}
+>>> set_seed(9)
+>>> Auto = AutoModelForSequenceClassification
+>>> model = Auto.from_pretrained(
+...     NAME, num_labels=6,
+...     id2label=id2label, label2id=label2id)
+... 
+>>> type(model).__name__
+'BertForSequenceClassification'
+>>> model.classifier
+Linear(in_features=384, out_features=6, bias=True)
+>>> model.config.id2label[1]
+'returns'
+>>> f"{sum(p.numel() for p in model.parameters()):,}"
+'22,715,526'
+## args
+>>> args = TrainingArguments(
+...     output_dir="runs",
+...     learning_rate=1e-4,
+...     num_train_epochs=20,
+...     per_device_train_batch_size=16,
+...     eval_strategy="epoch",
+...     save_strategy="epoch",
+...     logging_strategy="epoch",
+...     load_best_model_at_end=True,
+...     metric_for_best_model="accuracy",
+...     save_total_limit=2,
+...     seed=9,
+...     use_cpu=True, report_to="none",
+...     disable_tqdm=True)
+... 
+>>> args.lr_scheduler_type
+<SchedulerType.LINEAR: 'linear'>
+>>> args.weight_decay
+0.0
+>>> args.device
+device(type='cpu')
+## trainer
+>>> def compute_metrics(p):
+...     pred = p.predictions.argmax(-1)
+...     y = p.label_ids
+...     acc = (pred == y).mean()
+...     f1 = f1_score(y, pred, average="macro")
+...     return {"accuracy": round(float(acc), 3),
+...             "macro_f1": round(float(f1), 3)}
+... 
+>>> trainer = Trainer(
+...     model=model, args=args,
+...     train_dataset=ds["train"],
+...     eval_dataset=ds["validation"],
+...     processing_class=tok,
+...     data_collator=DataCollatorWithPadding(tok),
+...     compute_metrics=compute_metrics,
+...     callbacks=[EarlyStoppingCallback(
+...         early_stopping_patience=3)])
+... 
+## train
+>>> out = trainer.train()
+{'loss': '1.69', 'grad_norm': '1.565', 'learning_rate': '9.571e-05', 'epoch': '1'}
+{'eval_loss': '1.476', 'eval_accuracy': '0.75', 'eval_macro_f1': '0.286', 'eval_runtime': '0.0972', 'eval_samples_per_second': '164.5', 'eval_steps_per_second': '20.57', 'epoch': '1'}
+{'loss': '1.419', 'grad_norm': '2.187', 'learning_rate': '9.071e-05', 'epoch': '2'}
+{'eval_loss': '1.149', 'eval_accuracy': '0.812', 'eval_macro_f1': '0.467', 'eval_runtime': '0.0308', 'eval_samples_per_second': '518.8', 'eval_steps_per_second': '64.85', 'epoch': '2'}
+{'loss': '1.162', 'grad_norm': '2.047', 'learning_rate': '8.571e-05', 'epoch': '3'}
+{'eval_loss': '0.8921', 'eval_accuracy': '0.875', 'eval_macro_f1': '0.643', 'eval_runtime': '0.0447', 'eval_samples_per_second': '358', 'eval_steps_per_second': '44.75', 'epoch': '3'}
+{'loss': '0.916', 'grad_norm': '2.113', 'learning_rate': '8.071e-05', 'epoch': '4'}
+{'eval_loss': '0.6882', 'eval_accuracy': '0.875', 'eval_macro_f1': '0.598', 'eval_runtime': '0.0401', 'eval_samples_per_second': '399', 'eval_steps_per_second': '49.87', 'epoch': '4'}
+{'loss': '0.6878', 'grad_norm': '1.505', 'learning_rate': '7.571e-05', 'epoch': '5'}
+{'eval_loss': '0.5528', 'eval_accuracy': '0.938', 'eval_macro_f1': '0.778', 'eval_runtime': '0.0402', 'eval_samples_per_second': '397.7', 'eval_steps_per_second': '49.72', 'epoch': '5'}
+{'loss': '0.5219', 'grad_norm': '1.603', 'learning_rate': '7.071e-05', 'epoch': '6'}
+{'eval_loss': '0.4198', 'eval_accuracy': '1', 'eval_macro_f1': '1', 'eval_runtime': '0.0544', 'eval_samples_per_second': '293.9', 'eval_steps_per_second': '36.74', 'epoch': '6'}
+{'loss': '0.392', 'grad_norm': '1.312', 'learning_rate': '6.571e-05', 'epoch': '7'}
+{'eval_loss': '0.3351', 'eval_accuracy': '1', 'eval_macro_f1': '1', 'eval_runtime': '0.0385', 'eval_samples_per_second': '415.1', 'eval_steps_per_second': '51.89', 'epoch': '7'}
+{'loss': '0.3042', 'grad_norm': '1.095', 'learning_rate': '6.071e-05', 'epoch': '8'}
+{'eval_loss': '0.2663', 'eval_accuracy': '1', 'eval_macro_f1': '1', 'eval_runtime': '0.0545', 'eval_samples_per_second': '293.7', 'eval_steps_per_second': '36.72', 'epoch': '8'}
+{'loss': '0.2443', 'grad_norm': '1.041', 'learning_rate': '5.571e-05', 'epoch': '9'}
+{'eval_loss': '0.2178', 'eval_accuracy': '1', 'eval_macro_f1': '1', 'eval_runtime': '0.0418', 'eval_samples_per_second': '383', 'eval_steps_per_second': '47.88', 'epoch': '9'}
+{'train_runtime': '18.57', 'train_samples_per_second': '53.3', 'train_steps_per_second': '3.392', 'train_loss': '0.8153', 'epoch': '9'}
+[train time: 19.1 s, local, one machine, CPU]
+>>> out.global_step, round(out.metrics["epoch"])
+(63, 9)
+>>> trainer.state.best_model_checkpoint
+'runs/checkpoint-42'
+>>> trainer.state.best_metric
+1.0
+>>> sorted(os.listdir("runs"))
+['checkpoint-42', 'checkpoint-63']
+>>> [(round(h["epoch"]), h["eval_accuracy"]) for h in trainer.state.log_history if "eval_accuracy" in h]
+[(1, 0.75), (2, 0.812), (3, 0.875), (4, 0.875), (5, 0.938), (6, 1.0), (7, 1.0), (8, 1.0), (9, 1.0)]
+>>> [(round(h["epoch"]), round(h["loss"], 3)) for h in trainer.state.log_history if "loss" in h]
+[(1, 1.69), (2, 1.419), (3, 1.162), (4, 0.916), (5, 0.688), (6, 0.522), (7, 0.392), (8, 0.304), (9, 0.244)]
+## test
+>>> m = trainer.evaluate(ds["test"],
+...         metric_key_prefix="test")
+{'test_loss': '0.7462', 'test_accuracy': '0.815', 'test_macro_f1': '0.653', 'test_runtime': '0.2031', 'test_samples_per_second': '265.8', 'test_steps_per_second': '34.46', 'epoch': '9'}
+... 
+>>> m["test_accuracy"], m["test_macro_f1"]
+(0.815, 0.653)
+>>> round(m["test_loss"], 3)
+0.746
+## save
+>>> trainer.model is model
+True
+>>> model.save_pretrained("router-model")
+>>> _ = tok.save_pretrained("router-model")
+>>> saved = sorted(os.listdir("router-model"))
+>>> print(*saved, sep="\n")
+config.json
+model.safetensors
+tokenizer.json
+tokenizer_config.json
+>>> round(os.path.getsize("router-model/model.safetensors") / 1e6, 1)
+90.9
+>>> json.load(open("router-model/config.json"))["id2label"]
+{'0': 'orders', '1': 'returns', '2': 'delivery', '3': 'stock', '4': 'account', '5': 'other'}
+## pipeline
+>>> router = pipeline("text-classification",
+...                   model="router-model",
+...                   device="cpu")
+... 
+>>> router("Has BK-1003 shipped yet?")
+[{'label': 'orders', 'score': 0.8573086261749268}]
+>>> router("Do you deliver on Saturdays?")
+[{'label': 'delivery', 'score': 0.569402813911438}]
+>>> router("Can I preorder Small Habits?")
+[{'label': 'stock', 'score': 0.6685799956321716}]
+>>> router("my card was charged twice")
+[{'label': 'account', 'score': 0.30798855423927307}]
+>>> router("how do i change my email address")
+[{'label': 'account', 'score': 0.4296480715274811}]
+## misses
+>>> wrong = [(r["text"], r["label"], s["label"]) for r, s in zip(test_rows, said) if s["label"] != r["label"]]
+>>> len(wrong)
+10
+>>> Counter((w[1], w[2]) for w in wrong).most_common()
+[(('returns', 'stock'), 7), (('other', 'returns'), 1), (('other', 'delivery'), 1), (('account', 'returns'), 1)]
+>>> wrong
+[('Can you recommend a book for a 10 year old?', 'other', 'returns'), ('Python for Beginners arrived damaged, what now? thanks', 'returns', 'stock'), ('Are you hiring?', 'other', 'delivery'), ('where can i see my past orders?', 'account', 'returns'), ('Stars Over Lisbon arrived damaged, what now? thanks', 'returns', 'stock'), ('A Year of Soups arrived damaged, what now?', 'returns', 'stock'), ('Hi, Small Habits arrived damaged, what now?', 'returns', 'stock'), ('Hi, The Lighthouse Keeper arrived damaged, what now?', 'returns', 'stock'), ('The Clockmaker arrived damaged, what now?', 'returns', 'stock'), ('The Quiet Garden arrived damaged, what now?', 'returns', 'stock')]
+>>> sum(s["label"] == r["label"] for r, s in zip(test_rows, said)) / len(test_rows)
+0.8148148148148148

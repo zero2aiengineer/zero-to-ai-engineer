@@ -1,0 +1,42 @@
+{"id": "n01", "text": "Dear Bookshop Helper team, I placed order BK-1093 on the 2nd and would be grateful for an update on its status. Kind regards, J.", "label": "orders", "style": "formal"}
+{"id": "n02", "text": "hv u sent BK-1078 yet?? need it 4 sat", "label": "orders", "style": "textspeak"}
+{"id": "n03", "text": "My nephew's birthday is on Sunday and I ordered a present from you about a week ago, but the confirmation email only says it is being prepared. Is it actually going to leave soon?", "label": "orders", "style": "story"}
+{"id": "n04", "text": "I was wondering whether it is still possible to add a second book to the order I placed this morning", "label": "orders", "style": "polite"}
+{"id": "n05", "text": "BK-1066. status?", "label": "orders", "style": "fragment"}
+{"id": "n06", "text": "Please could you stop BK-1081 from going out, I've bought it elsewhere", "label": "orders", "style": "polite"}
+{"id": "n07", "text": "The courier's website says my parcel was handed over yesterday but your page still shows nothing for BK-1059", "label": "orders", "style": "story"}
+{"id": "n08", "text": "wheres my stuff, paid ages ago", "label": "orders", "style": "textspeak"}
+{"id": "n09", "text": "Dear Sir or Madam, the book I received on Tuesday has water damage along the bottom edge. Please advise how I may obtain a replacement.", "label": "returns", "style": "formal"}
+{"id": "n10", "text": "pages 40-72 r missing from my copy, want a new 1", "label": "returns", "style": "textspeak"}
+{"id": "n11", "text": "I bought a cookbook as a gift and my sister already has it. It is still in the wrapping. What do I need to do to get my money back?", "label": "returns", "style": "story"}
+{"id": "n12", "text": "You sent me a German edition instead of the English one I ordered", "label": "returns", "style": "fragment"}
+{"id": "n13", "text": "refund pls, book fell apart after 1 read", "label": "returns", "style": "textspeak"}
+{"id": "n14", "text": "Could you confirm whether the refund for my returned parcel has been processed?", "label": "returns", "style": "polite"}
+{"id": "n15", "text": "Is there a returns label I can print at home?", "label": "returns", "style": "fragment"}
+{"id": "n16", "text": "Good afternoon. Would you be able to tell me whether you deliver to the Channel Islands, and if so, what it costs?", "label": "delivery", "style": "formal"}
+{"id": "n17", "text": "do u ship 2 the netherlands", "label": "delivery", "style": "textspeak"}
+{"id": "n18", "text": "I live on a farm with no street name and couriers often get lost. Can I leave instructions for whoever delivers?", "label": "delivery", "style": "story"}
+{"id": "n19", "text": "next day delivery possible?", "label": "delivery", "style": "fragment"}
+{"id": "n20", "text": "If I order on a Friday evening, when would it normally reach me in Leeds?", "label": "delivery", "style": "polite"}
+{"id": "n21", "text": "What do you charge to send a heavy box set to Northern Ireland?", "label": "delivery", "style": "polite"}
+{"id": "n22", "text": "Dear team, I am searching for a first edition of a 1950s poetry collection. Do you ever have rare books in?", "label": "stock", "style": "formal"}
+{"id": "n23", "text": "got any manga?", "label": "stock", "style": "textspeak"}
+{"id": "n24", "text": "My book club has chosen a novel that came out last month and we need eight copies. Could you tell me if you have that many?", "label": "stock", "style": "story"}
+{"id": "n25", "text": "when is the new cookbook by that tv chef out in paperback", "label": "stock", "style": "textspeak"}
+{"id": "n26", "text": "Would it be possible to reserve the last copy you have of the atlas in the window?", "label": "stock", "style": "polite"}
+{"id": "n27", "text": "pre-order the next one in the series pls", "label": "stock", "style": "textspeak"}
+{"id": "n28", "text": "Out of stock online, is it on the shelf in your shop?", "label": "stock", "style": "fragment"}
+{"id": "n29", "text": "Dear Bookshop Helper, I would like to change the email address associated with my profile. Thank you.", "label": "account", "style": "formal"}
+{"id": "n30", "text": "cant log in, says wrong pw", "label": "account", "style": "textspeak"}
+{"id": "n31", "text": "I moved house last month and every time I check out it still shows my old address in my profile. How do I change it?", "label": "account", "style": "story"}
+{"id": "n32", "text": "unsubscribe", "label": "account", "style": "fragment"}
+{"id": "n33", "text": "Please delete all my details and close my account.", "label": "account", "style": "polite"}
+{"id": "n34", "text": "Can I remove the old card I saved last year?", "label": "account", "style": "polite"}
+{"id": "n35", "text": "Two-step sign-in is locking me out, help", "label": "account", "style": "fragment"}
+{"id": "n36", "text": "Dear Sir or Madam, I am writing to ask whether your shop would host a book launch for a local author in the spring.", "label": "other", "style": "formal"}
+{"id": "n37", "text": "r u open on bank holidays", "label": "other", "style": "textspeak"}
+{"id": "n38", "text": "We are a primary school and would love a bookseller to visit and talk to the children about reading. Is that something you ever do?", "label": "other", "style": "story"}
+{"id": "n39", "text": "do u buy second hand books", "label": "other", "style": "textspeak"}
+{"id": "n40", "text": "Do you have toilets in the shop?", "label": "other", "style": "fragment"}
+{"id": "n41", "text": "Could you recommend something like a cosy crime series for my dad?", "label": "other", "style": "polite"}
+{"id": "n42", "text": "Are you hiring for Christmas?", "label": "other", "style": "fragment"}

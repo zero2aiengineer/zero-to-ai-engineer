@@ -1,0 +1,85 @@
+== test
+model     test accuracy (47 messages)
+majority  0.277
+rules     1.000
+logreg    0.936
+lora      0.979
+== counts
+test messages per class:
+orders 13 returns 13 delivery 6 stock 12 account 1 other 2
+== matrix
+true \ predicted  ord ret del sto acc oth
+orders            13   0   0   0   0   0
+returns            0  12   0   1   0   0
+delivery           0   0   6   0   0   0
+stock              0   0   0  12   0   0
+account            0   0   0   0   1   0
+other              0   0   0   0   0   2
+== report lora te
+== boot
+rules   1.000  95% interval 1.000 to 1.000
+logreg  0.936  95% interval 0.851 to 1.000
+lora    0.979  95% interval 0.936 to 1.000
+== cv
+majority  mean 0.310  folds 0.189 to 0.395
+rules     mean 0.929  folds 0.824 to 1.000
+logreg    mean 0.883  folds 0.771 to 0.975
+lora      mean 0.936  folds 0.800 to 1.000
+lora vs rules: better 8, tied 3, worse 14 of 25
+== hard
+model     test (47)  hard (42)  hard 95% interval
+majority  0.277      0.167      0.071 to 0.286
+rules     1.000      0.357      0.214 to 0.500
+logreg    0.936      0.595      0.452 to 0.738
+lora      0.979      0.714      0.571 to 0.857
+== misses
+Any update on what I bought on Monday? | orders -> returns
+Still waiting on my purchase from last week, what's happening? | orders -> returns
+Where do I post a book I'm sending back? | returns -> account
+Do you offer click and collect? | delivery -> other
+Is postage cheaper if I buy three books at once? | delivery -> other
+I'm after a copy of Moby Dick, do you carry it? | stock -> delivery
+Sold out again?! When are more coming in? | stock -> returns
+Please send receipts to my new work inbox instead | account -> returns
+Please stop the marketing newsletters | account -> other
+Do you wrap presents? | other -> stock
+Do you take payment by bank transfer? | other -> account
+What's a good mystery novel for a long train trip? | other -> stock
+== regress
+test: fixed 3, broke 1, change +0.043 (95% -0.043 to +0.128)
+  broke: how do i return maps of the sea? -> stock
+hard: fixed 10, broke 5, change +0.119 (95% -0.048 to +0.286)
+  broke: Any update on what I bought on Monday? -> returns
+  broke: Still waiting on my purchase from last week, what's happening? -> returns
+  broke: Where do I post a book I'm sending back? -> account
+  broke: I'm after a copy of Moby Dick, do you carry it? -> delivery
+  broke: Sold out again?! When are more coming in? -> returns
+== report lora hard
+== report lora te
+              precision    recall  f1-score   support
+
+      orders       1.00      1.00      1.00        13
+     returns       1.00      0.92      0.96        13
+    delivery       1.00      1.00      1.00         6
+       stock       0.92      1.00      0.96        12
+     account       1.00      1.00      1.00         1
+       other       1.00      1.00      1.00         2
+
+    accuracy                           0.98        47
+   macro avg       0.99      0.99      0.99        47
+weighted avg       0.98      0.98      0.98        47
+
+== report lora hard
+              precision    recall  f1-score   support
+
+      orders       1.00      0.71      0.83         7
+     returns       0.60      0.86      0.71         7
+    delivery       0.83      0.71      0.77         7
+       stock       0.71      0.71      0.71         7
+     account       0.71      0.71      0.71         7
+       other       0.57      0.57      0.57         7
+
+    accuracy                           0.71        42
+   macro avg       0.74      0.71      0.72        42
+weighted avg       0.74      0.71      0.72        42
+

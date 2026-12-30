@@ -1,0 +1,92 @@
+{
+ "slip01.png": {
+  "name": "clean",
+  "tess": 0.0,
+  "tess_ms": 132,
+  "vision": 0.0,
+  "vision_ms": 271,
+  "tess_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\n\nDate 2026-12-02\nCustomer C004\n\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip02.png": {
+  "name": "small font",
+  "tess": 0.0,
+  "tess_ms": 105,
+  "vision": 0.0,
+  "vision_ms": 257,
+  "tess_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\n\nDate 2026-12-02\nCustomer C004\n\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip03.png": {
+  "name": "tiny font",
+  "tess": 0.07,
+  "tess_ms": 95,
+  "vision": 0.0,
+  "vision_ms": 251,
+  "tess_text": "BOOKSHOP ORDER SLIP\n\n‘Order &X-1006\n\nDate 2026-12-02\n\n‘customer COO\n\nNight Trains 10.99\nAlas of Rain 18.00\nsubtotal 28.99\nPostage 3.99\nTotal GaP 28.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip04.png": {
+  "name": "rotated 5°",
+  "tess": 0.043,
+  "tess_ms": 115,
+  "vision": 0.091,
+  "vision_ms": 282,
+  "tess_text": "BOOKSHOP ORDER SLIP\n\norder BK-1006\n\npate 2026-12-02\n\ncustomer C004\n\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\npostage 9-98\nTotal GBP 38.98\npaid by card 38-98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\n28.99\nSubtotal 9.99\nPostage 38.98\nTotal GBP 38.98\nPaid by card\nThank you for reading"
+ },
+ "slip05.png": {
+  "name": "low contrast",
+  "tess": 0.08,
+  "tess_ms": 133,
+  "vision": 0.0,
+  "vision_ms": 271,
+  "tess_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\n\nDate 2026-12-02\nCustomer C004\n\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 75}. )8)\nPostage 8), 813)\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip06.png": {
+  "name": "noise",
+  "tess": 0.797,
+  "tess_ms": 97,
+  "vision": 0.005,
+  "vision_ms": 277,
+  "tess_text": "BOOKSHOP ORDER SLIP\nPaid by card 38.98\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38,98\nThank you for reading"
+ },
+ "slip07.png": {
+  "name": "blur",
+  "tess": 0.043,
+  "tess_ms": 129,
+  "vision": 0.0,
+  "vision_ms": 277,
+  "tess_text": "BOOKSHOP ORDER SLIP\nOrder 6x-1006\n\nDate 2026-12-02\nCustomer C0e4\n\nNight Treins 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.9\nTotel Ger 38.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip08.jpg": {
+  "name": "photo-like",
+  "tess": 0.214,
+  "tess_ms": 123,
+  "vision": 0.0,
+  "vision_ms": 274,
+  "tess_text": "BOOKSHOP ORDER SL\nOrder BK-1006\nDate 2026-12-02 —\nCustomer C004\nNight Trains\n\nAtlas of Rain — 4\nSubtotal mS\nPostage aa\nTotal GBP.\n\nPaid by card\nThank you for ree\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer C004\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ },
+ "slip09.png": {
+  "name": "two columns",
+  "tess": 0.67,
+  "tess_ms": 132,
+  "vision": 0.665,
+  "vision_ms": 271,
+  "tess_text": "BOOKSHOP ORDER SLIP Night Trains 10.99\nOrder BK-1006 Atlas of Rain 18.00\nDate 2026-12-02 Subtotal 28.99\nCustomer CQ04 Postage 9,99\nDeliver to C004 Total GBP 38.98\nThank you for reading Paid by card 38.98\n",
+  "vision_text": "BOOKSHOP ORDER SLIP Night Trains 10.99\nOrder BK-1006 Atlas of Rain 18.00\nDate 2026-12-02 Subtotal 28.99\nCustomer C004 Postage 9.99\nDeliver to C004 Total GBP 38.98\nThank you for reading Paid by card 38.98"
+ },
+ "slip10.png": {
+  "name": "handwriting font",
+  "tess": 0.016,
+  "tess_ms": 129,
+  "vision": 0.021,
+  "vision_ms": 295,
+  "tess_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\n\nDate 202E-12-02\n\nCustomer C004\n\nNight Trains 10.99\nAtlas of Rain 18.00\nSubtotal 28.29\nPostage 9-99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading\n",
+  "vision_text": "BOOKSHOP ORDER SLIP\nOrder BK-1006\nDate 2026-12-02\nCustomer COO4\nNight Trains 1099\nAtlas of Rain 18.00\nsubtotal 28.99\nPostage 9.99\nTotal GBP 38.98\nPaid by card 38.98\nThank you for reading"
+ }
+}

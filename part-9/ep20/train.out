@@ -1,0 +1,9 @@
+fold 0 train 107 val 26 acc 25 / 26 4.1s
+fold 1 train 106 val 27 acc 27 / 27 4.4s
+fold 2 train 108 val 25 acc 16 / 25 4.4s
+fold 3 train 103 val 30 acc 30 / 30 4.3s
+fold 4 train 108 val 25 acc 23 / 25 4.4s
+trainable 76,038 of 22,791,564 (0.3336%)
+loss epoch 1 1.720  epoch 20 0.027  5.4 s
+test 46/47   hard 30/42
+merged max prob diff 6.556510925292969e-07

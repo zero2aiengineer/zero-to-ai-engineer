@@ -1,0 +1,61 @@
+## hook
+>>> import json
+>>> R = json.load(open("results_ep17.json"))
+>>> sum(R["old"].values()) / 200
+0.75
+>>> sum(R["new"].values()) / 200
+0.81
+## overlap
+>>> def half(p, n):
+...     return round(1.96*(p*(1-p)/n)**0.5, 3)
+>>> half(0.75, 200), half(0.81, 200)
+(0.06, 0.054)
+## pair
+>>> old, new = R["old"], R["new"]
+>>> old.keys() == new.keys()
+True
+>>> len(old)
+200
+>>> ids = sorted(old)
+>>> a = [old[i] for i in ids]
+>>> b = [new[i] for i in ids]
+## diff
+>>> d = [y - x for x, y in zip(a, b)]
+>>> d.count(1), d.count(-1), d.count(0)
+(16, 4, 180)
+>>> sum(d) / len(d)
+0.06
+## se
+>>> from statistics import stdev
+>>> def se(xs): return stdev(xs) / len(xs) ** 0.5
+>>> round(se(d), 4)
+0.022
+## ci
+>>> m, s = sum(d) / len(d), se(d)
+>>> round(m - 1.96 * s, 3), round(m + 1.96 * s, 3)
+(0.017, 0.103)
+## unpaired
+>>> s2 = (se(a) ** 2 + se(b) ** 2) ** 0.5
+>>> round(s2, 4)
+0.0414
+>>> round(m - 1.96*s2, 3), round(m + 1.96*s2, 3)
+(-0.021, 0.141)
+## corr
+>>> from statistics import correlation
+>>> r = correlation(a, b)
+>>> round(r, 2)
+0.72
+>>> x = se(a)**2 + se(b)**2 - 2*r*se(a)*se(b)
+>>> round(x ** 0.5, 4)
+0.022
+## zero
+>>> def verdict(lo, hi):
+...     if lo > 0: return "better"
+...     if hi < 0: return "worse"
+...     return "can't tell yet"
+>>> verdict(0.017, 0.103)
+'better'
+>>> verdict(-0.021, 0.141)
+"can't tell yet"
+>>> verdict(-0.09, -0.01)
+'worse'

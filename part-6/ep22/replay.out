@@ -1,0 +1,85 @@
+===== hook
+>>> from notes import *
+>>> from rag import *
+>>> grep("list grow")
+[]
+>>> grep("growing")
+['python-lists#mutable-default-arguments']
+===== parse
+>>> len(notes)
+15
+>>> sorted(notes[0][0])
+['id', 'title', 'topic', 'updated']
+===== chunk
+>>> len(chunks)
+40
+>>> ids[2]
+'evals#regression'
+>>> print(BY_ID[ids[2]]["text"][:46])
+Evals. Regression. Run the same test set after
+===== twoways
+>>> vecs.shape
+(40, 384)
+>>> g = "python-lists#mutable-default-arguments"
+>>> q1 = ("Why does my list grow every time "
+...       "I call the function?")
+>>> ranks_of(q1, g)
+(12, 1, 8)
+>>> g2 = "llm-apis#a-messages-request"
+>>> ranks_of("What is max_tokens?", g2)
+(2, 4, 3)
+===== rrf
+>>> rrf(["a", "b"], ["b", "c"])
+['b', 'a', 'c']
+>>> round(1/61 + 1/62, 4)
+0.0325
+===== filter
+>>> q = "How do I fuse BM25 and cosine scores?"
+>>> show(search(q, keep=everything))
+rag-hybrid-draft#rrf
+rag-bm25#the-idea
+rag-bm25#exact-codes
+>>> show(search(q))
+rag-bm25#the-idea
+rag-bm25#exact-codes
+rag-hybrid#rrf
+===== prompt
+>>> peek(prompt(q, search(q)))
+Answer only from the notes below.
+Cite the chunk id in [ ] after each sentence.
+If the notes do not say, reply: I don't know.
+
+<note id="rag-bm25#the-idea">BM25 keyword sea...
+<note id="rag-bm25#exact-codes">BM25 keyword ...
+<note id="rag-hybrid#rrf">Hybrid search. RRF....
+
+Question: How do I fuse BM25 and cosine scores?
+===== answer
+>>> answer, bad = ask(q)
+>>> print(answer)
+Add 1 / (k + rank) from each list [rag-hybrid#rrf].
+It fuses ranks, not scores [rag-hybrid#rrf].
+>>> bad
+[]
+>>> ask("How do I sort a list?")
+("I don't know.", [])
+===== eval
+>>> from evaluate import *
+>>> len(qs)
+10
+>>> report(keyword)
+{'recall@3': 0.6, 'mrr': 0.38}
+>>> report(meaning)
+{'recall@3': 0.8, 'mrr': 0.778}
+>>> report(hybrid)
+{'recall@3': 0.6, 'mrr': 0.497}
+===== verdict
+>>> ranks(hybrid)
+[8, 4, 1, 5, 16, 2, 3, 2, 1, 1]
+>>> ranks(meaning)
+[1, 3, 1, 1, 5, 1, 4, 1, 1, 1]
+>>> report(meaning, k=5)
+{'recall@5': 1.0, 'mrr': 0.778}
+===== whole.py
+{'recall@3': 0.8, 'mrr': 0.778}
+('Add 1 / (k + rank) from each list [rag-hybrid#rrf].\nIt fuses ranks, not scores [rag-hybrid#rrf].', [])

@@ -1,0 +1,86 @@
+===== wrong
+>>> from find import terms, search, tokens
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 22241.21it/s]
+>>> from chunk import by_size, by_heading
+>>> from bot import ask
+>>> q = "Can I return a personalised book?"
+>>> for hit in search(q, [terms], k=4):
+...     print(hit)
+... 
+('returns-books', 0.623)
+('returns-ebooks', 0.567)
+('damaged', 0.548)
+('terms#0', 0.47)
+===== reply
+>>> ask(q, search(q, [terms]))
+'Yes. You have 30 days, with a free label.'
+===== why
+>>> from find import model
+>>> len(terms.split())
+979
+>>> tokens(terms)
+1198
+>>> model.max_seq_length
+256
+===== size
+>>> parts = by_size(terms, 60)
+>>> len(parts)
+17
+>>> search(q, parts)
+[('terms#9', 0.732), ('returns-books', 0.623)]
+>>> ask(q, search(q, parts))
+'No, unless it is damaged or the name is wrong.'
+===== cut
+>>> parts[9][-18:]
+'If we spell a name'
+>>> parts[10][:44]
+'wrongly, we print a new copy free of charge.'
+===== miss
+>>> q2 = "What if you spell my name wrong?"
+>>> search(q2, parts)
+[('terms#9', 0.249), ('damaged', 0.168)]
+>>> ask(q2, search(q2, parts))
+'You can send it back, as the name is wrong.'
+===== overlap
+>>> lap = by_size(terms, 60, overlap=15)
+>>> len(lap)
+22
+>>> search(q2, lap)
+[('terms#13', 0.379), ('terms#12', 0.249)]
+>>> ask(q2, search(q2, lap))
+'We print a new copy free of charge.'
+===== cost
+>>> q3 = "Can I replace a lost gift card?"
+>>> search(q3, lap)
+[('terms#14', 0.696), ('gift-cards', 0.539)]
+>>> lap[14][:27]
+'replacement free of charge.'
+>>> ask(q3, search(q3, lap))
+'Yes, we send a replacement free of charge.'
+===== heading
+>>> secs = by_heading(terms)
+>>> len(secs)
+17
+>>> secs[9][:36]
+'## 9. Signed and personalised copies'
+===== headwin
+>>> search(q3, secs)
+[('terms#11', 0.602), ('gift-cards', 0.539)]
+>>> ask(q3, search(q3, secs))
+'No. Lost gift cards cannot be replaced.'
+>>> search(q2, secs)[0]
+('terms#9', 0.277)
+>>> search(q, secs)[0]
+('terms#9', 0.704)
+===== maxsize
+>>> from chunk import chunks
+>>> max(tokens(s) for s in secs)
+99
+>>> len(chunks(terms))
+17
+===== whole.py
+[('terms#11', 0.602), ('gift-cards', 0.539)]
+No. Lost gift cards cannot be replaced.

@@ -1,0 +1,31 @@
+# Trace review (episode 9): three held-out failures read span by span (results/holdout_traces.jsonl,
+# python -m research.view results/holdout_traces.jsonl h02). Classes are this project's own.
+# "where" = which part to fix. planner = the rule-based stand-in for the model (not shipped).
+reviewed:
+  - task: h02
+    question: "most common return reason in September, and how many copies"
+    trace: "1 call, returns_summary(month 2026-09, group_by reason): right tool, right arguments"
+    went_wrong: "the answer added up all 31 returns instead of naming the top reason (changed_mind, 13)"
+    class: "answer misreads correct results"
+    where: "planner"
+  - task: h07
+    question: "wrong-item returns in November, and whose books they mostly were"
+    trace: "1 call, returns_summary(reason wrong_item, group_by title): 'whose' was not read as supplier"
+    went_wrong: "total right (10), but it named a title (Night Trains) instead of Northgate Books"
+    class: "wrong argument"
+    where: "planner"
+  - task: h09
+    question: "days to return a physical book, per the help pages"
+    trace: "2 calls, search_help and an unneeded returns_summary ('return' matched a sales-data rule)"
+    went_wrong: "quoted the 'damaged' page (14 days) instead of 'returns-books' (30 days)"
+    class: "extra tool call + wrong page used"
+    where: "planner (took the first page only; search_help's word-overlap ranking put 'damaged' first)"
+not_reviewed_in_detail:
+  - task: h12
+    went_wrong: "answered 'which customer' with a title; returns carry no customer, so it should decline"
+    class: "answered when it should decline"
+    where: "planner"
+lessons:
+  - all four failures sit in the stand-in planner, none in the loop, caps, MCP server or gates
+  - task-level tool-call accuracy was 1.0 and hid h07's wrong argument; argument-level recall 0.941 shows it
+  - these traces have now been read: change the planner or prompt because of them, and you need a fresh held-out set

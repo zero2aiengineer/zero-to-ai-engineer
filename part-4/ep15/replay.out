@@ -1,0 +1,77 @@
+===== guess
+>>> a = (60*8.70 + 4*43.50) / 1e6  # Model A
+>>> c = (60*0.62 + 4*3.10) / 1e6  # Model C
+>>> round(a * 600_000), round(c * 600_000)
+(418, 30)
+>>> round(418 / 30, 1)
+13.9
+===== cheap-fail
+>>> from pantry import ask
+>>> q = "What did the pantry cost in total?"
+>>> ask(q, "model-c")
+'45.10'
+>>> round(3.20 + 1.10 + 4.50, 2)
+8.8
+>>> ask(q, "model-a")
+'8.80'
+===== testset
+>>> import json
+>>> f = open("tests.jsonl")
+>>> TESTS = [json.loads(s) for s in f]
+>>> len(TESTS)
+10
+>>> TESTS[6]["q"], TESTS[6]["want"]
+('How much flour is left?', 'NOT IN LIST')
+===== grade
+>>> from choose import grade
+>>> grade("  12  ", "12")
+True
+>>> grade("Rice", "rice")
+True
+>>> grade("About 12.", "12")
+False
+===== score
+>>> from choose import score, PRICES
+>>> models = ["model-a", "model-b", "model-c"]
+>>> for m in models: print(m, score(m))
+model-a 1.0
+model-b 0.9
+model-c 0.7
+===== price
+>>> from pantry import send
+>>> from choose import cost
+>>> u = send(TESTS[0]["q"], "model-b").usage
+>>> u.input_tokens, u.output_tokens
+(60, 4)
+>>> cost("model-b", u)
+0.000144
+===== month
+>>> for m in PRICES: print(m, cost(m, u))
+model-a 0.000696
+model-b 0.000144
+model-c 4.96e-05
+>>> N = 600_000   # calls a month
+>>> {m: round(cost(m, u) * N) for m in PRICES}
+{'model-a': 418, 'model-b': 86, 'model-c': 30}
+===== speed
+>>> from choose import secs
+>>> for m in PRICES: print(m, secs(m))
+model-a 0.8
+model-b 0.4
+model-c 0.2
+===== pick
+>>> from choose import measure, pick
+>>> rows = [measure(m) for m in PRICES]
+>>> pick(rows)
+'model-b'
+>>> pick(rows, bar=1.0)
+'model-a'
+>>> print(pick(rows, max_secs=0.3))
+None
+===== table (check only)
+>>> for x in rows: print(x["model"], x["score"], x["usd"], round(x["usd"] * N), x["secs"])   [len 90]
+model-a 1.0 0.0006960000000000001 418 0.8
+model-b 0.9 0.000144 86 0.4
+model-c 0.7 4.96e-05 30 0.2
+===== whole.py
+model-b

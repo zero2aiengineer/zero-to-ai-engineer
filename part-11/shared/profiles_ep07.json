@@ -1,0 +1,6 @@
+[
+ {"id": "C001", "name": "Sam Patel", "email": "sam@example.com", "phone": "07700 900101", "address": "1 Example Road", "postcode": "ZY1 1AB", "birthday": "1990-04-02", "marketing": true, "card_last4": "1111", "loyalty_points": 340, "notes": "Prefers email."},
+ {"id": "C002", "name": "Alex Moreau", "email": "alex@example.com", "phone": "07700 900202", "address": "2 Sample Street", "postcode": "ZY2 2DE", "birthday": "1985-11-19", "marketing": false, "card_last4": "4242", "loyalty_points": 0, "notes": "Ships to France."},
+ {"id": "C003", "name": "Jo Kim", "email": "jo@example.com", "phone": "020 7946 0303", "address": "3 Test Lane", "postcode": "YY3 3FG", "birthday": "1978-06-30", "marketing": true, "card_last4": "4444", "loyalty_points": 1200, "notes": "Gift orders in December."},
+ {"id": "C004", "name": "Rui Costa", "email": "rui@example.com", "phone": "07700 900404", "address": "4 Demo Avenue", "postcode": "YY4 4HJ", "birthday": "1995-01-15", "marketing": false, "card_last4": "5556", "loyalty_points": 75, "notes": "Asked about Spanish delivery."}
+]

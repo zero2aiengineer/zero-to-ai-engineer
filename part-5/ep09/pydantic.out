@@ -1,0 +1,5 @@
+qty=2
+1 validation error for StrictItem
+qty
+  Input should be a valid integer [type=int_type, input_value='2', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type

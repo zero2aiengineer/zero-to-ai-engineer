@@ -1,0 +1,132 @@
+===== chatty
+>>> from pantry import *
+>>> reply = ask("Give the eggs line as JSON.")
+>>> print(reply)
+Sure! Here is the eggs line:
+{"item": "eggs", "qty": 12, "usd": 3.2}
+===== crash
+>>> import json
+>>> json.loads(reply)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+===== shape
+>>> reply = ask("Eggs as JSON, any keys.")
+>>> data = json.loads(reply)
+>>> data
+{'name': 'eggs', 'price': '3.20 USD'}
+>>> data["usd"]
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: 'usd'
+===== json
+>>> text = '{"item": "eggs", "qty": 12}'
+>>> data = json.loads(text)
+>>> data["qty"] * 2
+24
+>>> type(data)
+<class 'dict'>
+===== schema
+>>> SCHEMA["required"]
+['item', 'qty', 'usd']
+>>> SCHEMA["properties"]["qty"]
+{'type': 'integer'}
+===== send
+>>> r = send(SCHEMA)
+>>> r.content[0].text
+'{"item": "eggs", "qty": 12, "usd": 3.2}'
+>>> json.loads(r.content[0].text)["usd"]
+3.2
+===== model
+>>> Line.model_json_schema()["required"]
+['item', 'qty', 'usd']
+>>> Line.model_json_schema()["properties"]["qty"]
+{'title': 'Qty', 'type': 'integer'}
+===== validate
+>>> good = '{"item":"eggs","qty":12,"usd":3.2}'
+>>> Line.model_validate_json(good)
+Line(item='eggs', qty=12, usd=3.2)
+>>> bad = '{"item":"eggs","qty":"lots","usd":3.2}'
+>>> Line.model_validate_json(bad)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/pydantic/main.py", line 847, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Line
+qty
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='lots', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing
+===== rules
+>>> neg = '{"item":"rice","qty":1,"usd":-4.5}'
+>>> Line.model_validate_json(neg)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/pydantic/main.py", line 847, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Line
+usd
+  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-4.5, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal
+===== parse
+>>> p = extract().parsed_output
+>>> p.lines[0]
+Line(item='eggs', qty=12, usd=3.2)
+>>> round(sum(x.usd for x in p.lines), 2)
+8.8
+===== stop
+>>> r = send(SCHEMA, max_tokens=3)
+>>> r.stop_reason
+'max_tokens'
+>>> r.content[0].text
+'{"item": "eggs", "qty":'
+>>> r = extract(max_tokens=8)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "code/pantry.py", line 67, in extract
+    return client.messages.parse(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 2176, in parse
+    return self._post(
+           ^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_base_client.py", line 1845, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_base_client.py", line 1367, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_base_client.py", line 1408, in _request
+    result = self._process_response(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_base_client.py", line 1716, in _process_response
+    return api_response.parse()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_response.py", line 362, in parse
+    parsed = self._options.post_parser(parsed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 2148, in parser
+    return parse_response(
+           ^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/lib/_parse/_response.py", line 61, in parse_response
+    value={**content.to_dict(), "parsed_output": parse_text(content.text, output_format)},
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/lib/_parse/_response.py", line 20, in parse_text
+    return adapted_type.validate_json(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/pydantic/type_adapter.py", line 466, in validate_json
+    return self.validator.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Pantry
+  Invalid JSON: EOF while parsing a value at line 1 column 60 [type=json_invalid, input_value='{"lines": [{"item": "egg..., "usd": 3.2}, {"item":', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+===== whole.py
+Total: USD 8.80

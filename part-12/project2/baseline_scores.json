@@ -1,0 +1,67 @@
+{
+ "field_accuracy": {
+  "all": 0.831,
+  "text": 0.948,
+  "scan": 0.656
+ },
+ "fields_right": "266/320",
+ "per_field": {
+  "supplier": {
+   "scan": 0.125,
+   "all": 0.65,
+   "text": 1.0
+  },
+  "invoice_number": {
+   "scan": 0.875,
+   "all": 0.95,
+   "text": 1.0
+  },
+  "invoice_date": {
+   "scan": 0.688,
+   "all": 0.825,
+   "text": 0.917
+  },
+  "currency": {
+   "scan": 1.0,
+   "all": 1.0,
+   "text": 1.0
+  },
+  "lines": {
+   "scan": 0.312,
+   "all": 0.525,
+   "text": 0.667
+  },
+  "net_total": {
+   "scan": 0.75,
+   "all": 0.9,
+   "text": 1.0
+  },
+  "vat_total": {
+   "scan": 0.688,
+   "all": 0.875,
+   "text": 1.0
+  },
+  "total": {
+   "scan": 0.812,
+   "all": 0.925,
+   "text": 1.0
+  }
+ },
+ "docs_all_fields_right": {
+  "all": 16,
+  "text": 16,
+  "scan": 0
+ },
+ "median_ms": {
+  "text": 0.7,
+  "scan": 166.3
+ },
+ "docs_per_minute": 880.0,
+ "wall_s": 2.73,
+ "usd_per_doc": 0.0,
+ "docs_with_a_wrong_field": 24,
+ "accepted_but_wrong": 24,
+ "planted_caught": 0,
+ "planted_total": 7,
+ "review_rate": 0.0
+}

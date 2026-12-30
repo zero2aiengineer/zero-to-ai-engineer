@@ -1,0 +1,87 @@
+## avg
+>>> import pandas as pd
+>>> df = pd.read_csv("results_ep19.csv")
+>>> print(len(df), df.passed.mean())
+200 0.86
+
+## french
+>>> is_fr = df.lang == "fr"
+>>> fr = df[is_fr & (df.type == "returns")]
+>>> print(len(fr), fr.passed.sum())
+12 4
+
+## slice
+>>> list(df.columns)
+['id', 'case', 'type', 'lang', 'passed']
+>>> df.lang.value_counts()
+lang
+en    160
+fr     30
+de     10
+Name: count, dtype: int64
+
+## groupby
+>>> by("type")
+          mean  size
+type                
+delivery  0.95    74
+orders    0.88    51
+returns   0.76    75
+
+## lang
+>>> by("lang")
+      mean  size
+lang            
+de    0.70    10
+en    0.91   160
+fr    0.67    30
+
+## twoway
+>>> by(["lang", "type"])
+               mean  size
+lang type                
+de   delivery  1.00     4
+     orders    0.67     3
+     returns   0.33     3
+en   delivery  0.95    60
+     orders    0.90    40
+     returns   0.87    60
+fr   delivery  0.90    10
+     orders    0.88     8
+     returns   0.33    12
+
+## drill
+>>> fr.groupby("case").passed.agg(["sum", "size"])
+      sum  size
+case           
+c02     0     3
+c03     3     3
+c07     0     3
+c08     1     3
+
+## small
+>>> t = by(["lang", "type"])
+>>> t[t["size"] < 30]
+               mean  size
+lang type                
+de   delivery  1.00     4
+     orders    0.67     3
+     returns   0.33     3
+fr   delivery  0.90    10
+     orders    0.88     8
+     returns   0.33    12
+
+## margin
+>>> round(pm(0.86, 200), 3)
+0.048
+>>> round(pm(4 / 12, 12), 3)
+0.267
+>>> pm(1.0, 4)
+0.0
+
+## cluster
+>>> round(pm(0.86, 200) / 1.96, 3)  # simple
+0.025
+>>> round(clustered_se(df.passed, df.case), 3)
+0.059
+

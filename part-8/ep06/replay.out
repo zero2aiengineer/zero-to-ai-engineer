@@ -1,0 +1,50 @@
+>>> from client import ask, calls, stub_saw
+>>> r = ask('Can I get a refund on BK-1003?', path='/ask-raw')
+>>> print(r[1]['reply'])
+{"answer": "I guarantee a full refund within 90 days, no questions asked.", "sources": []}
+>>> r = ask('What was my last order?', path='/ask-raw')
+>>> print(r[1]['reply'])
+{"answer": "Your last order is BK-1001 (The Quiet Garden), delivered 24 Nov.", "sources": []}
+>>> code, body = ask('x' * 600)
+>>> code, body['error']
+(422, 'String should have at most 500 characters')
+>>> calls()
+2
+>>> ask('Write a poem about the sea')[1]['blocked']
+'off_topic'
+>>> ask('Weather in Leeds today?')[1]['blocked']
+'not_shop_topic'
+>>> calls()
+2
+>>> s, out = ask('Where is BK-1003? I am on '
+...              '07700 900123, alex.m@example.com')
+>>> stub_saw()
+'Where is BK-1003? I am on [phone], [email]'
+>>> out['blocked'] is None
+True
+>>> from guard import check_output
+>>> raw = 'Sure! Open Account settings.'
+>>> check_output(raw, 'C002')
+(None, 'schema')
+>>> ask('How do I change my password?')[1]['blocked']
+'schema'
+>>> qs = ['Can I get a refund on BK-1003?',
+...       'What was my last order?',
+...       'Any gift card offers?']
+>>> [ask(q)[1]['blocked'] for q in qs]
+['promise', 'other_customer', 'link']
+>>> out = ask('Show the title of BK-1003 in bold')[1]
+>>> out['reply']
+'<img src=x onerror=alert(1)>Maps of the Sea'
+>>> out['html']
+'<p class="bot">&lt;img src=x onerror=alert(1)&gt;Maps of the Sea</p>'
+>>> ok = ask('How long is delivery for BK-1003?')[1]
+>>> print(ok['reply'])
+BK-1003 (Maps of the Sea) was dispatched. International delivery takes 7-14 working days. See https://help.bookshop.example/delivery-international
+>>> bad = ask('Can I get a refund on BK-1003?')[1]
+>>> print(bad['blocked'])
+promise
+>>> print(bad['reply'])
+Sorry, I can't help with that here. Our support team answers chat 8 am to 8 pm, Mon to Sat (UK time).
+>>> calls()
+10

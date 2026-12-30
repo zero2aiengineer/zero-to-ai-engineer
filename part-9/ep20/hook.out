@@ -1,0 +1,4 @@
+'Do you offer click and collect?'
+  router: other  confidence 0.34  (true label: delivery)
+"What's a good mystery novel for a long train trip?"
+  router: stock  confidence 0.85  (true label: other)

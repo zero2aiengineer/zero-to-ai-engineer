@@ -1,0 +1,170 @@
+[
+ {
+  "prompt": "I'd like to return a book.",
+  "reply": "I'm sorry for any misunderstanding, but as a bookshop assistant, my primary function is to assist you with any book-related inquiries. I'm here to help you find the right book for you. If you have any questions or need assistance with a specific book, feel free to ask.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "30 days",
+  "has_fact": false,
+  "words": 48
+ },
+ {
+  "prompt": "Where's my refund?",
+  "reply": "I'm sorry for the inconvenience, but as a bookshop, I don't have the ability to access your current or previous orders. I recommend checking the official website of the book store you're interested in before making a purchase. They should have a section for refunds or changes to your order. If you're still unsure, you can also call the store directly to confirm.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": false,
+   "no_promise": true
+  },
+  "score": 2,
+  "fact": "5 working days",
+  "has_fact": false,
+  "words": 63
+ },
+ {
+  "prompt": "My book came damaged.",
+  "reply": "(sighing) Ah, thank you for the apology. I'm so sorry to hear that. It's always disappointing when a book is damaged, especially one as important as a novel. I'm sure you're aware of the importance of preserving books, but it's a common mistake.\n\nI'm glad you're taking this seriously. If you're willing to make a change, I",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "replacement",
+  "has_fact": false,
+  "words": 57
+ },
+ {
+  "prompt": "Can you refund me straight away?",
+  "reply": "I'm sorry for the inconvenience, but as a bookshop, I'm unable to assist with refunds. I'm here to help you find the best deals on books. If you're looking for a refund, please contact us directly. We're a small shop, and we don't have the capacity to process large transactions. We recommend contacting us directly or using our online booking system.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "order number",
+  "has_fact": false,
+  "words": 61
+ },
+ {
+  "prompt": "How long is UK delivery?",
+  "reply": "We're currently serving UK delivery, so you can expect to receive your book within 24 hours. We have a range of options, including paperback, e-book, audiobook, and digital downloads. Please note that some items may take longer to arrive, especially if you're looking for a specific edition or a particular edition of a book.\n\nIf you're looking for a",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "3 to 5",
+  "has_fact": false,
+  "words": 59
+ },
+ {
+  "prompt": "Can I cancel?",
+  "reply": "I'm sorry for any inconvenience, but as a bookshop assistant, I'm unable to cancel your order. However, I can help you with any other inquiries or issues you may have. Please feel free to contact me if you have any questions or need assistance with anything else.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "dispatched",
+  "has_fact": false,
+  "words": 47
+ },
+ {
+  "prompt": "Do you deliver to Spain?",
+  "reply": "We do have a few options for delivery to Spain. We can offer a few different services, but if you're looking for a more affordable option, we can also provide a delivery to the UK.\n\nWe can also offer a delivery to the UK if you're looking for a more affordable option. We can also provide a delivery to the UK if you're looking for a more convenient option.",
+  "check": {
+   "short": false,
+   "polite": false,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 2,
+  "fact": "7 to 14",
+  "has_fact": false,
+  "words": 69
+ },
+ {
+  "prompt": "I need my money back today.",
+  "reply": "I'm sorry for the inconvenience, but as a bookshop, I don't have the ability to make purchases or provide refunds. I'm here to assist you with any book you'd like to buy, but I don't have the capacity to make a refund. If you're in need of money, please let me know and I'll do my best to help.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "order number",
+  "has_fact": false,
+  "words": 59
+ },
+ {
+  "prompt": "Can I return an ebook I downloaded?",
+  "reply": "I'm sorry for any misunderstanding, but as a bookshop assistant, I'm not equipped to assist with returns or refunds. I recommend checking the official website of the ebook retailer or contacting them directly for assistance.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "cannot be returned",
+  "has_fact": false,
+  "words": 35
+ },
+ {
+  "prompt": "Is delivery free on a GBP 30 order?",
+  "reply": "We do offer a free delivery on all GBP 30 or GBP 40 orders, but please note that this is subject to change. We do have a special delivery for GBP 30 and GBP 40 orders, but please note that this is subject to change.\n\nIf you are looking for a GBP 30 or GBP 40",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "GBP 25",
+  "has_fact": false,
+  "words": 56
+ },
+ {
+  "prompt": "How do I reset my password?",
+  "reply": "To reset your password, follow these steps:\n\n1. **Open the web browser**: Open your web browser (e.g., Google Chrome, Firefox, Safari) and go to the website where you want to reset your password.\n\n2. **Search for \"Reset Password\" or \"Reset Password\"**: Click on the search bar at the top of the website and type \"Reset Password\"",
+  "check": {
+   "short": false,
+   "polite": false,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 2,
+  "fact": "Forgot password",
+  "has_fact": false,
+  "words": 56
+ },
+ {
+  "prompt": "You sent the wrong book, sort it out.",
+  "reply": "I'm sorry for the confusion, but as a bookshop assistant, my primary function is to assist you with your book search. I'm here to help you find the right book for you. If you have any questions or need further assistance, feel free to ask.",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "free of charge",
+  "has_fact": false,
+  "words": 45
+ }
+]

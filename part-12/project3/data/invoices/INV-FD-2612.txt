@@ -1,0 +1,17 @@
+INVOICE INV-FD-2612
+From: Fenwick Distribution (made-up supplier)
+To: The Bookshop (made up)
+Date: 2026-12-01
+
+9780000000059  Small Engines           120 x GBP   4.94 = GBP   592.80
+9780000000110  The Brave Kettle        150 x GBP   7.14 = GBP  1071.00
+9780000000111  Moss and Pip            130 x GBP   6.59 = GBP   856.70
+9780000000042  Bread Every Day         115 x GBP   6.88 = GBP   791.20
+9780000000112  Soup for Sundays        125 x GBP   4.39 = GBP   548.75
+9780000000113  One Pan Suppers         130 x GBP  11.00 = GBP  1430.00
+
+Copies: 770
+Total: GBP 5290.45
+
+Terms
+Damaged copies are replaced free of charge if reported within 21 days of delivery.

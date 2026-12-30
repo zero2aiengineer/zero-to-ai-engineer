@@ -1,0 +1,7 @@
+{
+ "_note": "Example replies written by hand for this film. The stub never reads the image; it looks up the file by its sha256 and returns this text. r09 is a made-up misread (the docs warn about images under 200 pixels).",
+ "receipts/r09.png": {"order_id": "BK-1006", "date": "2026-12-02", "items": [{"title": "Night Trains", "price": "10.99"}, {"title": "Atlas of Rain", "price": "18.00"}], "subtotal": "28.99", "postage": "9.99", "total": "38.96"},
+ "receipts/r18.jpg": {"order_id": "BK-1006", "date": "2026-12-02", "items": [{"title": "Night Trains", "price": "10.99"}, {"title": "Atlas of Rain", "price": "18.00"}], "subtotal": "28.99", "postage": "9.99", "total": "38.98"},
+ "receipts/r19.png": {"order_id": "BK-1042", "date": "2026-12-19", "items": [{"title": "Winter Lanterns", "price": "14.50"}], "subtotal": "14.50", "postage": "3.99", "total": "18.49"},
+ "receipts/r20.png": {"order_id": "BK-1005", "date": "2026-10-30", "items": [{"title": "Small Engines", "price": "8.99"}], "subtotal": "8.99", "postage": "3.90", "total": "12.89"}
+}

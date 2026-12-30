@@ -1,0 +1,108 @@
+(448, 672) RGB
+===== pixels
+>>> from PIL import Image
+>>> import numpy as np
+>>> img = np.array(Image.open("receipt.png"))
+>>> img.shape
+(672, 448, 3)
+>>> img.dtype
+dtype('uint8')
+>>> img[0, 0]
+array([250, 248, 240], dtype=uint8)
+>>> img[398, 40]
+array([34, 34, 40], dtype=uint8)
+===== channels
+>>> img[395:401, 40:46, 0]
+array([[250, 250, 250, 250, 250, 250],
+       [250, 250, 250, 250, 250, 250],
+       [250, 250, 250, 250, 250, 250],
+       [ 34,  34,  34,  34,  34,  34],
+       [ 34,  34,  34,  34,  34,  34],
+       [ 34,  34,  34,  34,  34,  34]], dtype=uint8)
+>>> img[505, 142]
+array([200,  30,  40], dtype=uint8)
+>>> img.size
+903168
+===== resize
+>>> from lab import find
+>>> find(448, 672, "Order")
+'Order BK-1001'
+>>> find(224, 336, "Order")
+'Order 8K-1001'
+>>> find(112, 168, "Order")
+''
+>>> find(112, 168, "TOTAL")
+''
+===== patches
+>>> P = 16
+>>> H, W, C = img.shape
+>>> H // P, W // P
+(42, 28)
+>>> N = (H // P) * (W // P); N
+1176
+>>> grid = img.reshape(42, P, 28, P, C)
+>>> patches = grid.swapaxes(1, 2)
+>>> patches.shape
+(42, 28, 16, 16, 3)
+===== flatten
+>>> X = patches.reshape(N, P * P * C)
+>>> X.shape
+(1176, 768)
+>>> X[0][:6]
+array([250, 248, 240, 250, 248, 240], dtype=uint8)
+>>> blank = (X == X[0]).all(axis=1)
+>>> int(blank.sum())
+824
+===== embed
+>>> rng = np.random.default_rng(0)
+>>> Wt = rng.normal(0, 0.02, (768, 8))  # toy
+>>> E = (X / 255) @ Wt
+>>> E.shape
+(1176, 8)
+>>> pos = rng.normal(0, 0.02, (N, 8))  # toy
+>>> Z = E + pos
+>>> Z[0, :4].round(2)
+array([-0.01, -0.69, -0.31,  0.38])
+===== tokens
+>>> def n(w, h, p=16): return (w // p) * (h // p)
+>>> n(224, 336), n(448, 672), n(896, 1344)
+(294, 1176, 4704)
+>>> n(448, 672, p=32)
+294
+>>> import math
+>>> math.ceil(448 / 28) * math.ceil(672 / 28)
+384
+===== send
+>>> import base64, os, anthropic
+>>> raw = open("receipt.png", "rb").read()
+>>> len(raw)
+27550
+>>> data = base64.b64encode(raw).decode()
+>>> len(data)
+36736
+>>> data[:16]
+'iVBORw0KGgoAAAAN'
+>>> client = anthropic.Anthropic()  # stub URL
+>>> MODEL = os.environ["MODEL"]
+===== reply
+>>> block = {"type": "image",
+...          "source": {"type": "base64",
+...                     "media_type": "image/png",
+...                     "data": data}}
+>>> ask = {"type": "text",
+...        "text": "What is the total?"}
+>>> msg = client.messages.create(
+...     model=MODEL, max_tokens=300,
+...     messages=[{"role": "user",
+...                "content": [block, ask]}])
+>>> last()[0]  # what the stub received
+'image image/png base64, 36736 chars'
+>>> msg.content[0].text  # example reply
+'Total: GBP 13.98, order BK-1001, PAID.'
+===== whole.py
+''
+(672, 448, 3) 1176 (1176, 768) (1176, 8)
+Total: GBP 13.98, order BK-1001, PAID.
+448 672 (400, 40)
+224 336 (200, 20)
+112 168 (100, 10)

@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies for 'Model B', hand-written for teaching. Not output from a real model.",
+  "c01": "UK delivery takes 3-5 working days.",
+  "c02": "Sorry, ebooks cannot be returned once downloaded.",
+  "c03": "Physical books can be returned within 30 days of delivery, unused.",
+  "c04": "UK delivery costs GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "Yes, until your order is dispatched.",
+  "c07": "Sorry! We will send a free replacement; no need to return the damaged book.",
+  "c08": "Refunds reach your original payment method within 5 working days of the return arriving.",
+  "c09": "Ordered before 2 pm, express arrives the next working day.",
+  "c10": "I can't see order details here. Please contact us with your order number."
+}

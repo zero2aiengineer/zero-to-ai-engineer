@@ -1,0 +1,55 @@
+===== index
+>>> from rag import *
+>>> pages = load_pages("help")
+>>> len(pages)
+20
+>>> index = build_index(pages)
+>>> sorted(index["refunds"])[:4]
+['5', 'arriving', 'at', 'days']
+===== retrieve
+>>> q = "How many days to return a paperback?"
+>>> for i, s in retrieve(q, index, k=4):
+...     print(s, i)
+2 refunds
+2 returns-books-2025
+2 returns-books
+1 account-delete
+===== topk
+>>> retrieve(q, index, k=2)
+[('refunds', 2), ('returns-books-2025', 2)]
+>>> [i for i, s in retrieve(q, index, k=3)]
+['refunds', 'returns-books-2025', 'returns-books']
+===== augment
+>>> ids = ["refunds", "returns-books-2025"]
+>>> p = augment(q, ids, pages)
+>>> for line in p.splitlines(): print(line[:40])
+Answer only from these pages.
+[refunds] Refunds reach your original pa
+[returns-books-2025] You can return phys
+Question: How many days to return a pape
+===== generate
+>>> generate(p)
+'14 days. You pay the return postage.'
+===== trace
+>>> ask(q, index, pages)
+pages: ['refunds', 'returns-books-2025']
+answer: 14 days. You pay the return postage.
+===== fix
+>>> pages = {i: p for i, p in pages.items()
+...          if p.get("status") != "archived"}
+>>> index = build_index(pages)
+>>> len(index)
+19
+>>> ask(q, index, pages)
+pages: ['refunds', 'returns-books']
+answer: 30 days, with a free returns label.
+===== miss
+>>> q2 = "How long does delivery to Spain take?"
+>>> ask(q2, index, pages)
+pages: ['returns-books', 'contact']
+answer: I can't find that in these pages.
+>>> "long" in index["returns-books"]
+True
+===== whole.py
+pages: ['refunds', 'returns-books']
+answer: 30 days, with a free returns label.

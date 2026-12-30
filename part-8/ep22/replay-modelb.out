@@ -1,0 +1,6 @@
+>>> from client import ask
+>>> r = ask('How long does delivery to France take?')
+>>> r['model'], r['reply']
+('stub-model-b', 'Delivery to Europe takes about 5 working days.')
+>>> ask('Can I cancel my order?')['reply']
+'You can cancel within 14 days of ordering.'

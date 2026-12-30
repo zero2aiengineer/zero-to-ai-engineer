@@ -1,0 +1,52 @@
+{
+ "_note": "Hand-written EXAMPLE community summaries, partial answers (with example helpfulness scores) and replies for RAG #18. No model wrote them.",
+ "vector": {
+  "themes": "The main themes are pre-orders, reading ebooks on your devices and the student discount.",
+  "UK delivery": "Standard UK delivery takes 3-5 working days from dispatch."
+ },
+ "summaries": {
+  "ebook": "Ebooks vs print: ebooks can't be returned once downloaded and get no student discount. Gift cards pay for both. BK-2210: retry the download.",
+  "delivery charge": "Delivery prices: UK free over GBP 25, else GBP 3.99. Express GBP 5.99, UK only. Abroad from GBP 9.99; customer pays customs; no PO boxes.",
+  "dispatch": "Orders: cancel until dispatch. UK delivery takes 3-5 working days from dispatch. Pre-orders are charged at dispatch. Orders earn points.",
+  "account": "Accounts: reset a password by email link. Up to 6 devices. Closing an account removes the ebook library after 30 days.",
+  "return": "Returns: books within 30 days, free label. Refund to the original payment method within 5 working days.",
+  "support team": "Support: chat 8 am to 8 pm, Mon to Sat; email within 2 working days. Faulty ebook files get a working copy.",
+  "damaged item": "Damaged items: report within 14 days with a photo; free replacement, no need to send it back.",
+  "BK-1042": "Card errors: BK-1042 means the bank declined the card."
+ },
+ "partials": {
+  "Ebooks vs print": [
+   90,
+   "Ebooks have their own rules."
+  ],
+  "Returns": [
+   85,
+   "Returns and refunds."
+  ],
+  "Delivery prices": [
+   80,
+   "Delivery prices, express and abroad."
+  ],
+  "Orders": [
+   75,
+   "Orders, cancelling and dispatch."
+  ],
+  "Accounts": [
+   60,
+   "Accounts, passwords and devices."
+  ],
+  "Support": [
+   50,
+   "Contacting support."
+  ],
+  "Damaged items": [
+   40,
+   "Damaged or wrong items."
+  ],
+  "Card errors": [
+   20,
+   "Payment errors such as BK-1042."
+  ]
+ },
+ "final": "Eight themes: ebooks vs print, returns and refunds, delivery prices, orders and dispatch, accounts, support, damaged items, card errors."
+}

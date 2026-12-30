@@ -1,0 +1,2 @@
+{"_note": "Errors the stub injects on purpose, per document, on its first tries (then it answers). Made up for the demo.",
+ "inv02.pdf": ["529"], "inv04.pdf": ["429:1"], "inv19.pdf": ["500", "500"], "inv21.pdf": ["529", "529", "529", "529"], "inv40.pdf": ["500"]}

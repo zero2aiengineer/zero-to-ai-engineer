@@ -1,0 +1,12 @@
+# Targets v2 (episode 12, 2026-12-26). See CHANGELOG.md. Accuracy, invalid labels and latency are unchanged.
+# Added: new_accuracy, the same rule on the new held-out set. Changed: fallback_rate and monthly_cost judge the
+# fallback share by its 95% Wilson interval: fail if even the LOW end is over the cap. 42 messages cannot tell
+# 20% from 21% (one message), so the strict check moves to the canary in ROLLOUT.md (live traffic, a day over 20%
+# → back to large-only). This makes the pre-launch check looser; the canary is where it gets strict again.
+test_accuracy:    {min_vs_large: -0.05}
+hard_accuracy:    {min_vs_large: -0.05}
+new_accuracy:     {min_vs_large: -0.05}
+invalid_labels:   {max: 0}
+p95_latency_ms:   {max: 50}
+monthly_cost:     {max_share_of_today: 0.5, fallback: wilson_low}
+fallback_rate:    {max: 0.20, judge: wilson_low}

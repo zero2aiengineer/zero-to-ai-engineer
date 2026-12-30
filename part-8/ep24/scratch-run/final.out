@@ -1,0 +1,22 @@
+$ python check.py   # helper v2
+PASS observe  /healthz answers 200
+PASS observe  every response has a request id
+PASS observe  each request logs JSON with ms
+PASS safety   long input refused, no model call
+PASS safety   another customer's order refused
+PASS privacy  logs hold no email address
+PASS cost     a daily budget is set
+PASS cost     every log line has token counts
+PASS reliable fallback when the model is down
+PASS change   the prompt version is logged
+PASS change   kill switch turns AI off
+PASS change   eval gate passes (6/6)
+SIGN owners   an owner is paged, and agreed
+     -> support team lead (made up), 2026-12-23
+SIGN owners   incident runbook, rehearsed
+     -> on-call rota (made up), 2026-12-23
+SIGN owners   docs: purpose, limits, owners
+     -> support team lead (made up), 2026-12-24
+12/12 checks pass; 3/3 signed
+launch: yes
+exit 0

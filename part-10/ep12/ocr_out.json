@@ -1,0 +1,374 @@
+{
+ "r01.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": "2026-11-20",
+  "order_id": "BK-1001",
+  "items": [
+   "1 x The Quiet Garden 9.99"
+  ],
+  "postage": "3.99",
+  "total": "£13.98",
+  "conf": 93.2,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\nDate: 2026-11-20\n\nOrder: BK-1001\n\n1 x The Quiet Garden 9.99\nPostage 3.99\nTOTAL £13.98\nThank you\n"
+ },
+ "r02.png": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "01/12/2026",
+  "order_id": "BK-1002",
+  "items": [
+   "1 x Learning Python Slowly 6.49"
+  ],
+  "postage": "0.00",
+  "total": "GBP 6.49",
+  "conf": 91.6,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 01/12/2026\n\nOrder: BK-1002\n\n1 x Learning Python Slowly 6.49\nPostage 0.00\nTOTAL GBP 6.49\nThank you\n"
+ },
+ "r03.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "14 Dec 2026",
+  "order_id": "BK-1003",
+  "items": [
+   "1 x Maps of the Sea 22.00"
+  ],
+  "postage": "9.99",
+  "total": "31.99",
+  "conf": 93.7,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 14 Dec 2026\n\nOrder: BK-1003\n\n1 x Maps of the Sea 22.00\nPostage 9.99\nTOTAL 31.99\nThank you\n"
+ },
+ "r04.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Dec 22, 2026",
+  "order_id": "BK-1004",
+  "items": [
+   "2 x Bread Every Day 25.00"
+  ],
+  "postage": "0.00",
+  "total": "£25.00",
+  "conf": 94.9,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Dec 22, 2026\n\nOrder: BK-1004\n\n2 x Bread Every Day 25.00\nPostage 0.00\nTOTAL £25.00\nThank you\n"
+ },
+ "r05.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": "2026-10-30",
+  "order_id": "BK-1005",
+  "items": [
+   "1 x Small Engines 8.99"
+  ],
+  "postage": "3.99",
+  "total": "GBP 12.98",
+  "conf": 93.0,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\nDate: 2026-10-30\n\nOrder: BK-1005\n\n1 x Small Engines 8.99\nPostage 3.99\nTOTAL GBP 12.98\nThank you\n"
+ },
+ "r06.png": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "02/12/2026",
+  "order_id": "BK-1006",
+  "items": [
+   "1 x Night Trains 10.99",
+   "1 x Atlas of Rain 18.00"
+  ],
+  "postage": "9.99",
+  "total": "38.98",
+  "conf": 92.6,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 02/12/2026\n\nOrder: BK-1006\n\n1 x Night Trains 10.99\n1 x Atlas of Rain 18.00\nPostage 9.99\nTOTAL 38.98\nThank you\n"
+ },
+ "r07.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "10 Dec 2026",
+  "order_id": "BK-1007",
+  "items": [
+   "1 x The Long Tide (pre-order) 19.99"
+  ],
+  "postage": "0.00",
+  "total": "£19.99",
+  "conf": 94.8,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 10 Dec 2026\n\nOrder: BK-1007\n\n1 x The Long Tide (pre-order) 19.99\nPostage 0.00\nTOTAL £19.99\nThank you\n"
+ },
+ "r08.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Oct 02, 2026",
+  "order_id": "BK-1101",
+  "items": [
+   "1 x Night Trains 10.99",
+   "1 x Atlas of Rain 18.00"
+  ],
+  "postage": "9.99",
+  "total": "GBP 38.98",
+  "conf": 93.0,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Oct 02, 2026\n\nOrder: BK-1101\n\n1 x Night Trains 10.99\n1 x Atlas of Rain 18.00\nPostage 9.99\nTOTAL GBP 38.98\nThank you\n"
+ },
+ "r09.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": "2026-10-01",
+  "order_id": "BK-1102",
+  "items": [
+   "2 x Night Trains 21.98",
+   "1 x Atlas of Rain 18.00"
+  ],
+  "postage": "0.00",
+  "total": "39.98",
+  "conf": 94.5,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\nDate: 2026-10-01\n\nOrder: BK-1102\n\n2 x Night Trains 21.98\n1 x Atlas of Rain 18.00\nPostage 0.00\nTOTAL 39.98\nThank you\n"
+ },
+ "r10.png": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "13/12/2026",
+  "order_id": "BK-1103",
+  "items": [
+   "1 x Atlas of Rain 18.00",
+   "1 x Maps of the Sea 22.00"
+  ],
+  "postage": "3.99",
+  "total": "£43.99",
+  "conf": 93.0,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 13/12/2026\n\nOrder: BK-1103\n\n1 x Atlas of Rain 18.00\n1 x Maps of the Sea 22.00\nPostage 3.99\nTOTAL £43.99\nThank you\n"
+ },
+ "r11.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "@3 Oct 2026",
+  "order_id": "BK-1104",
+  "items": [
+   "2 x Atlas of Rain 36.00"
+  ],
+  "postage": "3.99",
+  "total": "GBP 39.99",
+  "conf": 89.8,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: @3 Oct 2026\n\nOrder: BK-1104\n\n2 x Atlas of Rain 36.00\nPostage 3.99\nTOTAL GBP 39.99\nThank you\n"
+ },
+ "r12.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Dec 09, 2026",
+  "order_id": "BK-1105",
+  "items": [
+   "2 x Small Engines 17.98",
+   "1 x The Quiet Garden 9.99",
+   "2 x Python for Gardeners 29.98"
+  ],
+  "postage": "3.99",
+  "total": "61.94",
+  "conf": 93.7,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Dec 09, 2026\n\nOrder: BK-1105\n\n2 x Small Engines 17.98\n1 x The Quiet Garden 9.99\n2 x Python for Gardeners 29.98\nPostage 3.99\nTOTAL 61.94\nThank you\n"
+ },
+ "r13.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": "2026-11-23",
+  "order_id": "BK-1106",
+  "items": [
+   "1 x Bread Every Day 12.50",
+   "1 x Atlas of Rain 18.00",
+   "2 x The Quiet Garden 19.98"
+  ],
+  "postage": "0.00",
+  "total": "£50.48",
+  "conf": 92.6,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\nDate: 2026-11-23\n\nOrder: BK-1106\n\n1 x Bread Every Day 12.50\n1 x Atlas of Rain 18.00\n2 x The Quiet Garden 19.98\nPostage 0.00\nTOTAL £50.48\nThank you\n"
+ },
+ "r14.jpg": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "03/11/2026",
+  "order_id": "BK-1107",
+  "items": [
+   "1 x The Long Tide 19.99",
+   "1 x Night Trains 10.99"
+  ],
+  "postage": "3.99",
+  "total": "GBP 34.97",
+  "conf": 92.7,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 03/11/2026\n\nOrder: BK-1107\n\n1 x The Long Tide 19.99\n1 x Night Trains 10.99\nPostage 3.99\nTOTAL GBP 34.97\nThank you\n"
+ },
+ "r15.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "31 Oct 2026",
+  "order_id": "BK-1108",
+  "items": [
+   "1 x The Long Tide 19.99",
+   "1 x Atlas of Rain 18.00"
+  ],
+  "postage": "9.99",
+  "total": "47.98",
+  "conf": 94.6,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 31 Oct 2026\n\nOrder: BK-1108\n\n1 x The Long Tide 19.99\n1 x Atlas of Rain 18.00\nPostage 9.99\nTOTAL 47.98\nThank you\n"
+ },
+ "r16.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Nov 25, 2026",
+  "order_id": "BK-1109",
+  "items": [
+   "1 x Atlas of Rain 18.00"
+  ],
+  "postage": "9.99",
+  "total": "£38.98",
+  "conf": 90.4,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Nov 25, 2026\n\nOrder: BK-1109\n\n1 x Atlas of Rain 18.00\n1x Night Trains 10.99\nPostage 9.99\nTOTAL £38.98\nThank you\n"
+ },
+ "r17.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": "2026-12-17",
+  "order_id": "BK-1110",
+  "items": [
+   "2 x The Quiet Garden 19.98",
+   "1 x Maps of the Sea 22.00",
+   "2 x Atlas of Rain 36.00"
+  ],
+  "postage": "3.99",
+  "total": "GBP 81.97",
+  "conf": 94.3,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\nDate: 2026-12-17\n\nOrder: BK-1110\n\n2 x The Quiet Garden 19.98\n1 x Maps of the Sea 22.00\n2 x Atlas of Rain 36.00\nPostage 3.99\nTOTAL GBP 81.97\nThank you\n"
+ },
+ "r18.png": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "03/12/2026",
+  "order_id": "BK-1111",
+  "items": [
+   "1 x Small Engines 8.99",
+   "1 x Maps of the Sea 22.00",
+   "2 x The Quiet Garden 19.98"
+  ],
+  "postage": "@)-8K)",
+  "total": "60.96",
+  "conf": 89.1,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 03/12/2026\n\nOrder: BK-1111\n\n1 x Small Engines 8.99\n1 x Maps of the Sea 22.00\n2 x The Quiet Garden 19.98\nPostage @)-8K)\nTOTAL 60.96\nThank you\n"
+ },
+ "r19.jpg": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "28 Nov 2026",
+  "order_id": "BK-1112",
+  "items": [
+   "1 x The Quiet Garden 9.99",
+   "1 x Night Trains 10.99",
+   "1 x Small Engines 8.99"
+  ],
+  "postage": "9.99",
+  "total": "£39.96",
+  "conf": 92.7,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 28 Nov 2026\n\nOrder: BK-1112\n\n1 x The Quiet Garden 9.99\n1 x Night Trains 10.99\n1 x Small Engines 8.99\nPostage 9.99\nTOTAL £39.96\nThank you\n"
+ },
+ "r20.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Oct 25, 2026",
+  "order_id": "BK-1113",
+  "items": [
+   "2 x Small Engines 17.98",
+   "1 x Maps of the Sea 22.00"
+  ],
+  "postage": "3.99",
+  "total": "GBP 43.97",
+  "conf": 95.0,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Oct 25, 2026\n\nOrder: BK-1113\n\n2 x Small Engines 17.98\n1 x Maps of the Sea 22.00\nPostage 3.99\nTOTAL GBP 43.97\nThank you\n"
+ },
+ "r21.png": {
+  "merchant": "|Made-ip Books, Leeds)",
+  "date": null,
+  "order_id": null,
+  "items": [],
+  "postage": null,
+  "total": null,
+  "conf": 30.3,
+  "text": "|Made-ip Books, Leeds)\nPR\nOrder PRM\n4 x The Quiet Genie 998.\n_Posteue BOO\nTREN Yo\n"
+ },
+ "r22.png": {
+  "merchant": "MADE-UP BOOKS, YORK",
+  "date": "05/11/2026",
+  "order_id": "BK-1115",
+  "items": [
+   "1 x Maps of the See 22.00",
+   "1 x Night Trains 10.99"
+  ],
+  "postage": "0.00",
+  "total": "£45.49",
+  "conf": 84.8,
+  "text": "MADE-UP BOOKS, YORK\n\nReceipt\n\nDate: 05/11/2026\n\nOrder: BK-1115\n\n1 x Maps of the See 22.00\n1 = Bread Every Day 12.50\n1 x Night Trains 10.99\nPostage 0.00\nTOTAL £45.49\nThank you\n"
+ },
+ "r23.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "15 Nov 2026",
+  "order_id": "BK-1116",
+  "items": [
+   "2 x Python for Gardeners 29.98"
+  ],
+  "postage": "Q@.00",
+  "total": "GBP 29.98",
+  "conf": 91.5,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 15 Nov 2026\n\nOrder: BK-1116\n\n2 x Python for Gardeners 29.98\nPostage Q@.00\nTOTAL GBP 29.98\nThank you\n"
+ },
+ "r24.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Nov 12, 2026",
+  "order_id": null,
+  "items": [
+   "1 x Seall Engines 8.99"
+  ],
+  "postage": "9.99",
+  "total": "31.42",
+  "conf": 74.7,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Nov 12, 2026\n\norder: Bk-1117,\n\n1x Bread Every Day 12.50\n1 x Seall Engines 8.99\nPostage 9.99\nTOTAL 31.42\nThank you\n"
+ },
+ "r25.jpg": {
+  "merchant": "Receipt pase",
+  "date": null,
+  "order_id": "BK-1118",
+  "items": [],
+  "postage": "eal",
+  "total": "5 ee",
+  "conf": 48.4,
+  "text": "Receipt pase\npate: 2026-10-10\nOrder: BK-1118 Soe t\n1x Night Trains\nPostage eal\nTOTAL 5 ee\nThank you Se\noa\n"
+ },
+ "r26.png": {
+  "merchant": "ee",
+  "date": null,
+  "order_id": null,
+  "items": [],
+  "postage": null,
+  "total": null,
+  "conf": 15.1,
+  "text": "ee\nOTA ane os. 8\nee\n"
+ },
+ "r27.png": {
+  "merchant": "Made-Up Books, Bath",
+  "date": "25 Nov 2026",
+  "order_id": "BK-1120",
+  "items": [
+   "1 x Python for Gardeners 4.99",
+   "1 x The Quiet Garden 9.99"
+  ],
+  "postage": "9.99",
+  "total": "u.97",
+  "conf": 83.8,
+  "text": "Made-Up Books, Bath\n\nReceipt\n\nDate: 25 Nov 2026\n\nOrder: BK-1120\n\n1 x Python for Gardeners 4.99\n1 x The Quiet Garden 9.99\nPostage 9.99\nTOTAL u.97\nThank you\n"
+ },
+ "r28.png": {
+  "merchant": "MADE-UP BOOKS ONLINE",
+  "date": "Nov 19, 2026",
+  "order_id": "BK-1121",
+  "items": [
+   "1 x Small Engines 8.99",
+   "1 x Night Trains 10.99"
+  ],
+  "postage": "@.00",
+  "total": "£19.98",
+  "conf": 90.1,
+  "text": "MADE-UP BOOKS ONLINE\n\nReceipt\n\nDate: Nov 19, 2026\n\nOrder: BK-1121\n\n1 x Small Engines 8.99\n1 x Night Trains 10.99\nPostage @.00\nTOTAL £19.98\nThank you\n"
+ },
+ "r29.png": {
+  "merchant": "Made-Up Books, Leeds",
+  "date": null,
+  "order_id": null,
+  "items": [
+   "1 x Bread Every Day 12.50"
+  ],
+  "postage": "3.99",
+  "total": "oP 16.49",
+  "conf": 76.4,
+  "text": "Made-Up Books, Leeds\n\nReceipt\n\npate: 2026-10-10\n\norder: Bk-1122\n\n1 x Bread Every Day 12.50\nPostage 3.99\nTOTAL oP 16.49\nThank you\n"
+ },
+ "r30.jpg": {
+  "merchant": "—",
+  "date": null,
+  "order_id": "BK-1123",
+  "items": [],
+  "postage": "ei",
+  "total": "fe.",
+  "conf": 66.3,
+  "text": "—\n\npe.\nMADE-UP BOOKS, YORK\nReceipt Baas,\npate: 04/11/2026\nOrder: BK-1123 ae\n1x Small Engines\n1x The Long Tide\n1 x Python for Gardeners —\nPostage ei\nTOTAL fe.\n"
+ }
+}

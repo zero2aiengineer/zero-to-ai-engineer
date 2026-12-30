@@ -1,0 +1,6 @@
+arm64 Darwin cuda False bitsandbytes 0.51.0 peft 0.22.0 transformers 5.27.1
+fp32 footprint MB 90.9
+4-bit footprint MB 53.2
+Linear4bit
+trainable params: 337,920 || all params: 23,051,136 || trainable%: 1.4660
+backward ran; tensors with grads 72

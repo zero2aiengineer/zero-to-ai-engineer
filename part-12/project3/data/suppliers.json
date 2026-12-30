@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S1",
+  "name": "Northgate Books",
+  "code": "NG",
+  "terms": "Damaged copies are replaced free of charge if reported within 30 days of delivery."
+ },
+ {
+  "id": "S2",
+  "name": "Harbour Press Supply",
+  "code": "HP",
+  "terms": "Damaged copies: we issue a credit note, not a replacement. Report within 14 days of delivery."
+ },
+ {
+  "id": "S3",
+  "name": "Fenwick Distribution",
+  "code": "FD",
+  "terms": "Damaged copies are replaced free of charge if reported within 21 days of delivery."
+ },
+ {
+  "id": "S4",
+  "name": "Larkspur Wholesale",
+  "code": "LW",
+  "terms": "Damaged copies are replaced at half the unit cost if reported within 30 days of delivery."
+ }
+]

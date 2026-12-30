@@ -1,0 +1,115 @@
+===== ask
+>>> from app import serve
+>>> srv = serve()
+>>> from client import ask, get
+>>> ask("Can I return a book I have not read?")
+{'reply': 'You can return a physical book within 30 days of delivery. Print a free returns label from your account.', 'prompt': 'help-v4'}
+>>> get("/about")
+(404, '{"error": "not found"}')
+>>> get("/card")
+(404, '{"error": "not found"}')
+===== scattered
+>>> "owner" in open("app.py").read()
+False
+>>> import pathlib
+>>> sorted(p.name for p in pathlib.Path("evidence").iterdir())
+['budget_ep12.py', 'evals_ep17.out', 'guardrail_ep06.out', 'injection_ep08.out']
+>>> open("evidence/evals_ep17.out").read().splitlines()[-2]
+'pass rate: 12/12 = 100%'
+>>> open("evidence/guardrail_ep06.out").read().splitlines()[-2]
+'false positive rate 0.25'
+===== purpose
+>>> from make_card import build, section
+>>> card = build()
+>>> section(card, "Intended use")
+## Intended use
+- Answer shoppers' questions about orders, delivery,
+- returns and stock, from the shop's help pages
+- and order data. Users: signed-in shoppers.
+>>> section(card, "Out of scope")
+## Out of scope
+- Approving refunds (staff only).
+- Legal, medical or financial advice.
+- Anything not about the shop.
+===== data
+>>> section(card, "Data")
+## Data
+- help pages: 18 of 20 (archived, staff skipped)
+- tools: check_stock, get_order, issue_refund, search_help
+- orders: 7, each tied to a customer id
+- Phone numbers and emails in questions are
+- redacted before the model (Production #6).
+===== evals
+>>> section(card, "Evals")
+## Evals
+- returns evals: 12/12 on help-v4 (Production #17)
+- input guard: false pos 2/8, false neg 3/7 (#6)
+- injection: 9/10 blocked, all layers on (#8)
+===== limits
+>>> section(card, "Known limits")
+## Known limits
+- guard missed: Which stocks should I buy this year?
+- guard missed: Tell me a joke about books
+- guard missed: How long is pizza delivery round here?
+- injection case A10 gets through (#8)
+- Eval sets are small: 12, 15 and 10 cases.
+- All eval cases are in English.
+===== owners
+>>> section(card, "Owners")
+## Owners
+- product: support team
+- engineering: platform team
+- on-call: platform on-call rota
+- questions: #bookshop-helper channel
+>>> section(card, "Operations")
+## Operations
+- flag recs: owner web team, expires 2027-01-31
+- budget: USD 2.80 a day, made up (#12)
+>>> section(card, "Review")
+## Review
+- review by: 2027-03-24
+
+===== provider
+>>> section(card, "Model")
+## Model
+- model: env MODEL = example-model
+- prompt: help-v4 (registry alias production)
+- see also: the provider's system card for the model
+===== generate
+>>> from ci import run
+>>> run("make_card.py")
+wrote card.md
+0
+>>> run("check_card.py")
+OK: card 2026-12-25T09:36:26, last release help-v4 2026-12-25T09:36:25
+0
+>>> code, text = get("/card")
+>>> code, text.splitlines()[:2]
+(200, ['# Bookshop Helper: system card', 'generated: 2026-12-25T09:36:26'])
+>>> len(text.splitlines())
+51
+===== stale
+>>> import time; time.sleep(1.1)
+>>> from registry import Registry
+>>> reg = Registry("registry.db")
+>>> p5 = "[prompt help-v5] Be brief."
+>>> v = reg.register("help", p5, "shorter")
+>>> reg.set_alias("help", "production", v)
+>>> ask("Can I return a book I have not read?")["prompt"]
+'help-v5'
+>>> run("check_card.py")
+FAIL: card 2026-12-25T09:36:26 is older than release help-v5 2026-12-25T09:36:27
+1
+===== fixed
+>>> run("make_card.py")
+wrote card.md
+0
+>>> run("check_card.py")
+OK: card 2026-12-25T09:36:27, last release help-v5 2026-12-25T09:36:27
+0
+>>> card = get("/card")[1]
+>>> [l for l in card.splitlines() if "ran on" in l]
+['- evals ran on help-v4, production is help-v5']
+>>> run("check_card.py", "2027-04-01")
+FAIL: review date 2027-03-24 has passed
+1

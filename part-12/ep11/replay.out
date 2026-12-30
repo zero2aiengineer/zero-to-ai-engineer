@@ -1,0 +1,80 @@
+===== labels
+>>> from distil.students import *
+>>> X, Y, G = training_set('teacher')
+>>> _, Ys, _ = training_set('shop'); L = LABELS
+>>> len(X), sum(a != b for a, b in zip(Y, Ys))
+(132, 6)
+>>> for x, a, b in zip(X, Y, Ys):
+...     if a != b: print(x[:26], L[a], L[b])
+How do I update my address delivery account
+Do I pay for return postag delivery returns
+Can you recommend a book f stock other
+where can i see my past or orders account
+refund still not here for  orders returns
+can i preorder the clockma orders stock
+===== traina
+>>> embed(['Is BK-1007 on its way?']).shape
+torch.Size([1, 384])
+>>> a, la, sa = train_a(X, Y)
+>>> trainable(a), round(la[0], 3), round(la[-1], 3)
+(2310, 1.802, 0.003)
+>>> f'{sa:.2f} s'
+'0.05 s'
+===== trainb
+>>> b, lb, sb = train_b(X, Y)
+>>> trainable(b), round(lb[0], 3), round(lb[-1], 3)
+(464256, 1.705, 0.001)
+>>> f'{sb:.1f} s'
+'28.6 s'
+===== loss
+>>> [round(la[i], 3) for i in range(0, 300, 15)]
+[1.802, 0.047, 0.024, 0.018, 0.014, 0.012, 0.01, 0.009, 0.008, 0.007, 0.006, 0.006, 0.005, 0.005, 0.004, 0.004, 0.004, 0.003, 0.003, 0.003]
+>>> [round(x, 3) for x in lb]
+[1.705, 0.65, 0.194, 0.071, 0.02, 0.019, 0.004, 0.028, 0.059, 0.026, 0.015, 0.012, 0.01, 0.008, 0.011, 0.022, 0.003, 0.003, 0.002, 0.001]
+===== oof
+>>> oofs = {k: oof(k, X, Y, G) for k in 'AB'}
+>>> score(oofs['A'], Y), score(oofs['B'], Y)
+(116, 90)
+>>> choose(oofs, Y)
+'A'
+===== thresh
+>>> P = oofs['A']
+>>> for r in thresholds(P, Y, [.6, .8, .9, .95]):
+...     print(r['th'], r['fallback'], r['agree'])
+0.6 10 0.902
+0.8 17 0.913
+0.9 29 0.942
+0.95 39 0.946
+>>> pick, met = pick_threshold(P, Y)
+>>> pick['th'], pick['fallback'], pick['agree'], met
+(0.87, 26, 0.943, False)
+===== api
+>>> import os; from distil import stub
+>>> from distil.serve import *; from distil.build import *
+>>> save_router('A', a, pick['th'])
+>>> s_srv, s_url = stub.start()
+>>> os.environ['ANTHROPIC_BASE_URL'] = s_url
+>>> api, url = serve(make_app(*load_router()))
+>>> post = client(url)
+>>> post('Is BK-1007 on its way?')[1]
+{'label': 'orders', 'confidence': 0.998, 'routed_by': 'small', 'ms': 2.52}
+>>> post('Please stop the marketing newsletters')[1]
+{'label': 'account', 'confidence': 0.315, 'routed_by': 'large', 'ms': 62.38}
+>>> post('')[0]
+422
+===== latency
+>>> lat = latency(post)
+small  n 330  p50   1.92 ms  p95   5.38 ms
+large  n 115  p50   3.75 ms  p95   6.93 ms
+===== scores
+>>> a_shop = train_a(*training_set('shop')[:2])[0]
+>>> rows = compare(a, b, a_shop)
+model            test   hard
+large (stub)    45/47  38/42
+A teacher       45/47  31/42
+B teacher       37/47  25/42
+A shop          44/47  36/42
+===== system
+>>> sysr = system(post)
+test  right 47/47  small 40  large 7  human 0
+hard  right 37/42  small 26  large 16  human 0

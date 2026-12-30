@@ -1,0 +1,13 @@
+# embed scene
+>>> P.shape, q.shape
+((20, 384), (384,))
+>>> top = (P @ q).argsort()[::-1]
+>>> [ids[i] for i in top[:3]]
+['contact', 'damaged', 'gift-cards']
+>>> [ids[i] for i in top].index('delivery-express') + 1
+11
+# grid scene
+>>> F.cross_entropy(20 * cos, torch.arange(4))
+tensor(0.1788)
+>>> (20 * cos).softmax(1).diag().round(decimals=2)
+tensor([0.7500, 0.6500, 1.0000, 1.0000])

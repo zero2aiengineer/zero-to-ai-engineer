@@ -1,0 +1,35 @@
+# Bookshop Helper governance. Team, names and numbers are MADE UP.
+# Enough for a team of 2-5 people: one file, read by every script.
+
+[people]                    # made-up team of three
+asha = "founder"
+ben  = "engineer"
+cleo = "support lead"
+
+[duties]                    # duty = who does it
+owns_prompt_and_model = ["ben"]
+approves_a_release    = ["asha", "cleo"]
+leads_incidents       = ["cleo"]
+incident_backup       = ["ben"]
+runs_the_review       = ["asha"]
+
+[systems]                   # every AI system we run
+helper = "support chat; third-party model"
+router = "message router; our own classifier"
+
+[watched]                   # changes here need a log entry
+prompt = "prompts/system.txt"
+model  = "deploy.env"       # the MODEL= line
+
+[gate]                      # release thresholds
+min_eval_pass  = 0.90       # share of eval cases passed
+max_fails_sev3 = 0          # red-team fails at severity 3+
+controls_pass  = true       # fine requests must still work
+
+[severity]                  # our own made-up scale
+SEV1 = { what = "data leak or money moved", respond = "15 min" }
+SEV2 = { what = "wrong promises to customers", respond = "1 hour" }
+SEV3 = { what = "tone, wording, slow replies", respond = "next work day" }
+
+[review]
+every = "quarter"

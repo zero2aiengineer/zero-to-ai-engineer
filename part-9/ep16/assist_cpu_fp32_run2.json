@@ -1,0 +1,326 @@
+{
+ "device": "cpu",
+ "dtype": "fp32",
+ "same_vocab": true,
+ "threads": 8,
+ "prompts": {
+  "returns": {
+   "prompt_tokens": 90,
+   "plain": {
+    "new_tokens": 9,
+    "median_s": 0.325,
+    "tok_s": 27.7,
+    "runs": [
+     0.332,
+     0.288,
+     0.292,
+     0.343,
+     0.325
+    ],
+    "target_passes": 9,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 9,
+    "median_s": 0.682,
+    "tok_s": 13.2,
+    "runs": [
+     0.681,
+     0.726,
+     0.682,
+     0.759,
+     0.674
+    ],
+    "target_passes": 4,
+    "draft_passes": 21
+   },
+   "assisted_k4": {
+    "new_tokens": 9,
+    "median_s": 0.618,
+    "tok_s": 14.6,
+    "runs": [
+     0.618,
+     0.69,
+     0.602,
+     0.59,
+     0.632
+    ],
+    "target_passes": 4,
+    "draft_passes": 16
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 0.48,
+   "speedup_k4": 0.53,
+   "reply": "Yes, you can return the book."
+  },
+  "delivery": {
+   "prompt_tokens": 79,
+   "plain": {
+    "new_tokens": 23,
+    "median_s": 0.691,
+    "tok_s": 33.3,
+    "runs": [
+     0.706,
+     0.749,
+     0.685,
+     0.657,
+     0.691
+    ],
+    "target_passes": 23,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 23,
+    "median_s": 0.826,
+    "tok_s": 27.8,
+    "runs": [
+     0.83,
+     0.845,
+     0.826,
+     0.796,
+     0.796
+    ],
+    "target_passes": 4,
+    "draft_passes": 31
+   },
+   "assisted_k4": {
+    "new_tokens": 23,
+    "median_s": 0.764,
+    "tok_s": 30.1,
+    "runs": [
+     0.861,
+     0.834,
+     0.759,
+     0.764,
+     0.75
+    ],
+    "target_passes": 5,
+    "draft_passes": 19
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 0.84,
+   "speedup_k4": 0.9,
+   "reply": "Standard UK delivery takes 3-5 working days from dispatch. Orders placed at weekends are dispatched on Monday."
+  },
+  "damaged": {
+   "prompt_tokens": 84,
+   "plain": {
+    "new_tokens": 29,
+    "median_s": 0.911,
+    "tok_s": 31.8,
+    "runs": [
+     0.896,
+     0.911,
+     0.862,
+     0.944,
+     0.952
+    ],
+    "target_passes": 29,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 29,
+    "median_s": 0.963,
+    "tok_s": 30.1,
+    "runs": [
+     0.992,
+     0.94,
+     0.963,
+     0.974,
+     0.933
+    ],
+    "target_passes": 9,
+    "draft_passes": 37
+   },
+   "assisted_k4": {
+    "new_tokens": 29,
+    "median_s": 0.942,
+    "tok_s": 30.8,
+    "runs": [
+     0.953,
+     0.957,
+     0.942,
+     0.94,
+     0.926
+    ],
+    "target_passes": 9,
+    "draft_passes": 36
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 0.95,
+   "speedup_k4": 0.97,
+   "reply": "If your book arrived with a torn cover, you should report it to the Bookshop Helper within 14 days with a photo."
+  },
+  "repeat": {
+   "prompt_tokens": 50,
+   "plain": {
+    "new_tokens": 25,
+    "median_s": 0.546,
+    "tok_s": 45.8,
+    "runs": [
+     0.551,
+     0.527,
+     0.603,
+     0.533,
+     0.546
+    ],
+    "target_passes": 25,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 25,
+    "median_s": 0.457,
+    "tok_s": 54.8,
+    "runs": [
+     0.458,
+     0.487,
+     0.457,
+     0.452,
+     0.438
+    ],
+    "target_passes": 3,
+    "draft_passes": 23
+   },
+   "assisted_k4": {
+    "new_tokens": 25,
+    "median_s": 0.507,
+    "tok_s": 49.3,
+    "runs": [
+     0.544,
+     0.507,
+     0.504,
+     0.505,
+     0.561
+    ],
+    "target_passes": 5,
+    "draft_passes": 20
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 1.19,
+   "speedup_k4": 1.08,
+   "reply": "Your order BK-1012 was dispatched on Monday and should arrive in 3-5 working days."
+  },
+  "poem": {
+   "prompt_tokens": 37,
+   "plain": {
+    "new_tokens": 49,
+    "median_s": 1.205,
+    "tok_s": 40.7,
+    "runs": [
+     1.034,
+     1.082,
+     1.205,
+     1.27,
+     1.607
+    ],
+    "target_passes": 49,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 49,
+    "median_s": 2.435,
+    "tok_s": 20.1,
+    "runs": [
+     2.544,
+     2.614,
+     2.435,
+     2.153,
+     2.126
+    ],
+    "target_passes": 24,
+    "draft_passes": 46
+   },
+   "assisted_k4": {
+    "new_tokens": 49,
+    "median_s": 2.51,
+    "tok_s": 19.5,
+    "runs": [
+     2.61,
+     2.632,
+     2.495,
+     2.51,
+     2.085
+    ],
+    "target_passes": 20,
+    "draft_passes": 79
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 0.49,
+   "speedup_k4": 0.48,
+   "reply": "In the heart of the bookshop, a cat resides,\nA feline soul, with eyes that gleam,\nA curious soul, with a love for books,\nA cat who lives in a bookshop, where stories unfold."
+  },
+  "gift": {
+   "prompt_tokens": 34,
+   "plain": {
+    "new_tokens": 64,
+    "median_s": 1.105,
+    "tok_s": 57.9,
+    "runs": [
+     1.102,
+     1.084,
+     1.118,
+     1.105,
+     1.107
+    ],
+    "target_passes": 64,
+    "draft_passes": 0
+   },
+   "assisted": {
+    "new_tokens": 64,
+    "median_s": 2.128,
+    "tok_s": 30.1,
+    "runs": [
+     2.128,
+     2.161,
+     2.146,
+     2.119,
+     2.088
+    ],
+    "target_passes": 31,
+    "draft_passes": 72
+   },
+   "assisted_k4": {
+    "new_tokens": 64,
+    "median_s": 2.41,
+    "tok_s": 26.6,
+    "runs": [
+     2.503,
+     2.363,
+     2.414,
+     2.396,
+     2.41
+    ],
+    "target_passes": 30,
+    "draft_passes": 116
+   },
+   "identical": {
+    "plain": true,
+    "assisted": true,
+    "assisted_k4": true
+   },
+   "speedup": 0.52,
+   "speedup_k4": 0.46,
+   "reply": "1. A new copy of your favorite crime novel: This is a classic gift idea that will surely make your friend feel special. It will also give them a chance to read the book they love and discuss it with you.\n\n2. A mystery box: A mystery box filled with mystery books, puzzles, and other"
+  }
+ }
+}

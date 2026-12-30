@@ -1,0 +1,7 @@
+t_B per fold [0.25, 0.25, 0.25, 0.25, 0.25]
+A argmax acc 0.894  missed  5/37  false 4/143
+B argmax acc 0.783  missed 24/37  false 5/143
+B t=0.25 acc 0.883  missed  5/37  false 6/143
+before: overall acc 0.839  dpd 0.100  eod 0.514
+after: overall acc 0.889  dpd 0.011  eod 0.014
+new false refunds in B: ['any copies of Maps of the Sea left']

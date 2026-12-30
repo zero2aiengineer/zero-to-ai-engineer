@@ -1,0 +1,102 @@
+{
+ "delivery_zones.png": {
+  "tesseract": [
+   "International delivery zones",
+   "[BB 7 working days, GBP 9.99",
+   "[BJ 10 working days, GBP 12.99",
+   "[BM 14 working days, GBP 15.99"
+  ],
+  "vision": [
+   "International delivery zones",
+   "Canada",
+   "Ireland",
+   "Germany",
+   "USA",
+   "France",
+   "Spaln",
+   "Brazll",
+   "7 working days, GBP 9.99",
+   "10 working days, GBP 12.99",
+   "14 working days, GBP 15.99",
+   "Japan",
+   "Australla"
+  ]
+ },
+ "returns_flow.png": {
+  "tesseract": [
+   "Returning a book",
+   "no",
+   "yes",
+   "Was ita gift?",
+   "no",
+   "/es",
+   ";",
+   "no",
+   "Full refund",
+   "Photo, then",
+   "replacement",
+   "Refund to a",
+   "gift card",
+   "Store credit",
+   "only"
+  ],
+  "vision": [
+   "Returning a book",
+   "Store credit",
+   "only",
+   "yes",
+   "Book arrived",
+   "Damaged?",
+   "no",
+   "Was it a gift?",
+   "no",
+   "Opened?",
+   "no",
+   "Full refund",
+   "yes",
+   "yes",
+   "Photo, then",
+   "replacement",
+   "Refund to a",
+   "gift card"
+  ]
+ },
+ "size_table.png": {
+  "tesseract": [
+   "Shop T-shirt sizes",
+   "Size",
+   "iS)",
+   "M",
+   "L",
+   "XL",
+   "Chest (cm)",
+   "88-93",
+   "98-103",
+   "108-113",
+   "118-123",
+   "Length (cm)",
+   "69",
+   "72",
+   "75",
+   "78"
+  ],
+  "vision": [
+   "Shop T-shirt sizes",
+   "Size",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "Chest (cm)",
+   "88-93",
+   "98-103",
+   "108-113",
+   "118-123",
+   "Length (cm)",
+   "69",
+   "72",
+   "75",
+   "78"
+  ]
+ }
+}

@@ -1,0 +1,193 @@
+{"messages":[{"role":"user","content":"reset my password please"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"What are your shop opening hours?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Do you have Stars Over Lisbon in paperback?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Where is my order BK-1005"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"How do I return The Quiet Garden?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Will you restock The Quiet Garden?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"I changed my mind about The Lighthouse Keeper, can I return it"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"What couriers do you use"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"I can't log in"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"Is Python for Beginners in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"How do I update my address?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"Is there free delivery over a certain amount?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Do you ship to Spain?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Can I host a book club in the shop?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Do I pay for return postage?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Do you ship to France? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Can I delete my account?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"return window for books?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"my order BK-1003 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"How long does UK delivery take? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Is BK-1004 on its way"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"my order BK-1005 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Can you recommend a book for a 10 year old?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Is BK-1007 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"any copies of Python for Beginners left"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Is The Clockmaker in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Where is my order BK-1003"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"is the quiet garden in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"how do i return maps of the sea?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"I ordered Small Habits last week, any news on BK-1001? thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, What couriers do you use?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Python for Beginners arrived damaged, what now? thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"i ordered the quiet garden last week, any news on bk-1003? thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"my order BK-1002 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"How long does UK delivery take?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Are you hiring?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"When will Stars Over Lisbon be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"is there free delivery over a certain amount? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Hi, Can you recommend a book for a 10 year old"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Do you deliver on Saturdays?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Are you hiring? thanks"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"tracking for BK-1003 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Is BK-1001 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Do you have Maps of the Sea in paperback?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I host a book club in the shop? thanks"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Can I send back The Lighthouse Keeper, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"how many a year of soups do you have"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Do you ship to Ireland"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Is BK-1002 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"when will python for beginners be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"do you buy second-hand books?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Hi, who founded the shop?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"How do I return A Year of Soups?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"How do I unsubscribe from emails?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"my account is locked"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"where can i see my past orders?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"How do I return Python for Beginners?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"When will The Clockmaker be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"When will The Lighthouse Keeper be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Is The Lighthouse Keeper available now"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I send back Maps of the Sea, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"delivery options to Japan? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"can i send back the clockmaker, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Can you check the status of BK-1006?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Do you buy second-hand books? thanks"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Do I pay for return postage? thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Can I send back Small Habits, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"my order bk-1006 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"delivery options to Ireland"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Is Maps of the Sea in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Stars Over Lisbon arrived damaged, what now? thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Will you restock Python for Beginners?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, Is The Clockmaker available now?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"tracking for bk-1002 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, any copies of A Year of Soups left"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Do you have Small Habits in paperback"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"i ordered maps of the sea last week, any news on bk-1001?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"is the clockmaker available now?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"delivery options to France?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Hi, How do I unsubscribe from emails?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"how many The Clockmaker do you have"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Is A Year of Soups available now? thanks"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, I ordered The Quiet Garden last week, any news on BK-1001"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"I ordered The Lighthouse Keeper last week, any news on BK-1006?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"A Year of Soups arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, delivery options to Spain?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Can you check the status of BK-1005?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Where can I see my past orders thanks"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"I ordered Python for Beginners last week, any news on BK-1004?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Do I pay for return postage?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"do you ship to germany?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"i ordered maps of the sea last week, any news on bk-1002?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"can i preorder the clockmaker?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"I ordered Small Habits last week, any news on BK-1002?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"who founded the shop?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Do you have The Clockmaker in paperback?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, reset my password please"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"how many Stars Over Lisbon do you have"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"tracking for BK-1003 please thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"I ordered Stars Over Lisbon last week, any news on BK-1007?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, tracking for BK-1004 please thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"i changed my mind about small habits, can i return it"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"tracking for BK-1001 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Stars Over Lisbon arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Is BK-1006 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Small Habits arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Can I preorder The Quiet Garden?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"I ordered Maps of the Sea last week, any news on BK-1004?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Can I preorder Python for Beginners?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, The Lighthouse Keeper arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, is there free delivery over a certain amount?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"return window for books? thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"any copies of Maps of the Sea left"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Is Small Habits in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"How do I update my address? thanks"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"Is BK-1003 on its way? thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"can you check the status of bk-1002?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Can you check the status of BK-1004?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Where is my order BK-1001?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"any copies of A Year of Soups left"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"The Clockmaker arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Is Maps of the Sea available now?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, do you deliver on saturdays?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Hi, Can I host a book club in the shop?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Will you restock The Lighthouse Keeper?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"is a year of soups in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, stars over lisbon arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"any copies of Stars Over Lisbon left thanks"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"can you check the status of bk-1003?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"any copies of Stars Over Lisbon left"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"tracking for bk-1002 please thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Can I preorder Python for Beginners?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, tracking for BK-1006 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"I changed my mind about Stars Over Lisbon, can I return it thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"delivery options to Canada? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Do you ship to France?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"I ordered The Lighthouse Keeper last week, any news on BK-1001?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"delivery options to germany?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"How do I return The Lighthouse Keeper?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Can I preorder Small Habits?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I preorder A Year of Soups?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I send back Stars Over Lisbon, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, How do I return The Clockmaker? thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"I changed my mind about Maps of the Sea, can I return it"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, my order BK-1003 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Where is my order BK-1006?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"The Quiet Garden arrived damaged, what now?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"do you ship to canada?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Can I send back Maps of the Sea, it was a gift thanks"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, how do i return maps of the sea?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, Where can I see my past orders?"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"I ordered The Clockmaker last week, any news on BK-1006?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Can I preorder The Clockmaker?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, Is The Lighthouse Keeper in stock?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, Do you ship to Spain?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"is bk-1003 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Do you have The Quiet Garden in paperback?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I send back Python for Beginners, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"i changed my mind about a year of soups, can i return it"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Is Python for Beginners in stock? thanks"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"tracking for bk-1005 please thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"tracking for BK-1006 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, my order BK-1004 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"How much is delivery to Canada?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"How much is delivery to France?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"Hi, Do you buy second-hand books?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"my order bk-1004 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"When will Stars Over Lisbon be back? thanks"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, When will Maps of the Sea be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"my account is locked thanks"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"Do you ship to Ireland? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"What couriers do you use? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"tracking for BK-1004 please"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Are you hiring?"},{"role":"assistant","content":"other"}]}
+{"messages":[{"role":"user","content":"Hi, Can I send back Stars Over Lisbon, it was a gift"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"is maps of the sea in stock? thanks"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"How do I return The Clockmaker?"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"my order BK-1007 still says processing??"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, A Year of Soups arrived damaged, what now"},{"role":"assistant","content":"returns"}]}
+{"messages":[{"role":"user","content":"Hi, is small habits available now?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Where is my order BK-1004?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Hi, Where is my order BK-1004? thanks"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Do you deliver on Saturdays? thanks"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"can i delete my account? thanks"},{"role":"assistant","content":"account"}]}
+{"messages":[{"role":"user","content":"I ordered The Clockmaker last week, any news on BK-1005?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"Is BK-1005 on its way?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"When will Maps of the Sea be back?"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Can I preorder Stars Over Lisbon"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"how much is delivery to germany?"},{"role":"assistant","content":"delivery"}]}
+{"messages":[{"role":"user","content":"how many The Quiet Garden do you have"},{"role":"assistant","content":"stock"}]}
+{"messages":[{"role":"user","content":"Hi, Can you check the status of BK-1007?"},{"role":"assistant","content":"orders"}]}
+{"messages":[{"role":"user","content":"I ordered Stars Over Lisbon last week, any news on BK-1002?"},{"role":"assistant","content":"orders"}]}

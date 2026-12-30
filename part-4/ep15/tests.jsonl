@@ -1,0 +1,10 @@
+{"q": "How many eggs are there?", "want": "12"}
+{"q": "How many cartons of milk?", "want": "2"}
+{"q": "What does the rice line cost?", "want": "4.50"}
+{"q": "What did the pantry cost in total?", "want": "8.80"}
+{"q": "Which line costs the most?", "want": "rice"}
+{"q": "How many units in total?", "want": "15"}
+{"q": "How much flour is left?", "want": "NOT IN LIST"}
+{"q": "What does one egg cost?", "want": "0.27"}
+{"q": "What do the eggs and milk cost?", "want": "4.30"}
+{"q": "Which item has the most units?", "want": "eggs"}

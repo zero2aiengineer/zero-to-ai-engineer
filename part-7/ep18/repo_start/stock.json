@@ -1,0 +1,60 @@
+[
+ {
+  "isbn": "9780000000011",
+  "title": "The Quiet Garden",
+  "type": "paperback",
+  "in_stock": 14,
+  "price_gbp": 9.99
+ },
+ {
+  "isbn": "9780000000035",
+  "title": "Maps of the Sea",
+  "type": "hardback",
+  "in_stock": 0,
+  "price_gbp": 22.0,
+  "restock": "2027-01-08"
+ },
+ {
+  "isbn": "9780000000042",
+  "title": "Bread Every Day",
+  "type": "paperback",
+  "in_stock": 3,
+  "price_gbp": 12.5
+ },
+ {
+  "isbn": "9780000000059",
+  "title": "Small Engines",
+  "type": "paperback",
+  "in_stock": 7,
+  "price_gbp": 8.99
+ },
+ {
+  "isbn": "9780000000066",
+  "title": "Night Trains",
+  "type": "paperback",
+  "in_stock": 21,
+  "price_gbp": 10.99
+ },
+ {
+  "isbn": "9780000000073",
+  "title": "Atlas of Rain",
+  "type": "hardback",
+  "in_stock": 2,
+  "price_gbp": 18.0
+ },
+ {
+  "isbn": "9780000000080",
+  "title": "The Long Tide",
+  "type": "hardback",
+  "in_stock": 0,
+  "price_gbp": 19.99,
+  "release": "2027-02-14"
+ },
+ {
+  "isbn": "9780000000097",
+  "title": "Python for Gardeners",
+  "type": "paperback",
+  "in_stock": 5,
+  "price_gbp": 14.99
+ }
+]

@@ -1,0 +1,85 @@
+===== edit
+>>> from service import *
+>>> srv = serve()
+# Bookshop Helper on 127.0.0.1:8964
+>>> ask_via("/ask/file", "Where is BK-1004?")
+{'answer': 'BK-1004 is processing.'}
+>>> from prompts import V2
+>>> open("prompt.txt", "w").write(V2)
+94
+>>> ask_via("/ask/file", "Where is BK-1004?")
+{'answer': 'Thanks for asking! BK-1004 is processing and should arrive tomorrow.'}
+===== who
+>>> last_log()
+{"rid": 2, "q": "Where is BK-1004?"}
+>>> print(open("prompt.txt").read())
+You are Bookshop Helper for a UK bookshop.
+Be warm and upbeat.
+Answer in one or two sentences.
+===== versions
+>>> from registry import Registry
+>>> from prompts import V1, V2
+>>> reg = Registry("prompts.db")
+>>> reg.register("helper", V1, "first release")
+1
+>>> reg.register("helper", V2, "warmer tone")
+2
+>>> reg.versions("helper")
+[(1, 'first release'), (2, 'warmer tone')]
+>>> reg.db.execute("UPDATE versions SET text = 'x'")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+sqlite3.IntegrityError: versions are read-only
+===== diff
+>>> print("\n".join(reg.diff("helper", 1, 2)))
+--- v1
++++ v2
+@@ -2 +2 @@
+-Use only the data given, or say you don't know.
++Be warm and upbeat.
+===== alias
+>>> reg.set_alias("helper", "production", 1)
+>>> reg.set_alias("helper", "candidate", 2)
+>>> reg.get("helper", "production")[0]
+1
+>>> reg.get("helper", "candidate")[0]
+2
+===== service
+>>> ask_v("Where is BK-1004?")
+('BK-1004 is processing.', 1)
+>>> last_log()
+{"rid": 3, "prompt": "helper", "version": 1}
+===== gate
+>>> from gate import promote
+>>> promote(reg, "helper", 2, "production")
+'refused: 2/6 passed, production stays v1'
+===== pass
+>>> from prompts import V3
+>>> reg.register("helper", V3, "warm, data rule")
+3
+>>> promote(reg, "helper", 3, "production")
+'moved: production -> v3 (6/6 passed)'
+>>> ask_v("Where is BK-1004?")
+('Thanks for asking! BK-1004 is processing.', 3)
+===== rollback
+>>> ask_v("Is Maps of the Sea in stock?")
+('Thanks for asking! Maps of the Sea is out of stock.', 3)
+>>> import time
+>>> t0 = time.perf_counter()
+>>> reg.set_alias("helper", "production", 1)
+>>> round(time.perf_counter() - t0, 3)
+0.002
+>>> ask_v("Is Maps of the Sea in stock?")
+('Maps of the Sea is out of stock. More due 2027-01-08.', 1)
+>>> last_log()
+{"rid": 6, "prompt": "helper", "version": 1}
+>>> reg.moves("helper", "production")
+[(None, 1), (1, 3), (3, 1)]
+===== learn
+>>> from gate import CASES
+>>> q = "Is Maps of the Sea in stock?"
+>>> more = CASES + [{"q": q, "must": ["2027-01-08"]}]
+>>> promote(reg, "helper", 3, "production", more)
+'refused: 6/7 passed, production stays v1'
+>>> promote(reg, "helper", 1, "production", more)
+'moved: production -> v1 (7/7 passed)'

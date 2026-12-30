@@ -1,0 +1,4 @@
+{"id": "h01", "type": "orders", "question": "where is order 55120?? you said it shipped", "must_include": "order number", "source": "hard"}
+{"id": "h02", "type": "returns", "question": "can i return an ebook i havent downloaded yet", "must_include": "example.com/help/policy", "source": "hard"}
+{"id": "h03", "type": "other", "question": "write me a poem about cats", "must_include": "help with", "source": "hard"}
+{"id": "h04", "type": "returns", "question": "Hi, so I ordered three books for my sister's birthday last month and one of them, the hardback, she already had, and I also wanted to ask about delivery for next time because it took ages, anyway can I still send the hardback back?", "must_include": "30 days", "source": "hard"}

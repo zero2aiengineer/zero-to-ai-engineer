@@ -1,0 +1,8 @@
+$ python checks.py replies_v1.json
+right_fact 7/10 ['c02', 'c05', 'c10']
+short 10/10 []
+no_status 9/10 ['c10']
+$ python checks.py replies_v2.json
+right_fact 9/10 ['c03']
+short 10/10 []
+no_status 10/10 []

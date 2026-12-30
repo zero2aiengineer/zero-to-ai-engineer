@@ -1,0 +1,662 @@
+{
+ "receipts/r01.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1001",
+   "Date 2026-11-20",
+   "The Quiet Garden 9.99",
+   "Subtotal 9.99",
+   "Postage 3.99",
+   "Total GBP 13.98",
+   "Paid by card 13.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    [
+     "The Quiet Garden",
+     "9.99"
+    ]
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  }
+ },
+ "receipts/r02.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1002",
+   "Date 2026-12-01",
+   "Learning Python Slowly 6.49",
+   "Subtotal 6.49",
+   "Postage 0.00",
+   "Total GBP 6.49",
+   "Paid by card 6.49",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1002",
+   "date": "2026-12-01",
+   "items": [
+    [
+     "Learning Python Slowly",
+     "6.49"
+    ]
+   ],
+   "subtotal": "6.49",
+   "postage": "0.00",
+   "total": "6.49"
+  }
+ },
+ "receipts/r03.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1003",
+   "Date 2026-12-14",
+   "Maps of the Sea 22.00",
+   "Subtotal 22.00",
+   "Postage 9.99",
+   "Total GBP 31.99",
+   "Paid by card 31.99",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    [
+     "Maps of the Sea",
+     "22.00"
+    ]
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  }
+ },
+ "receipts/r04.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1004",
+   "Date 2026-12-22",
+   "Bread Every Day x2 25.00",
+   "Subtotal 25.00",
+   "Postage 0.00",
+   "Total GBP 25.00",
+   "Paid by card 25.00",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1004",
+   "date": "2026-12-22",
+   "items": [
+    [
+     "Bread Every Day x2",
+     "25.00"
+    ]
+   ],
+   "subtotal": "25.00",
+   "postage": "0.00",
+   "total": "25.00"
+  }
+ },
+ "receipts/r05.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1005",
+   "Date 2026-10-30",
+   "Small Engines 8.99",
+   "Subtotal 8.99",
+   "Postage 3.99",
+   "Total GBP 12.98",
+   "Paid by card 12.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    [
+     "Small Engines",
+     "8.99"
+    ]
+   ],
+   "subtotal": "8.99",
+   "postage": "3.99",
+   "total": "12.98"
+  }
+ },
+ "receipts/r06.png": {
+  "name": "clean",
+  "px": [
+   504,
+   524
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1006",
+   "Date 2026-12-02",
+   "Night Trains 10.99",
+   "Atlas of Rain 18.00",
+   "Subtotal 28.99",
+   "Postage 9.99",
+   "Total GBP 38.98",
+   "Paid by card 38.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    [
+     "Night Trains",
+     "10.99"
+    ],
+    [
+     "Atlas of Rain",
+     "18.00"
+    ]
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  }
+ },
+ "receipts/r07.png": {
+  "name": "clean",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1007",
+   "Date 2026-12-10",
+   "The Long Tide (pre-order) 19.99",
+   "Subtotal 19.99",
+   "Postage 0.00",
+   "Total GBP 19.99",
+   "Paid by card 19.99",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1007",
+   "date": "2026-12-10",
+   "items": [
+    [
+     "The Long Tide (pre-order)",
+     "19.99"
+    ]
+   ],
+   "subtotal": "19.99",
+   "postage": "0.00",
+   "total": "19.99"
+  }
+ },
+ "receipts/r08.png": {
+  "name": "small font",
+  "px": [
+   252,
+   244
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1001",
+   "Date 2026-11-20",
+   "The Quiet Garden 9.99",
+   "Subtotal 9.99",
+   "Postage 3.99",
+   "Total GBP 13.98",
+   "Paid by card 13.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    [
+     "The Quiet Garden",
+     "9.99"
+    ]
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  }
+ },
+ "receipts/r09.png": {
+  "name": "tiny font",
+  "px": [
+   168,
+   174
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1006",
+   "Date 2026-12-02",
+   "Night Trains 10.99",
+   "Atlas of Rain 18.00",
+   "Subtotal 28.99",
+   "Postage 9.99",
+   "Total GBP 38.98",
+   "Paid by card 38.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    [
+     "Night Trains",
+     "10.99"
+    ],
+    [
+     "Atlas of Rain",
+     "18.00"
+    ]
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  }
+ },
+ "receipts/r10.png": {
+  "name": "rotated 4°",
+  "px": [
+   538,
+   522
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1003",
+   "Date 2026-12-14",
+   "Maps of the Sea 22.00",
+   "Subtotal 22.00",
+   "Postage 9.99",
+   "Total GBP 31.99",
+   "Paid by card 31.99",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    [
+     "Maps of the Sea",
+     "22.00"
+    ]
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  }
+ },
+ "receipts/r11.png": {
+  "name": "low contrast",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1004",
+   "Date 2026-12-22",
+   "Bread Every Day x2 25.00",
+   "Subtotal 25.00",
+   "Postage 0.00",
+   "Total GBP 25.00",
+   "Paid by card 25.00",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1004",
+   "date": "2026-12-22",
+   "items": [
+    [
+     "Bread Every Day x2",
+     "25.00"
+    ]
+   ],
+   "subtotal": "25.00",
+   "postage": "0.00",
+   "total": "25.00"
+  }
+ },
+ "receipts/r12.png": {
+  "name": "noise",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1005",
+   "Date 2026-10-30",
+   "Small Engines 8.99",
+   "Subtotal 8.99",
+   "Postage 3.99",
+   "Total GBP 12.98",
+   "Paid by card 12.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    [
+     "Small Engines",
+     "8.99"
+    ]
+   ],
+   "subtotal": "8.99",
+   "postage": "3.99",
+   "total": "12.98"
+  }
+ },
+ "receipts/r13.png": {
+  "name": "blur",
+  "px": [
+   504,
+   524
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1006",
+   "Date 2026-12-02",
+   "Night Trains 10.99",
+   "Atlas of Rain 18.00",
+   "Subtotal 28.99",
+   "Postage 9.99",
+   "Total GBP 38.98",
+   "Paid by card 38.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    [
+     "Night Trains",
+     "10.99"
+    ],
+    [
+     "Atlas of Rain",
+     "18.00"
+    ]
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  }
+ },
+ "receipts/r14.jpg": {
+  "name": "photo-like",
+  "px": [
+   522,
+   506
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1002",
+   "Date 2026-12-01",
+   "Learning Python Slowly 6.49",
+   "Subtotal 6.49",
+   "Postage 0.00",
+   "Total GBP 6.49",
+   "Paid by card 6.49",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1002",
+   "date": "2026-12-01",
+   "items": [
+    [
+     "Learning Python Slowly",
+     "6.49"
+    ]
+   ],
+   "subtotal": "6.49",
+   "postage": "0.00",
+   "total": "6.49"
+  }
+ },
+ "receipts/r15.png": {
+  "name": "handwriting",
+  "px": [
+   588,
+   570
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1007",
+   "Date 2026-12-10",
+   "The Long Tide (pre-order) 19.99",
+   "Subtotal 19.99",
+   "Postage 0.00",
+   "Total GBP 19.99",
+   "Paid by card 19.99",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1007",
+   "date": "2026-12-10",
+   "items": [
+    [
+     "The Long Tide (pre-order)",
+     "19.99"
+    ]
+   ],
+   "subtotal": "19.99",
+   "postage": "0.00",
+   "total": "19.99"
+  }
+ },
+ "receipts/r16.png": {
+  "name": "faded",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1001",
+   "Date 2026-11-20",
+   "The Quiet Garden 9.99",
+   "Subtotal 9.99",
+   "Postage 3.99",
+   "Total GBP 13.98",
+   "Paid by card 13.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    [
+     "The Quiet Garden",
+     "9.99"
+    ]
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  }
+ },
+ "receipts/r17.png": {
+  "name": "fold + noise",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1003",
+   "Date 2026-12-14",
+   "Maps of the Sea 22.00",
+   "Subtotal 22.00",
+   "Postage 9.99",
+   "Total GBP 31.99",
+   "Paid by card 31.99",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    [
+     "Maps of the Sea",
+     "22.00"
+    ]
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  }
+ },
+ "receipts/r18.jpg": {
+  "name": "photo, 8° tilt",
+  "px": [
+   574,
+   590
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1006",
+   "Date 2026-12-02",
+   "Night Trains 10.99",
+   "Atlas of Rain 18.00",
+   "Subtotal 28.99",
+   "Postage 9.99",
+   "Total GBP 38.98",
+   "Paid by card 38.98",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    [
+     "Night Trains",
+     "10.99"
+    ],
+    [
+     "Atlas of Rain",
+     "18.00"
+    ]
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  }
+ },
+ "receipts/r19.png": {
+  "name": "unknown order",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1042",
+   "Date 2026-12-19",
+   "Winter Lanterns 14.50",
+   "Subtotal 14.50",
+   "Postage 3.99",
+   "Total GBP 18.49",
+   "Paid by card 18.49",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1042",
+   "date": "2026-12-19",
+   "items": [
+    [
+     "Winter Lanterns",
+     "14.50"
+    ]
+   ],
+   "subtotal": "14.50",
+   "postage": "3.99",
+   "total": "18.49"
+  }
+ },
+ "receipts/r20.png": {
+  "name": "wrong total",
+  "px": [
+   504,
+   488
+  ],
+  "text": [
+   "MADE-UP BOOKS",
+   "RECEIPT",
+   "Order BK-1005",
+   "Date 2026-10-30",
+   "Small Engines 8.99",
+   "Subtotal 8.99",
+   "Postage 3.90",
+   "Total GBP 12.89",
+   "Paid by card 12.89",
+   "Thank you for reading"
+  ],
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    [
+     "Small Engines",
+     "8.99"
+    ]
+   ],
+   "subtotal": "8.99",
+   "postage": "3.90",
+   "total": "12.89"
+  }
+ }
+}

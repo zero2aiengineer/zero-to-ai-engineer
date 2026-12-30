@@ -1,0 +1,83 @@
+===== batch
+>>> from lab import *
+>>> len(truth)
+20
+>>> [t["name"] for t in truth.values()][7:13]
+['small font', 'tiny font', 'rotated 4°', 'low contrast', 'noise', 'blur']
+>>> truth["receipts/r09.png"]["px"]
+[168, 174]
+>>> truth["receipts/r06.png"]["fields"]["total"]
+'38.98'
+===== ocr
+>>> text = tesseract("receipts/r01.png")
+>>> text.splitlines()[8:12]
+['The Quiet Garden 9.99', 'Subtotal 9.99', 'Postage 3.99', 'Total GBP 13.98']
+>>> f = parse(text)
+>>> f["order_id"], f["total"]
+('BK-1001', '13.98')
+>>> f["items"]
+[{'title': 'The Quiet Garden', 'price': '9.99'}]
+===== validate
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> Decimal("0.1") + Decimal("0.2")
+Decimal('0.3')
+>>> t = tesseract("receipts/r03.png")
+>>> [l for l in t.splitlines() if "Post" in l]
+['Postage 9,99']
+>>> judge(parse(t))[1]
+['invalid: postage']
+===== crosscheck
+>>> r, bad = judge(parse(tesseract("receipts/r20.png")))
+>>> r.total, ORDERS["BK-1005"]["total_gbp"]
+(Decimal('12.89'), 12.98)
+>>> bad
+['total differs from our order']
+>>> judge(parse(tesseract("receipts/r19.png")))[1]
+['no such order']
+===== fallback
+>>> out = scan("receipts/r03.png")
+>>> [(t["route"], t["problems"]) for t in out["tries"]]
+[('tesseract', ['invalid: postage']), ('vision OCR', [])]
+>>> out["status"]
+'ok'
+>>> res = json.load(open("results.json"))
+>>> Counter(r["route"] for r in res)
+Counter({'tesseract': 8, 'vision OCR': 8, 'vision model': 4})
+===== model
+>>> fields, usage = ask_model("receipts/r18.jpg")
+>>> fields["order_id"], fields["total"]
+('BK-1006', '38.98')
+>>> usage.input_tokens, usage.output_tokens
+(557, 120)
+>>> judge(fields)[1]
+[]
+===== endpoint
+>>> post("receipts/r14.jpg").json()["route"]
+'vision OCR'
+>>> post("notes.txt").status_code
+415
+>>> S = json.load(open("scores.json"))
+>>> S["median_ms"]
+{'tesseract': 124.0, 'vision OCR': 392.5, 'vision model': 378.0}
+===== review
+>>> [q["file"] for q in queue()]
+['receipts/r09.png', 'receipts/r19.png', 'receipts/r20.png']
+>>> queue()[0]["problems"]
+['subtotal + postage is not total', 'total differs from our order']
+>>> queue()[2]["problems"]
+['total differs from our order']
+===== accuracy
+>>> S["field_accuracy"]
+{'tesseract': 0.667, 'vision OCR': 0.925, 'routed': 0.992}
+>>> S["accepted_but_wrong"]
+[]
+>>> S["mean_cer"]
+{'tesseract': 0.134, 'vision OCR': 0.02}
+===== cost
+>>> image_tokens("receipts/r01.png")
+324
+>>> image_tokens("receipts/r09.png")
+42
+>>> S["usd_per_receipt"]
+{'all model': 0.001854, 'OCR first': 0.00036}

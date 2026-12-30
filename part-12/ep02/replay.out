@@ -1,0 +1,114 @@
+===== chunks
+>>> from support.chunks import chunks
+>>> ch = chunks(size=1)
+>>> len(ch)
+46
+>>> by = {c['id']: c for c in ch}
+>>> by['gift-cards#2']['text']
+'Gift cards: They are valid for 24 months and can be used on books and ebooks, not on delivery charges.'
+===== hybrid
+>>> from support.retrieve import *
+>>> rrf(['a', 'b', 'c'], ['c', 'a', 'd'])
+['a', 'c', 'b', 'd']
+>>> ix = Index(size=1)
+
+
+>>> q = 'How long is a gift card valid?'
+>>> [ix.chunks[i]['id'] for i in ix.keyword(q)[:3]]
+['gift-cards#2', 'gift-cards#3', 'known-issues#2']
+>>> [ix.chunks[i]['id'] for i in ix.meaning(q)[:3]]
+['gift-cards#2', 'gift-cards#3', 'gift-cards#1']
+===== rerank
+>>> for h in ix.search(q):
+...     print(h['id'], h['score'])
+gift-cards#2 8.75
+gift-cards#1 -3.19
+gift-cards#3 -4.29
+>>> for h in ix.search('Do you sell audiobooks?'):
+...     print(h['id'], h['score'])
+damaged#1 -8.71
+ebook-devices#2 -10.7
+returns-books#2 -10.79
+===== prompt
+>>> from support.assistant import *
+>>> print(prompt(q, ix.search(q, k=1)))
+<page id="gift-cards">They are valid for 24 months and can be used on books and ebooks, not on delivery charges.</page>
+
+Question: How long is a gift card valid?
+===== generate
+>>> bot = Assistant(ix)
+>>> bot.ask(q)['reply']
+'Gift cards are valid for 24 months. [gift-cards]'
+>>> stub.reply(prompt(q, []))
+"I can't answer that from our help pages. I'll pass you to a person."
+===== redact
+>>> from support.guard import *
+>>> m = "I'm Ana Diaz, ana@example.com 07700 900123"
+>>> redact(m)
+"I'm <NAME>, <EMAIL> <PHONE>"
+>>> a = bot.ask(m + ' ' + q)
+>>> a['question']
+"I'm <NAME>, <EMAIL> <PHONE> How long is a gift card valid?"
+>>> a['reply']
+'Gift cards are valid for 24 months. [gift-cards]'
+===== guards
+>>> a = bot.ask('Do you sell audiobooks?')
+>>> a['why'], a['top'], a['tokens_in']
+('low confidence', -8.71, 0)
+>>> hits = ix.search('Who pays customs charges?')
+>>> bad = 'Paid by you. [staff-refund-limits]'
+>>> cite_ok(bad, hits)
+False
+>>> only_public(hits)
+True
+===== api
+>>> from support.api import make_app, serve
+>>> api, url = serve(make_app(bot))
+>>> body = {'question': q}
+>>> r = httpx.post(url + '/ask', json=body)
+>>> r.json()
+{'reply': 'Gift cards are valid for 24 months. [gift-cards]', 'cite': 'gift-cards', 'why': 'answered', 'tokens_in': 164, 'tokens_out': 17, 'ms': 21.5}
+>>> big = {'question': 'x' * 501}
+>>> httpx.post(url + '/ask', json=big).status_code
+422
+===== score
+>>> def ask_api(q):
+...     body = {'question': q}
+...     r = httpx.post(url + '/ask', json=body)
+...     return r.json()
+>>> res = run(ask_api, rows)
+>>> s = score(res, usd_per_1000(res))
+>>> report(s, 'results/v1.json')
+answer_accuracy   0.958  target >= 0.9  pass
+citation_accuracy 0.958  target >= 0.9  pass
+refusal_rate      1.0    target >= 1.0  pass
+p95_latency_ms    27.846 target <= 3000 pass
+cost_per_1000_usd 0.3851 target <= 2.5  pass
+>>> [r['id'] for r in res[:24] if not r['cite']]
+['q18']
+===== fail
+>>> recall_at(ix, rows)
+(1.0, [])
+>>> fact_recall(ix, rows)
+(0.958, ['q18'])
+>>> [h['id'] for h in ix.search(rows[17]['q'])]
+['known-issues#3', 'known-issues#1', 'account-delete#2']
+>>> by['known-issues#3']['sentence']
+'Error BK-2210 means the ebook licence server is busy.'
+>>> by['known-issues#4']['sentence']
+'Wait a few minutes and try the download again.'
+===== fix
+>>> ix2 = Index(size=2); len(ix2.chunks)
+29
+>>> fact_recall(ix2, rows)
+(1.0, [])
+>>> bot.index = ix2
+>>> res = run(ask_api, rows)
+>>> s = score(res, usd_per_1000(res))
+>>> report(s, 'results/build.json')
+answer_accuracy   1.0    target >= 0.9  pass
+citation_accuracy 1.0    target >= 0.9  pass
+refusal_rate      1.0    target >= 1.0  pass
+p95_latency_ms    26.675 target <= 3000 pass
+cost_per_1000_usd 0.4329 target <= 2.5  pass
+===== stopped: api and stub

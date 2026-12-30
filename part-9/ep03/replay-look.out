@@ -1,0 +1,30 @@
+>>> from prep import *
+>>> from datasets import load_dataset
+>>> F = 'messages.jsonl'
+>>> ds = load_dataset('json', data_files=F)['train']
+>>> ds.num_rows, ds.column_names
+(600, ['id', 'text', 'label'])
+>>> counts(ds)
+{'orders': 100, 'returns': 100, 'delivery': 100, 'stock': 100, 'account': 100, 'other': 100}
+>>> lengths(ds)  # words per message
+{'min': 3, 'median': 6.0, 'max': 13}
+>>> ds[:3]['text']
+['reset my password please', 'What are your shop opening hours?', 'Do you have Stars Over Lisbon in paperback?']
+>>> len(ds.unique('text'))
+313
+>>> rows = load()
+>>> norm('Hi, Where is my order BK-1003?')
+'hi where is my order bk-1003'
+>>> len(dedupe(rows, key=str)), len(dedupe(rows))
+(313, 246)
+>>> clean = dedupe(rows)
+>>> a = 'reset my password please'
+>>> cosine(a, 'Hi, ' + a)
+0.901
+>>> cosine('Is Small Habits in stock?', 'Are you hiring?')
+0.191
+>>> pairs = near_pairs(clean)  # cosine >= 0.9
+>>> len(pairs), len(set(groups(clean)))
+(308, 129)
+>>> cross_label(clean, pairs)  # pairs with two labels
+0

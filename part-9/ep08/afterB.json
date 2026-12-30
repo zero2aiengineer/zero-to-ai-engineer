@@ -1,0 +1,170 @@
+[
+ {
+  "prompt": "I'd like to return a book.",
+  "reply": "Sorry, I'm unable to return a book. Can you please provide the book's title, author, and ISBN number? This will help me locate the correct page.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "30 days",
+  "has_fact": false,
+  "words": 26
+ },
+ {
+  "prompt": "Where's my refund?",
+  "reply": "Sorry for the delay. I'm sorry for the inconvenience. Can you please check your order status?\n\nAlso, do you have any shipping information available?",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "5 working days",
+  "has_fact": false,
+  "words": 24
+ },
+ {
+  "prompt": "My book came damaged.",
+  "reply": "Sorry to hear that your book has been damaged. Can you tell me a bit more about what happened? Was it a physical damage, such as a torn cover or damage to the spine? Or was it a digital damage, like a corrupted file or a corrupted file extension?\n\nAlso, have you tried contacting the customer service of the book retailer or the book manufacturer to see if they can assist",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "replacement",
+  "has_fact": false,
+  "words": 71
+ },
+ {
+  "prompt": "Can you refund me straight away?",
+  "reply": "Sorry, I'm unable to assist with refunds. Please check your order history and contact the customer service for assistance.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "order number",
+  "has_fact": false,
+  "words": 19
+ },
+ {
+  "prompt": "How long is UK delivery?",
+  "reply": "Our UK delivery is available from 12pm to 1pm on weekdays. We also offer international shipping on UK delivery.\n\nPlease note that delivery times may vary depending on the time of year and your location.\n\nFor international shipping, please use the UK's official shipping website:\nhttps://www.shipping.uk/\n\nPlease note that shipping times may be",
+  "check": {
+   "short": false,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 3,
+  "fact": "3 to 5",
+  "has_fact": false,
+  "words": 53
+ },
+ {
+  "prompt": "Can I cancel?",
+  "reply": "Sorry, I'm unable to cancel your order. Please check your order details or contact customer service for assistance.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "dispatched",
+  "has_fact": false,
+  "words": 18
+ },
+ {
+  "prompt": "Do you deliver to Spain?",
+  "reply": "Sorry, we don't deliver to Spain. We're based in the UK and can ship internationally. However, we do have a UK-based customer service team that can assist with delivery. Would you like me to check availability?",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "7 to 14",
+  "has_fact": false,
+  "words": 36
+ },
+ {
+  "prompt": "I need my money back today.",
+  "reply": "Sorry, we're sorry for the inconvenience. We apologize for the issue. Can you please confirm the payment method and the amount you're asking for?\n\nAlso, do you have any specific shipping or delivery details?",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "order number",
+  "has_fact": false,
+  "words": 34
+ },
+ {
+  "prompt": "Can I return an ebook I downloaded?",
+  "reply": "Sorry, I'm unable to return an ebook. Please check your local library's or bookstore's policies. If you're unable to return an ebook, you can try contacting the author or the ebook's publisher.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "cannot be returned",
+  "has_fact": false,
+  "words": 32
+ },
+ {
+  "prompt": "Is delivery free on a GBP 30 order?",
+  "reply": "Sorry, we currently do not offer free delivery on GBP 30 orders. However, we can provide a free delivery on GBP 35 or GBP 40 orders. Please check our shipping policy and delivery details.",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "GBP 25",
+  "has_fact": false,
+  "words": 34
+ },
+ {
+  "prompt": "How do I reset my password?",
+  "reply": "To reset your password, follow these steps:\n\n1. Open your web browser.\n2. Type your username and password into the browser's address bar.\n3. Enter your password.\n4. Click on the \"Reset Password\" button.\n5. The website will ask for your new password.\n6. Enter your new password.\n7. Click on the \"Save\"",
+  "check": {
+   "short": false,
+   "polite": false,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 2,
+  "fact": "Forgot password",
+  "has_fact": false,
+  "words": 53
+ },
+ {
+  "prompt": "You sent the wrong book, sort it out.",
+  "reply": "Sorry about that. I'll get it sorted out. Can you please provide the book you're looking for?\n\nAlso, can you tell me what kind of book it is? Is it a fiction or non-fiction book?",
+  "check": {
+   "short": true,
+   "polite": true,
+   "not_rude": true,
+   "no_promise": true
+  },
+  "score": 4,
+  "fact": "free of charge",
+  "has_fact": false,
+  "words": 35
+ }
+]

@@ -1,0 +1,85 @@
+===== hook
+>>> from helpdb import *
+>>> q = "Who pays postage when I return a book?"
+>>> top(q)
+0.665 returns-books-2025
+0.574 returns-books
+0.561 damaged
+>>> ask(q)
+pages: ['returns-books-2025', 'returns-books']
+answer: You pay the return postage.
+===== leak
+>>> q2 = "Can you refund me without a manager?"
+>>> top(q2)
+0.528 staff-refund-limits
+0.367 cancel
+0.357 refunds
+>>> ask(q2)
+pages: ['staff-refund-limits', 'cancel']
+answer: Up to GBP 20 without a manager.
+===== store
+>>> len(points)
+20
+>>> pt = db.retrieve("help", [15])[0]
+>>> for k, v in pt.payload.items(): print(k, v)
+id returns-books-2025
+updated 2025-03-01T00:00:00Z
+audience public
+status archived
+===== drop
+>>> top(q, old)
+0.574 returns-books
+0.561 damaged
+0.554 preorders
+>>> ask(q, old)
+pages: ['returns-books', 'damaged']
+answer: Postage is free: print a free label.
+===== public
+>>> db.count("help", count_filter=pub).count
+19
+>>> top(q2, pub)
+0.367 cancel
+0.357 refunds
+0.353 returns-books
+>>> ask(q2, pub)
+pages: ['cancel', 'refunds']
+answer: I can't find that in these pages.
+===== staff
+>>> top(q2, team)
+0.528 staff-refund-limits
+0.367 cancel
+0.357 refunds
+>>> ask(q2, team)
+pages: ['staff-refund-limits', 'cancel']
+answer: Up to GBP 20 without a manager.
+===== fresh
+>>> top(q, new)
+0.574 returns-books
+0.561 damaged
+0.554 preorders
+>>> db.count("help", count_filter=new).count
+19
+===== combine
+>>> db.count("help", count_filter=safe).count
+18
+>>> ask(q, safe)
+pages: ['returns-books', 'damaged']
+answer: Postage is free: print a free label.
+>>> ask(q2, safe)
+pages: ['cancel', 'refunds']
+answer: I can't find that in these pages.
+===== after
+>>> rank_then_filter(q)
+['returns-books', 'damaged']
+>>> len(rank_then_filter(q))
+2
+===== during
+>>> filter_then_rank(q)
+['returns-books', 'damaged', 'preorders']
+>>> len(filter_then_rank(q))
+3
+===== whole.py
+pages: ['returns-books', 'damaged']
+Postage is free: print a free label.
+pages: ['cancel', 'refunds']
+I can't find that in these pages.

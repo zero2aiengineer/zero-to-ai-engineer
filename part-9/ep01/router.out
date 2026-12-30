@@ -1,0 +1,9 @@
+messages 600 unique 180 templates 48
+train 133 test 47 shared templates 0
+fit seconds 0.005 test accuracy 0.936
+route 600: 0.24 s, 0.4 ms each
+one message ms 4.8
+wrong 3
+  ("I can't log in", 'account', np.str_('returns'))
+  ('Do you have a student discount?', 'other', np.str_('stock'))
+  ('Are you hiring?', 'other', np.str_('stock'))

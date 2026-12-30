@@ -1,0 +1,75 @@
+===== stuff
+>>> from pantry import *
+>>> len(RECEIPTS)
+365
+>>> RECEIPTS[0]
+'Day 1: milk 2 USD 1.10'
+>>> prompt = "\n".join(RECEIPTS) + "\n" + Q
+>>> n = tokens(prompt)
+>>> n
+2195
+===== middle
+>>> ask(prompt)
+'I found no rice in your receipts.'
+>>> RECEIPTS[182]
+'Day 183: rice 1 USD 4.50'
+===== cost
+>>> per_call = n * 1.80 / 1_000_000
+>>> round(per_call * 100_000, 2)
+395.1
+===== trim
+>>> hits = [r for r in RECEIPTS if "rice" in r]
+>>> hits
+['Day 183: rice 1 USD 4.50']
+>>> tokens("\n".join(hits) + "\n" + Q)
+11
+===== top
+>>> def build(docs, question):
+>>>     top = "\n".join(docs)
+>>>     return top + "\n\n" + question
+>>> 
+>>> p = build(RECEIPTS, Q)
+>>> p[:22]
+'Day 1: milk 2 USD 1.10'
+>>> p[-20:]
+'When did I buy rice?'
+===== last
+>>> RECEIPTS[1]
+'Day 2: bread 1 USD 2.40'
+>>> RECEIPTS[-1]
+'Day 365: milk 2 USD 1.10'
+===== tags
+>>> print(wrap(183, RECEIPTS[182]))
+<document index="183">
+<source>receipt 183</source>
+<document_content>
+Day 183: rice 1 USD 4.50
+</document_content>
+</document>
+===== quotes
+>>> from pantry import build  # the tagged build() from the tags scene
+>>> r = ask(build(hits, Q))
+>>> print(r)
+<quotes>Day 183: rice 1 USD 4.50</quotes>
+You bought rice on day 183.
+>>> quote = r[8:r.index("</quotes>")]
+>>> quote in RECEIPTS
+True
+===== test
+>>> [needle_test(p) for p in (0, 182, 364)]
+[True, True, True]
+===== whole.py
+32 example tokens (stub counts words)
+<documents>
+<document index="1">
+<source>receipt 1</source>
+<document_content>
+Day 183: rice 1 USD 4.50
+</document_content>
+</document>
+</documents>
+
+Quote the lines that answer this in <quotes> tags, then answer.
+Question: When did I buy rice?
+<quotes>Day 183: rice 1 USD 4.50</quotes>
+You bought rice on day 183.

@@ -1,0 +1,77 @@
+== weights
+>>> sum(p.numel() for p in params)
+22713216
+>>> mb(params)
+90.9
+>>> mb(p.half() for p in params)
+45.4
+>>> mb(p.bfloat16() for p in params)
+45.4
+== grads
+>>> gs = [p.grad for p in params]
+>>> gs = [g for g in gs if g is not None]
+>>> len(params), len(gs)
+(103, 101)
+>>> mb(gs)
+90.3
+== adam
+>>> sorted(opt.state[params[0]])
+['exp_avg', 'exp_avg_sq', 'step']
+>>> st = list(opt.state.values())
+>>> mb(s["exp_avg"] for s in st)
+90.3
+>>> mb(s["exp_avg_sq"] for s in st)
+90.3
+== acts
+>>> act_mb(16)
+76.9
+>>> act_mb(32)
+153.9
+>>> act_mb(64)
+307.7
+== wall
+>>> n = 7e9   # made-up 7B-parameter model
+>>> n * 4 / 1e9   # GB of fp32 weights
+28.0
+== scale
+>>> n = 7e9   # made-up 7B-parameter model
+>>> n * (4 + 4 + 8) / 1e9   # full, fp32
+112.0
+>>> n * 2 / 1e9   # frozen 16-bit base
+14.0
+>>> n * 0.5 / 1e9   # frozen 4-bit base
+3.5
+>>> n * 0.5 / 8 / 1e9   # + fp32 scale per 64
+0.4375
+== quant
+>>> W.nbytes   # real MiniLM weight, fp32
+2359296
+>>> p, s = quantise(W, ABSMAX)  # 15 even steps
+>>> size(p, s)
+331776
+>>> round(W.nbytes / size(p, s), 2)
+7.11
+== nf4
+>>> NF4 = nf4_style_levels()
+>>> [round(v, 2) for v in NF4.tolist()[:8]]
+[-1.0, -0.7, -0.53, -0.39, -0.28, -0.18, -0.09, 0.0]
+>>> err(W, dequantise(p, s, ABSMAX))
+0.118
+>>> p, s = quantise(W, NF4)
+>>> err(W, dequantise(p, s, NF4))
+0.093
+>>> (bnb_nf4 - NF4).abs().max().item()
+2.110004425048828e-05
+== lora
+>>> run(quant=False)   # fp32 base + LoRA
+(42.47, 334086, '46/47')
+  (secs {'secs': 7.8, 'loss': 0.001, 'adam_mb': 2.67, 'acc': 0.979} )
+>>> run(quant=True)    # 4-bit base + LoRA
+(5.97, 334086, '47/47')
+  (secs {'secs': 9.9, 'loss': 0.001, 'adam_mb': 2.67, 'acc': 1.0} )
+== real
+>>> q = m.encoder.layer[0].attention.self.query
+>>> type(q).__name__
+'Linear4bit'
+>>> round(m.get_memory_footprint() / 1e6, 1)
+53.2

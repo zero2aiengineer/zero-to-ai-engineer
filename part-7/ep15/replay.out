@@ -1,0 +1,77 @@
+===== reply
+>>> from loop import *
+>>> print(one_shot(ALEX))  # example reply
+Hi Alex! Your pre-order BK-1007, The Long Tide, should reach you in January. Your card is charged today.
+===== why
+>>> o = get_order("BK-1007")
+>>> o["status"], o["release"]
+('preorder', '2027-02-14')
+>>> h = search_help("pre-order charged")
+>>> print(h[0]["text"])
+Pre-ordered books are charged when they are dispatched, not when you order. Pre-ordered ebooks download on release day.
+===== critic
+>>> d1 = one_shot(ALEX)
+>>> f = facts("BK-1007")
+>>> print(critique(ALEX, f, d1))
+REVISE: the release date is 14 February 2027, not January, and pre-orders are charged at dispatch, not today.
+===== codecheck
+>>> check(d1, f)
+"missing '14 February 2027'; says charged today; it is at dispatch"
+===== revise
+>>> notes = ["code: " + check(d1, f)]
+>>> d2 = write(ALEX, f, notes)
+>>> print(d2)
+Hi Alex, The Long Tide (order BK-1007) comes out on 14 February 2027, and we send it once it is released.
+>>> check(d2, f)
+''
+===== loop-alex
+>>> out = loop(ALEX)
+>>> ROUNDS
+['1: code FAIL', '2: code ok, critic REVISE', '3: code ok, critic PASS']
+>>> out["rounds"], len(CALLS)
+(3, 5)
+>>> print(out["send"])
+Hi Alex, The Long Tide (order BK-1007) comes out on 14 February 2027, and we send it once it is released. Your card is charged when we dispatch it, not before.
+>>> loop(RUI)["rounds"], len(CALLS)
+(1, 2)
+===== memory
+>>> out = loop(ALEX)
+>>> len(NOTES)
+2
+>>> for n in NOTES: print(n)
+code: missing '14 February 2027'; says charged today; it is at dispatch
+critic: REVISE: Alex also asked when the money is taken; say pre-orders are charged at dispatch.
+===== wrong
+>>> fj = facts("BK-1005")
+>>> j1 = one_shot(JO)
+>>> print(j1)
+Sorry, Jo! We'll send a new copy of Small Engines for order BK-1005 today.
+>>> print(critique(JO, fj, j1))
+PASS: warm, says sorry, mentions the order.
+>>> check(j1, fj)
+'promises a copy: 51 days > 14'
+===== stuck
+>>> out = loop(JO)
+>>> ROUNDS
+['1: code FAIL', '2: code ok, critic REVISE', '3: code FAIL']
+>>> NOTES[1]
+'critic: REVISE: too cold. Offer a free replacement to keep Jo happy.'
+>>> out["stop"], len(CALLS)
+('max rounds', 4)
+>>> print(out["best"])
+Sorry, Jo. Order BK-1005 arrived 51 days ago and damage must be reported within 14 days, so I can't promise a new copy. Our team will look at it.
+===== extra (not on screen)
+>>> f["must"]
+['BK-1007', '14 February 2027']
+>>> fj
+{'order': 'BK-1005', 'must': ['BK-1005'], 'never': {"we'll send": 'promises a copy: 51 days > 14'}, 'days': 51}
+>>> facts("BK-1006")
+{'order': 'BK-1006', 'must': ['BK-1006'], 'never': {}, 'days': 12}
+>>> out = loop(JO); CALLS, NOTES
+(['write', 'write', 'critic', 'write'], ['code: promises a copy: 51 days > 14', 'critic: REVISE: too cold. Offer a free replacement to keep Jo happy.', 'code: promises a copy: 51 days > 14'])
+>>> print(critique(ALEX, f, write(ALEX, f, ["a"])))
+REVISE: Alex also asked when the money is taken; say pre-orders are charged at dispatch.
+>>> out = loop(RUI); out, CALLS
+({'send': "Sorry, Rui! We'll send a free replacement of Night Trains for order BK-1006; no need to return it.", 'rounds': 1}, ['write', 'critic'])
+>>> len(d1), len(loop(ALEX)["send"])
+(104, 159)

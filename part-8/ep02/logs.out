@@ -1,0 +1,12 @@
+$ grep req_0001 app.log
+{"rid": "req_0001", "layer": "api", "msg": "auth", "ms": 0.0}
+$ grep req_0003 app.log | grep -v reply
+{"rid": "req_0003", "layer": "api", "msg": "auth", "ms": 0.0}
+{"rid": "req_0003", "layer": "api", "msg": "validate", "ms": 0.02}
+{"rid": "req_0003", "layer": "retrieval", "msg": "search_help", "ms": 3.74}
+{"rid": "req_0003", "layer": "model", "msg": "call 1", "ms": 794.93}
+{"rid": "req_0003", "layer": "tools", "msg": "get_order", "ms": 1.03}
+{"rid": "req_0003", "layer": "model", "msg": "call 2", "ms": 167.75}
+{"rid": "req_0003", "layer": "storage", "msg": "save", "ms": 4.64}
+$ grep retries app.log | head -1
+{"rid": "req_0003", "layer": "model", "msg": "reply", "request_id": "req_stub_0002", "retries": 1}

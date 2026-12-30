@@ -1,0 +1,7 @@
+topic (exact)      9/10   failed ['c08']
+no invented (re)   9/10   failed ['c10']
+form (schema)      2/4    failed ['x2', 'x3']
+subtotal (isclose) 1/2    failed ['x4']
+length (< 120)     10/11  failed ['long_c07']
+time for all checks: 0.09 ms
+same result twice: True

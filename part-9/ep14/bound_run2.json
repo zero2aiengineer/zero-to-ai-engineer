@@ -1,0 +1,21 @@
+{
+ "cpu": {
+  "matmul_ms": 47.79,
+  "add_ms": 0.92,
+  "matmul_gflops": 2875.8,
+  "add_gflops": 18.2,
+  "matmul_gbs": 4.2,
+  "add_gbs": 218.3
+ },
+ "mps": {
+  "matmul_ms": 25.03,
+  "add_ms": 1.04,
+  "matmul_gflops": 5491.1,
+  "add_gflops": 16.2,
+  "matmul_gbs": 8.0,
+  "add_gbs": 194.2
+ },
+ "data_MB": 67.1,
+ "ai_matmul": 682.7,
+ "ai_add": 0.083
+}

@@ -1,0 +1,72 @@
+===== papers
+>>> from inspect_pdf import info, size
+>>> info('invoice.pdf')  # (pages, bytes)
+(2, 2511)
+>>> info('invoice_scan.pdf')
+(2, 83796)
+>>> size('sales.png')
+19523
+===== wrong
+>>> from docs import *
+>>> why_not('invoice_scan.pdf')
+['Kite Weather: 12 x 3.60 is 43.20, not 48.20', 'lines add to 705.10, total says 700.10']
+===== textlayer
+>>> from inspect_pdf import text
+>>> text('invoice.pdf', 1).splitlines()[:2]
+['Quillmoor Book Supplies', 'Invoice QBS-10473   Date 2026-12-18   Page 2 of 2']
+>>> text('invoice.pdf', 1).splitlines()[-1]
+'Total due (GBP) 700.10'
+===== scan
+>>> text('invoice_scan.pdf', 1)
+''
+>>> size('invoice.pdf'), size('invoice_scan.pdf')
+(2511, 83796)
+===== docblock
+>>> b = pdf_block('invoice.pdf')
+>>> b['type'], b['source']['media_type']
+('document', 'application/pdf')
+>>> len(b['source']['data'])
+3348
+>>> ask(b, PROMPT)[:44]
+'{"supplier": "Quillmoor Book Supplies", "inv'
+>>> from urllib.request import urlopen; import json
+>>> json.load(urlopen('http://127.0.0.1:8103'))
+{'body_bytes': 3663, 'order': ['document', 'text'], 'media_types': ['application/pdf']}
+===== imgblock
+>>> c = image_block('sales.png')
+>>> c['source']['media_type'], len(c['source']['data'])
+('image/png', 26032)
+>>> ask(c, CHART_PROMPT)[:46]
+'{"Fiction": [38, 42, 51, 64, 77], "Children": '
+>>> json.load(urlopen('http://127.0.0.1:8103'))['order']
+['image', 'text']
+===== cost
+>>> n = 2  # pages
+>>> per_page = 3000 + 1568  # text high + image max
+>>> n * per_page
+9136
+>>> round(n * per_page * 1.80 / 1_000_000, 4)
+0.0164
+>>> round(610 * 9.00 / 1_000_000, 4)
+0.0055
+===== fields
+>>> inv = extract_invoice('invoice.pdf')
+>>> inv.supplier, inv.invoice_number
+('Quillmoor Book Supplies', 'QBS-10473')
+>>> len(inv.lines), inv.total
+(14, Decimal('700.10'))
+>>> inv.lines[6]
+Line(title='Kite Weather', qty=12, unit=Decimal('3.60'), amount=Decimal('43.20'))
+===== totals
+>>> from pydantic import ValidationError
+>>> try: extract_invoice('invoice_scan.pdf')
+... except ValidationError: print('caught')
+caught
+>>> why_not('invoice_scan.pdf')
+['Kite Weather: 12 x 3.60 is 43.20, not 48.20', 'lines add to 705.10, total says 700.10']
+===== chart
+>>> reply = read_chart('sales.png')
+>>> reply['Children']
+[29, 31, 40, 41, 58]
+>>> check_chart(reply, 'sales.csv')
+[('Children', '14 Dec', 41, 47)]

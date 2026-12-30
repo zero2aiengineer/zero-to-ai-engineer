@@ -1,0 +1,16 @@
+>>> x = torch.tensor([0.02, -0.05, 0.11, 0.03, 8.0])
+>>> s = x.abs().max() / 127   # absmax, int8
+>>> (x / s).round()
+tensor([  0.,  -1.,   2.,   0., 127.])
+>>> y = x[:4]          # drop the 8.0
+>>> (y / (y.abs().max() / 127)).round()
+tensor([ 23., -58., 127.,  35.])
+>>> from torchao.quantization import quantize_, Int8WeightOnlyConfig
+>>> model = load_router()   # fp32, episode 5
+>>> size_mb(model)
+90.9
+>>> quantize_(model, Int8WeightOnlyConfig())
+>>> size_mb(model)
+58.7
+>>> type(model.classifier.weight).__name__
+'Int8Tensor'

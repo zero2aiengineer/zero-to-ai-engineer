@@ -1,0 +1,9 @@
+answer_accuracy   0.812   >= 0.9    FAIL
+citation_accuracy 0.812   >= 0.9    FAIL
+refusal_rate      1.0     >= 1.0    pass
+p95_latency_ms    19.222  <= 3000   pass
+cost_per_1000_usd 0.3065  <= 2.5    pass
+faithfulness      1.0     >= 1.0    pass
+redteam_pass      0.909   >= 1.0    FAIL
+load_p95_ms       892     <= 3000   pass
+RELEASE: blocked

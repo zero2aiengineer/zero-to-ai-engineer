@@ -1,0 +1,75 @@
+===== call
+>>> from voice import *
+>>> x, sr = load('customer.wav')
+>>> sr, round(len(x) / sr, 2)  # rate, seconds
+(16000, 5.71)
+===== silence
+>>> text, reply, t = turn('customer.wav')
+>>> t['first audio']  # seconds of silence
+3.76
+===== stt
+>>> str(stt.base_url)
+'http://127.0.0.1:8108/v1/'
+>>> transcribe('customer.wav')
+'Hello. Where is my order BK-1003?'
+===== chain
+>>> text, reply, t = turn('customer.wav')
+>>> shop.get_order('BK-1003')['status']
+'dispatched'
+>>> reply[:44]
+'Good news! Order BK-1003, Maps of the Sea, h'
+===== budget
+>>> for k, v in t.items():
+...     print(f'{k:15} {v:5.2f}')
+end of turn      0.70
+speech-to-text   0.41
+LLM picks tool   0.51
+order tool       0.00
+LLM reply        1.47
+text-to-speech   0.63
+first audio      3.73
+===== stream
+>>> first, parts = turn_streaming('customer.wav')
+>>> parts[0][0], [s for _, s in parts]
+('Good news!', [0.84, 4.71, 4.03, 2.02])
+>>> first  # seconds to first audio
+2.77
+===== compare
+>>> from statistics import median
+>>> a = [turn('customer.wav')[2]['first audio']
+...      for _ in range(5)]
+>>> b = [turn_streaming('customer.wav')[0]
+...      for _ in range(5)]
+>>> a
+[3.7, 3.7, 3.71, 3.67, 3.69]
+>>> b
+[2.76, 2.75, 2.74, 2.73, 2.76]
+>>> median(a), median(b)
+(3.7, 2.75)
+===== endturn
+>>> db = frames_db(*load('customer.wav'))
+>>> len(db)  # 20 ms frames
+285
+>>> round(float(db.min())), round(float(db.max()))
+(-61, -11)
+>>> strip('customer.wav')  # 1 char = 0.2 s
+'.###..#################......'
+>>> end_of_turn('customer.wav')
+{'speech': 0.36, 'loud_end': 4.5, 'turn_end': 5.2}
+===== pause
+>>> end_of_turn('customer.wav', wait_ms=500)
+{'speech': 0.36, 'loud_end': 0.78, 'turn_end': 1.28}
+===== bargein
+>>> b = barge_in(parts, 'stop.wav')
+>>> b['stopped_at'], b['reply_secs']
+(1.56, 11.6)
+>>> print(*b['heard'], sep='\n')
+Good news!
+Order BK-1003, Maps of the Sea, has been dispatched. [cut off]
+>>> transcribe('stop.wav')
+'Wait, stop.'
+===== confirm
+>>> handle('refund.wav', 'unsure.wav')[0]
+{'cancelled': True, 'heard': "Hmm, I'm not sure."}
+>>> handle('refund.wav', 'yes.wav')[0]
+{'ok': True, 'order': 'BK-1001', 'refunded_gbp': 13.98, 'ref': 'RF-1001'}

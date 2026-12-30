@@ -1,0 +1,5 @@
+>>> from client import ask
+>>> ask('Is delivery free?')['reply']
+'UK delivery is free on orders over GBP 30.'
+>>> ask('Do you sell audiobooks?')['reply']
+'Yes! You listen in the Bookshop app on a phone or tablet.'

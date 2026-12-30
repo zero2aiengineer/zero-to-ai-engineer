@@ -1,0 +1,72 @@
+===== bill
+>>> per_call = 0.00018
+>>> per_call * 50
+0.009000000000000001
+>>> round(per_call * 600_000, 2)
+108.0
+===== chatty
+>>> from pantry import *
+>>> r = send("How many eggs are there?")
+>>> r.usage.output_tokens
+8
+>>> r2 = send("Tell me all about my eggs.")
+>>> r2.usage.output_tokens
+200
+>>> round(cost(r2.usage) / cost(r.usage), 1)
+10.6
+===== token
+>>> import tiktoken
+>>> enc = tiktoken.get_encoding("o200k_base")
+>>> ids = enc.encode("eggs 12 USD 3.20")
+>>> [enc.decode([i]) for i in ids]
+['eg', 'gs', ' ', '12', ' USD', ' ', '3', '.', '20']
+>>> len(ids)
+9
+>>> [enc.decode([i]) for i in enc.encode("Pantry Chat")]
+['Pan', 'try', ' Chat']
+===== count
+>>> len(enc.encode(PANTRY))
+30
+>>> len(PANTRY)
+56
+>>> len(PANTRY)   # characters
+56
+>>> len(PANTRY) / 4   # ~4 per token
+14.0
+>>> q = PANTRY + "\n\n" + "How many eggs are there?"
+>>> len(enc.encode(SYSTEM)) + len(enc.encode(q))
+43
+>>> hasattr(client.messages, "count_tokens")
+True
+===== usage
+>>> r = send("How many eggs are there?")
+>>> r.content[0].text
+'There are 12 eggs.'
+>>> r.usage.input_tokens
+60
+>>> r.usage.output_tokens
+8
+===== price
+>>> IN, OUT
+(1.8, 9.0)
+>>> IN / 1_000_000
+1.8000000000000001e-06
+>>> 60 * IN / 1_000_000
+0.000108
+===== out-more
+>>> 1000 * IN / 1_000_000
+0.0018
+>>> 1000 * OUT / 1_000_000
+0.009
+===== cost
+>>> cost(r.usage)
+0.00018
+>>> cost(r2.usage)
+0.001908
+===== estimate
+>>> monthly(cost(r.usage), 20_000)
+108.0
+>>> monthly(cost(r2.usage), 20_000)
+1144.8
+===== whole.py
+30 0.00018 108.0

@@ -1,0 +1,5 @@
+k=1   recall@3 12/12  first 9/12
+k=2   recall@3 12/12  first 9/12
+k=10  recall@3 12/12  first 10/12
+k=60  recall@3 12/12  first 9/12
+k=100 recall@3 12/12  first 9/12

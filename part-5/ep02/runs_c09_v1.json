@@ -1,0 +1,11 @@
+{
+  "_note": "Example replies, hand-written for teaching. Not output from a real model. The same question (c09) asked five times with the same prompt v1; run 4 is wrong.",
+  "id": "c09",
+  "runs": [
+    "Ordered before 2 pm, express delivery arrives the next working day.",
+    "Express orders placed before 2 pm arrive the next working day.",
+    "If you order by 2 pm, express arrives the next working day.",
+    "Express delivery takes 3-5 working days.",
+    "At 1 pm you are before the 2 pm cut-off, so it arrives the next working day."
+  ]
+}

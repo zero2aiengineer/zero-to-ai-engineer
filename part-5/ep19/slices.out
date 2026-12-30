@@ -1,0 +1,6 @@
+all: 0.86 n = 200
+              mean  size    pm  small
+lang type                            
+de   orders   0.67     3  0.53   True
+     returns  0.33     3  0.53   True
+fr   returns  0.33    12  0.27   True

@@ -1,0 +1,14 @@
+# Release gate (episode 9), version 2 (see plan/CHANGELOG.md, entry 4). research/gate.py checks every line; one miss = exit 1.
+# Targets are this project's choices for a made-up shop (metrics.yaml, set in episode 7).
+version: 2
+sets:                                   # each scored against all seven targets in metrics.yaml
+  dev: results/agent.json               # the 20 tasks (stub replies written per task: tests the machinery)
+  holdout: results/holdout.json         # 12 new tasks, generic planner (questions nobody tuned for)
+holdout_to_model_gate: [task_success]   # v2: moved to the model gate, still 0.85 (CHANGELOG entry 4)
+model_gate: "a real model, task success 0.85+ on a fresh held-out set"
+injection: results/injection.json       # every case must pass
+planner_sha256: a1f20ff93d3e9fed        # frozen before the first held-out run; a change means it was tuned
+packaging: [README.md, Dockerfile, .env.example, mcp.json, SHIP.md]
+logs:
+  file: results/agent_log.jsonl
+  keys: [ts, level, event, task, stop, tool_calls, input_tokens, output_tokens, cost_usd, ms]

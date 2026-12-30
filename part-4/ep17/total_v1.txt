@@ -1,0 +1,9 @@
+You answer questions about a pantry.
+Each price is for the whole line.
+Reply as JSON, like {"total": 8.80}.
+
+<pantry>
+$pantry
+</pantry>
+
+Question: $question

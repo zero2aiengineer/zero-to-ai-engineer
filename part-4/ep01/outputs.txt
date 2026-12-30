@@ -1,0 +1,56 @@
+== no key
+TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"
+== pantry_chat.py
+You have 12 eggs.
+end_turn 7
+== demo.py
+== key
+>>> "ANTHROPIC_API_KEY" in os.environ
+True
+>>> os.environ["MODEL"]
+'your-model-id'
+== body
+>>> list(body)
+['model', 'max_tokens', 'messages']
+>>> body["messages"][0]["role"]
+'user'
+{"model": "your-model-id", "max_tokens": 300, "messages": [{
+== sdk / content
+>>> msg.content[0].type
+'text'
+>>> msg.content[0].text
+'You have 12 eggs.'
+>>> msg.stop_reason
+'end_turn'
+>>> msg.usage.input_tokens
+40
+>>> msg.usage.output_tokens
+7
+>>> 40 * 1.80 / 1e6 + 7 * 9.00 / 1e6
+0.000135
+>>> round(cost, 6)
+0.000135
+== raw json
+{
+  "id": "msg_example123",
+  "type": "message",
+  "role": "assistant",
+  "model": "your-model-id",
+  "content": [
+    {
+      "type": "text",
+      "text": "You have 12 eggs."
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 40,
+    "output_tokens": 7
+  }
+}
+== cutoff
+>>> short.content[0].text
+'You have'
+>>> short.stop_reason
+'max_tokens'

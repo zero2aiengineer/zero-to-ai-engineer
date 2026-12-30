@@ -1,0 +1,50 @@
+## agree
+>>> import json
+>>> d = json.load(open("labels_r1.json"))
+>>> rows = d["items"]
+>>> a = [r["a"] for r in rows]
+>>> b = [r["b"] for r in rows]
+>>> sum(x == y for x, y in zip(a, b)) / len(rows)
+0.85
+## coin
+>>> lazy = ["P"] * 40
+>>> sum(x == y for x, y in zip(a, lazy)) / 40
+0.85
+## sample
+>>> len(rows), a.count("P"), b.count("P")
+(40, 34, 34)
+>>> rows[30]["reply"]
+'Your refund takes about a week.'
+>>> rows[30]["a"], rows[30]["b"]
+('P', 'F')
+## raw
+>>> from sklearn.metrics import confusion_matrix
+>>> confusion_matrix(a, b, labels=["P", "F"])
+array([[31,  3],
+       [ 3,  3]])
+## chance
+>>> pa = a.count("P") / 40
+>>> pb = b.count("P") / 40
+>>> pe = pa * pb + (1 - pa) * (1 - pb)
+>>> round(pe, 3)
+0.745
+## kappa
+>>> from sklearn.metrics import cohen_kappa_score
+>>> round(cohen_kappa_score(a, b), 2)
+0.41
+>>> cohen_kappa_score(a, lazy)
+0.0
+## byhand
+>>> po = 34 / 40
+>>> round((po - pe) / (1 - pe), 2)
+0.41
+>>> round(pe, 3), round(1 - pe, 3)
+(0.745, 0.255)
+## disagree
+>>> bad = [r for r in rows if r["a"] != r["b"]]
+>>> [r["id"] for r in bad]
+['r07', 'r15', 'r26', 'r31', 'r34', 'r38']
+>>> bad[0]["reply"]
+"Ebooks usually can't be returned."
+>>> bad[5]["reply"]
+"I can't see orders. Please contact us."

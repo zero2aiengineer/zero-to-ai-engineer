@@ -1,0 +1,37 @@
+>>> import os
+>>> from gen12 import *
+>>> sum(p.numel() for p in model.parameters())
+361821120
+>>> model.dtype
+torch.bfloat16
+>>> SYS = "You are Bookshop Helper."
+>>> Q = "Can I return a book?"
+>>> msgs = [{"role": "system", "content": SYS},
+...         {"role": "user", "content": Q}]
+>>> print(tok.apply_chat_template(msgs,
+...     tokenize=False, add_generation_prompt=True))
+<|im_start|>system
+You are Bookshop Helper.<|im_end|>
+<|im_start|>user
+Can I return a book?<|im_end|>
+<|im_start|>assistant
+
+>>> Q = "Can I return a book I bought 3 weeks ago?"
+>>> a = ask(Q, do_sample=False)
+>>> a[:40]
+"As an AI, I don't have access to your pe"
+>>> a == ask(Q, do_sample=False)
+True
+>>> S = dict(do_sample=True, temperature=0.7,
+...          top_p=0.9)
+>>> set_seed(1); ask(Q, **S)[:40]
+'Yes, you can return a book you bought 3 '
+>>> set_seed(2); ask(Q, **S)[:40]
+"As an AI assistant, I don't have access "
+>>> set_seed(1); ask(Q, **S)[:40]
+'Yes, you can return a book you bought 3 '
+>>> n = sum(p.numel() for p in model.parameters())
+>>> round(n * 4 / 1e6), round(n * 2 / 1e6)
+(1447, 724)
+>>> round(7e9 * 2 / 1e9)   # made-up 7B, bf16
+14

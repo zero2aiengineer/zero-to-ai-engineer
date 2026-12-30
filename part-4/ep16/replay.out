@@ -1,0 +1,120 @@
+===== crash
+>>> from pantry import *
+>>> plan(429)  # stub: next reply is a 429
+>>> ask("How many eggs?")
+Traceback (most recent call last):
+  ...
+anthropic.RateLimitError: 429 Rate limit exceeded (request_id: req_stub01, path: /v1/messages, type: rate_limit_error)
+===== naive
+>>> plan(400, 400, 400)
+>>> for n in range(3):
+...     try:
+...         ask("How many eggs?")
+...     except anthropic.APIStatusError as e:
+...         print("try", n + 1, e.status_code)
+... 
+try 1 400
+try 2 400
+try 3 400
+===== status
+>>> plan(429)
+>>> try: ask("How many eggs?")
+... except anthropic.APIStatusError as e: x = e
+... 
+>>> x.status_code, x.body["error"]["type"]
+(429, 'rate_limit_error')
+>>> x.request_id
+'req_stub01'
+>>> type(x).__name__
+'RateLimitError'
+===== except
+>>> def safe_ask(q):
+...     try:
+...         return ask(q)
+...     except anthropic.RateLimitError as e:
+...         print("busy:", e.request_id)
+...     except anthropic.APIStatusError as e:
+...         print("failed:", e.status_code)
+... 
+>>> plan(429); safe_ask("How many eggs?")
+busy: req_stub01
+>>> plan(400); safe_ask("How many eggs?")
+failed: 400
+===== retryable
+>>> [retryable(c) for c in (429, 529, 500)]
+[True, True, True]
+>>> [retryable(c) for c in (400, 401)]
+[False, False]
+===== backoff
+>>> [backoff(n) for n in range(6)]
+[0.5, 1.0, 2.0, 4.0, 8.0, 8.0]
+>>> import random; random.seed(7)
+>>> j = [backoff(n) * random.uniform(0.5, 1)
+...      for n in range(4)]
+... 
+>>> [round(x, 2) for x in j]
+[0.33, 0.58, 1.65, 2.14]
+===== loop
+>>> plan(529, 529, 200)
+>>> with_retries("How many eggs?")
+529: wait 0.5s
+529: wait 1.0s
+'You have 12 eggs.'
+>>> plan(400)
+>>> with_retries("How many eggs?")
+Traceback (most recent call last):
+  ...
+anthropic.BadRequestError: 400 Invalid request (request_id: req_stub01, path: /v1/messages, type: invalid_request_error)
+===== retryafter
+>>> plan("429:2", 200)
+>>> with_retries("How many eggs?")
+429: wait 2.0s
+'You have 12 eggs.'
+===== sdk
+>>> sdk = anthropic.Anthropic()
+>>> sdk.max_retries
+2
+>>> plan(429, 529, 200)
+>>> ask("How many eggs?", sdk)
+'You have 12 eggs.'
+>>> hits()
+3
+>>> plan(429, 429, 429, 429)
+>>> ask("How many eggs?", sdk)
+Traceback (most recent call last):
+  ...
+anthropic.RateLimitError: 429 Rate limit exceeded (request_id: req_stub03, path: /v1/messages, type: rate_limit_error)
+>>> hits()
+3
+>>> plan(400)
+>>> ask("How many eggs?", sdk)
+Traceback (most recent call last):
+  ...
+anthropic.BadRequestError: 400 Invalid request (request_id: req_stub01, path: /v1/messages, type: invalid_request_error)
+>>> hits()
+1
+===== tune
+>>> c = anthropic.Anthropic(max_retries=5,
+...                         timeout=20.0)
+>>> c.max_retries, c.timeout
+(5, 20.0)
+>>> sdk.timeout.read
+600
+>>> f = c.with_options(max_retries=0, timeout=1)
+>>> plan("slow")
+>>> ask("How many eggs?", f)
+Traceback (most recent call last):
+  ...
+anthropic.APITimeoutError: Request to 127.0.0.1:18416 timed out after 1s
+===== whole.py
+You have 12 eggs.
+===== raw 429 (curl)
+HTTP/1.0 429 Too Many Requests
+Server: BaseHTTP/0.6 Python/3.12.11
+Date: Fri, 25 Dec 2026 01:17:14 GMT
+content-type: application/json
+content-length: 118
+request-id: req_stub01
+retry-after: 2
+
+{"type": "error", "error": {"type": "rate_limit_error", "message": "Rate limit exceeded"}, "request_id": "req_stub01"}

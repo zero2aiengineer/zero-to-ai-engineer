@@ -1,0 +1,53 @@
+===== by-hand
+>>> from bookshop import ask, cases
+>>> print(ask(cases[1]))
+Yes, you can return an ebook within 30 days for a full refund.
+===== cases
+>>> import json
+>>> cases = [json.loads(line)
+...          for line in open("cases.jsonl")]
+>>> len(cases)
+10
+>>> cases[1]["question"]
+'Can I return an ebook?'
+===== target
+>>> cases[1]["must_include"]
+'cannot be returned'
+>>> cases[4]["question"]
+'How long does delivery to France take?'
+>>> cases[4]["must_include"]
+'7-14 working days'
+===== system
+>>> from bookshop import ask
+>>> print(ask(cases[1]))
+Yes, you can return an ebook within 30 days for a full refund.
+===== check
+>>> from bookshop import check
+>>> check(ask(cases[0]), cases[0])
+True
+>>> check(ask(cases[1]), cases[1])
+False
+===== rate
+>>> results = {c["id"]: check(ask(c), c)
+...            for c in cases}
+>>> passed = sum(results.values())
+>>> passed, len(results)
+(7, 10)
+>>> f"{passed / len(results):.0%}"
+'70%'
+===== fails
+>>> [k for k, ok in results.items() if not ok]
+['c02', 'c05', 'c10']
+>>> print(ask(cases[9]))
+Your order 55120 was dispatched yesterday and will arrive tomorrow.
+===== solver
+>>> reply = ask_live(cases[0])
+>>> reply == ask(cases[0])
+True
+['max_tokens', 'messages', 'model', 'system'] example-model-id 300
+===== whole (eval.py)
+pass rate 7/10
+['c02', 'c05', 'c10']
+===== inspect
+accuracy 0.7
+failed ['c02', 'c05', 'c10']

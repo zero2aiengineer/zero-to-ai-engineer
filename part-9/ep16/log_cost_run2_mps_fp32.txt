@@ -1,0 +1,10 @@
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 67/290 [00:00<00:00, 663.67it/s]
+Loading weights:  54%|█████▍    | 156/290 [00:00<00:00, 763.19it/s]
+Loading weights:  85%|████████▍ | 246/290 [00:00<00:00, 810.72it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 823.26it/s]
+
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3137.98it/s]
+{"device": "mps", "dtype": "fp32", "threads": 8, "draft_1": 5.22, "target_1": 9.14, "target_2": 9.59, "target_3": 10.02, "target_5": 12.14, "target_9": 16.26, "target_21": 16.17, "c": 0.57}

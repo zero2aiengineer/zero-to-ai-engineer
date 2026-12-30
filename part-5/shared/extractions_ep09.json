@@ -1,0 +1,7 @@
+{
+  "_note": "Example extractions, hand-written for teaching. Not output from a real model. Each is a reply to the order email e01 in order_emails_ep09.jsonl.",
+  "x1": "{\"order_id\": \"55120\", \"items\": [{\"title\": \"The Quiet Harbour\", \"qty\": 2, \"price_gbp\": 5.49}, {\"title\": \"Maps of Rain\", \"qty\": 1, \"price_gbp\": 3.30}], \"subtotal_gbp\": 14.28}",
+  "x2": "Here is the form:\n{\"order_id\": \"55120\", \"items\": [{\"title\": \"The Quiet Harbour\", \"qty\": 2, \"price_gbp\": 5.49}, {\"title\": \"Maps of Rain\", \"qty\": 1, \"price_gbp\": 3.30}], \"subtotal_gbp\": 14.28}",
+  "x3": "{\"order_id\": \"55120\", \"items\": [{\"title\": \"The Quiet Harbour\", \"qty\": \"two\", \"price_gbp\": 5.49}, {\"title\": \"Maps of Rain\", \"qty\": 1, \"price_gbp\": 3.30}]}",
+  "x4": "{\"order_id\": \"55120\", \"items\": [{\"title\": \"The Quiet Harbour\", \"qty\": 2, \"price_gbp\": 5.49}, {\"title\": \"Maps of Rain\", \"qty\": 1, \"price_gbp\": 3.30}], \"subtotal_gbp\": 14.29}"
+}

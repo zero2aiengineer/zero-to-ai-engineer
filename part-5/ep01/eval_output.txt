@@ -1,0 +1,4 @@
+pass rate: 7/10 = 70%
+failed: ['c02', 'c05', 'c10']
+pass rate: 9/10 = 90%
+failed: ['c03']

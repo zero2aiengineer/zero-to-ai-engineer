@@ -1,0 +1,13 @@
+from pantry import *
+messages = [{"role": "user", "content": PANTRY + " How many eggs?"}]
+len(messages)
+messages[0]["role"]
+chat = [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello!"}, {"role": "user", "content": "Any eggs?"}]
+[m["role"] for m in chat]
+reply = client.messages.create(model=MODEL, max_tokens=200, messages=messages)
+reply.content[0].text
+reply.role
+reply.stop_reason
+reply.content[0].type
+reply.usage.input_tokens
+reply.usage.output_tokens

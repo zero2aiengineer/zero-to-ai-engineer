@@ -1,0 +1,8 @@
+>>> from prep import *
+>>> rows = load()
+>>> len(rows)
+600
+>>> score(rows)  # random 5-fold split, all 600
+{'accuracy': 1.0, 'macro_f1': 1.0}
+>>> leaks(rows, key=str)  # test rows copied word for word
+(73, 120)

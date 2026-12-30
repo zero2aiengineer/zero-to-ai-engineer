@@ -1,0 +1,8 @@
+>>> from drift import stale_pages
+>>> stale_pages('index_20261130.json', 'help_v2')
+['audiobooks', 'delivery-cost']
+>>> from pages import build_index, LIVE
+>>> build_index(LIVE, '2026-12-23', 'index_20261223.json')
+19
+>>> stale_pages('index_20261223.json', 'help_v2')
+[]

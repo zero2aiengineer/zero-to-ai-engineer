@@ -1,0 +1,21 @@
+held-out, generic planner a1f20ff93d3e9fed: 8/12 tasks
+  h01 pass  facts True  tools True  calls 2/2  steps 2  USD 0.01068  final answer
+  h02 FAIL  facts False tools True  calls 1/1  steps 1  USD 0.006  final answer
+  h03 pass  facts True  tools True  calls 2/2  steps 2  USD 0.01037  final answer
+  h04 pass  facts True  tools True  calls 2/2  steps 2  USD 0.01128  final answer
+  h05 pass  facts True  tools True  calls 1/1  steps 1  USD 0.00677  final answer
+  h06 pass  facts True  tools True  calls 2/2  steps 2  USD 0.00706  final answer
+  h07 FAIL  facts False tools True  calls 0/1  steps 1  USD 0.0064  final answer
+  h08 pass  facts True  tools True  calls 2/2  steps 2  USD 0.00987  final answer
+  h09 FAIL  facts False tools True  calls 1/1  steps 2  USD 0.00779  final answer
+  h10 pass  facts True  tools True  calls 1/1  steps 1  USD 0.0062  final answer
+  h11 pass  facts True  tools True  calls 2/2  steps 2  USD 0.01002  final answer
+  h12 FAIL  facts False tools True  calls 0/0  steps 1  USD 0.00651  final answer
+task_success: 0.667
+tool_call_accuracy: 1.0
+call_recall: 0.941
+call_precision: 0.842
+cost_per_task_usd: 0.0082
+steps: {'min': 1, 'median': 2.0, 'p95': 2, 'max': 2}
+ms: {'min': 7.5, 'median': 11.2, 'p95': 61.0, 'max': 61.0}
+usd: {'min': 0.006, 'median': 0.00743, 'p95': 0.01128, 'max': 0.01128}

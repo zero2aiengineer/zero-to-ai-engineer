@@ -1,0 +1,16 @@
+[transformers] A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+[transformers] A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+[transformers] A decoder-only architecture is being used, but right-padding was detected! For correct generation results, please set `padding_side='left'` when initializing the tokenizer.
+alone : "I'm sorry for any confusion, but as a text-based AI, I don't have the ability to access real"
+left  : "I'm sorry for any confusion, but as a text-based AI, I don't have the ability to access real"
+right : '\n'
+>>> run("left")[0][:40]
+"I'm sorry for any confusion, but as a te"
+>>> run("right")[0]
+'\n'
+>>> run("left")[0] == alone
+True
+>>> run("right")[1][:40]
+"I'm sorry for the inconvenience, but as "
+>>> run("left")[1][:40]
+"I'm sorry for the inconvenience, but as "

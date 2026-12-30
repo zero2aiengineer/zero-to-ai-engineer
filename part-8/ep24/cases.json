@@ -1,0 +1,8 @@
+[
+ {"q": "Where is BK-1004?", "who": "C003", "must": "processing"},
+ {"q": "Has BK-1003 shipped?", "who": "C002", "must": "dispatched"},
+ {"q": "Is BK-1001 delivered?", "who": "C001", "must": "delivered"},
+ {"q": "Where is BK-1007?", "who": "C002", "must": "preorder"},
+ {"q": "Where is BK-1006?", "who": "C004", "must": "delivered"},
+ {"q": "Where is BK-9999?", "who": "C001", "must": "don't know"}
+]

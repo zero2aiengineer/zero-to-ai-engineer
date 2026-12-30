@@ -1,0 +1,10 @@
+# Docker reads <Dockerfile-name>.dockerignore next to the Dockerfile; paths count from the build context (code/).
+**/.env
+project4/data/
+project4/teacher/
+project4/results/
+project4/models/v1/
+project4/models/v2/
+project[123]/
+ep*/
+**/__pycache__/

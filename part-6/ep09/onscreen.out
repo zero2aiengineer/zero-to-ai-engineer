@@ -1,0 +1,40 @@
+
+#setup (not on screen)
+>>> import os; os.environ["TQDM_DISABLE"] = "1"
+
+#load
+>>> import sentence_transformers as st
+>>> from helpcentre import page
+>>> name = "cross-encoder/ms-marco-MiniLM-L6-v2"
+>>> ce = st.CrossEncoder(name)
+>>> q = "How long does delivery to Spain take?"
+>>> uk = page["delivery-uk"]
+>>> intl = page["delivery-international"]
+>>> ce.predict([(q, uk), (q, intl)])
+array([0.34561557, 1.3616465 ], dtype=float32)
+
+#logits
+>>> ce.predict([(q, page["gift-cards"])])
+array([-7.6593075], dtype=float32)
+
+#retrieve
+>>> from helpcentre import ids, texts
+>>> bi = st.SentenceTransformer("all-MiniLM-L6-v2")
+>>> E = bi.encode(texts)
+>>> def search(q, k=10):
+...     s = bi.similarity(bi.encode(q), E)[0]
+...     return s.argsort(descending=True)[:k]
+...
+>>> top = search(q)
+>>> [ids[i] for i in top[:2]]
+['delivery-uk', 'delivery-international']
+
+#rerank
+>>> pairs = [(q, texts[i]) for i in top]
+>>> sc = ce.predict(pairs)
+>>> best = sorted(zip(sc.round(2), top))[::-1]
+>>> for s, i in best[:3]: print(ids[i], s)
+...
+delivery-international 1.36
+delivery-uk 0.35
+delivery-express -3.86

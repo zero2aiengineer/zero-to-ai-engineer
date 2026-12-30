@@ -1,0 +1,4 @@
+train 133 test 47
+mean cosine fp32 vs 4-bit base, 180 texts 0.9776
+fp32  linears 36 base linear MB 42.47 trainable 334086 trainable MB 1.34 adam MB 2.67 loss 0.001 acc 0.979 46 / 47 secs 5.5
+quant linears 36 base linear MB 5.97 trainable 334086 trainable MB 1.34 adam MB 2.67 loss 0.001 acc 1.0 47 / 47 secs 9.5

@@ -1,0 +1,17 @@
+INVOICE INV-NG-2612
+From: Northgate Books (made-up supplier)
+To: The Bookshop (made up)
+Date: 2026-12-01
+
+9780000000011  The Quiet Garden        110 x GBP   5.49 = GBP   603.90
+9780000000066  Night Trains            115 x GBP   6.04 = GBP   694.60
+9780000000101  Paper Lanterns          115 x GBP   6.59 = GBP   757.85
+9780000000102  Small Hours              20 x GBP  11.00 = GBP   220.00
+9780000000103  Weather Poems            25 x GBP   7.14 = GBP   178.50
+9780000000104  Lines from a Shore       30 x GBP   4.94 = GBP   148.20
+
+Copies: 415
+Total: GBP 2603.05
+
+Terms
+Damaged copies are replaced free of charge if reported within 30 days of delivery.

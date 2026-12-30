@@ -1,0 +1,8 @@
+{
+ "recall_at_3": 1.0,
+ "answer_accuracy": 1.0,
+ "citation_accuracy": 1.0,
+ "refusal_rate": 1.0,
+ "p95_latency_ms": 20.506,
+ "cost_per_1000_usd": 0.4329
+}

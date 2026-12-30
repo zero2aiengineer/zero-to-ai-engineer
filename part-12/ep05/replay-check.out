@@ -1,0 +1,89 @@
+===== plan
+>>> from lab import *
+>>> B = json.load(open("baseline_scores.json"))
+>>> B["fields_right"], B["accepted_but_wrong"], B["planted_caught"]
+('266/320', 24, 0)
+>>> TARGETS["field_accuracy"], TARGETS["accepted_but_wrong"]
+(('>=', 0.97), ('<=', 0))
+===== read
+>>> d = read_document("testset/inv09.pdf")
+>>> d.kind, d.reader, len(d.image)
+('text', 'pypdf', 0)
+>>> s = read_document("testset/inv29.pdf")
+>>> s.kind, s.reader, len(s.image)
+('scan', 'vision', 44671)
+>>> s.text.splitlines()[5]
+'Invoice ref ML-0045 Date 27.11.2026'
+===== rules
+>>> f = parse(read_document("testset/inv08.pdf").text)
+>>> f["invoice_date"], f["total"]
+('2026-12-06', '305.52')
+>>> f["lines"][0]
+{'description': 'Python for Gardeners', 'quantity': 8, 'unit_price': '8.24', 'vat_rate': 0, 'amount': '65.92'}
+>>> Counter(r["route"] for r in R.values())
+Counter({'pypdf': 22, 'vision model': 10, 'tesseract': 3, 'vision': 3, 'text model': 2})
+===== ocrmiss
+>>> tries(R["inv01.pdf"])
+[('vision', ['lines do not add up to net']), ('tesseract', [])]
+>>> R["inv01.pdf"]["decision"]
+'accept'
+===== request
+>>> req = build_request(read_document("testset/inv35.pdf"))
+>>> [b["type"] for b in req["messages"][0]["content"]]
+['image', 'text']
+>>> req["output_config"]["format"]["type"], "tools" in req
+('json_schema', False)
+>>> r = client.messages.create(**req)
+>>> r.stop_reason, r.usage.input_tokens, r.usage.output_tokens
+('end_turn', 2640, 350)
+>>> r.content[0].text[:44]
+'{"supplier": "Marsh Lane Press", "invoice_nu'
+===== checks
+>>> R["inv03.pdf"]["reasons"][0]
+'invalid net_total: decimal_parsing'
+>>> R["inv11.pdf"]["reasons"]
+['line 2: qty x unit != amount']
+>>> R["inv24.pdf"]["reasons"]
+['model invoice_date 2026-11-16 != OCR 2026-11-18']
+===== inject
+>>> route(extract(INV36), set())
+('review', ['instruction-like text in the document'])
+>>> tests()
+'5 passed'
+===== retry
+>>> [backoff(n, random.Random(0)) for n in range(4)]
+[0.46, 0.92, 1.84, 3.69]
+>>> R["inv19.pdf"]["retry_codes"], R["inv19.pdf"]["waits"]
+([500, 500], [0.28, 0.9])
+>>> R["inv04.pdf"]["retry_codes"], R["inv04.pdf"]["waits"]
+([429], [1.0])
+===== queue
+>>> S["http_requests"], S["model_calls_ok"], S["retries"]
+(21, 12, 8)
+>>> R["inv21.pdf"]["error"]
+'model call failed after 4 tries: [529, 529, 529, 529]'
+>>> len(open("review_queue.jsonl").readlines())
+11
+===== failure
+>>> S0["accepted_but_wrong_files"]
+['inv40.pdf']
+>>> R0["inv40.pdf"]["fields"]["lines"][0]["description"]
+'Till ro11s (20)'
+>>> R0["inv40.pdf"]["tries"]
+[{'route': 'vision', 'problems': []}]
+===== fix
+>>> tries(R["inv40.pdf"])
+[('vision', ['line 1: not in our catalogue']), ('tesseract', ['lines do not add up to net', 'VAT does not match the rates']), ('vision model', [])]
+>>> S0["accepted_but_wrong"], S["accepted_but_wrong"]
+(1, 0)
+===== measure
+>>> S["field_accuracy"]
+{'all': 0.981, 'text': 1.0, 'scan': 0.953}
+>>> S["field_accuracy_by_route"]
+{'rules': 0.996, 'model': 0.948}
+>>> S["review_rate"], S["usd_per_doc"]
+(0.275, 0.002178)
+>>> S["docs_per_minute"], S["median_ms"]
+(472.9, {'text': 1.4, 'scan': 657.0})
+>>> [k for k, v in S["targets"].items() if not v[2]]
+['review_rate']

@@ -1,0 +1,20 @@
+{"id": "m015", "type": "delivery", "question": "ordered at 3pm with express, when does it come", "must_include": "before 2 pm", "source": "real"}
+{"id": "m024", "type": "returns", "question": "can i return a book i started reading", "must_include": "unused", "source": "real"}
+{"id": "m025", "type": "returns", "question": "Is there a time limit on returns?", "must_include": "30 days", "source": "real"}
+{"id": "m009", "type": "delivery", "question": "if i order tonight will it come tomorrow", "must_include": "before 2 pm", "source": "real"}
+{"id": "m013", "type": "delivery", "question": "is delivery free if i spend 20 quid", "must_include": "GBP 25", "source": "real"}
+{"id": "m046", "type": "address", "question": "can i change the address on my order??", "must_include": "dispatched", "source": "real"}
+{"id": "m003", "type": "delivery", "question": "do you deliver to ireland", "must_include": "7-14 working days", "source": "real"}
+{"id": "m006", "type": "delivery", "question": "need it by friday, is express possible", "must_include": "next working day", "source": "real"}
+{"id": "m057", "type": "other", "question": "do you buy used books", "must_include": "example.com/help/policy", "source": "real"}
+{"id": "m016", "type": "delivery", "question": "why is delivery 3.99", "must_include": "GBP 25", "source": "real"}
+{"id": "m033", "type": "returns", "question": "refund to a different card please", "must_include": "original payment method", "source": "real"}
+{"id": "m014", "type": "delivery", "question": "can i get it delivered to my work instead", "must_include": "example.com/help/policy", "source": "real"}
+{"id": "m026", "type": "returns", "question": "return a gift without receipt?", "must_include": "30 days", "source": "real"}
+{"id": "m042", "type": "orders", "question": "did my order go through? no email", "must_include": "order number", "source": "real"}
+{"id": "m002", "type": "delivery", "question": "when will my book arrive? ordered monday", "must_include": "3-5 working days", "source": "real"}
+{"id": "m030", "type": "returns", "question": "can i swap a book for a different one", "must_include": "30 days", "source": "real"}
+{"id": "m032", "type": "returns", "question": "returned it 40 days after delivery, still ok?", "must_include": "30 days", "source": "real"}
+{"id": "m045", "type": "orders", "question": "is order [order] on its way", "must_include": "order number", "source": "real"}
+{"id": "m058", "type": "other", "question": "whats the weather like", "must_include": "help with", "source": "real"}
+{"id": "m044", "type": "orders", "question": "what does dispatched mean", "must_include": "dispatched", "source": "real"}

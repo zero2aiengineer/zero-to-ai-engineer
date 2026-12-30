@@ -1,0 +1,6 @@
+local: Apple M4 Pro, device cpu, Python 3.12.11
+embedding search, top 10:    3.1 ms
+rerank those 10 pages:      12.1 ms
+cross-encoder,   10 pairs:   12.0 ms
+cross-encoder,  100 pairs:   76.6 ms
+cross-encoder, 1000 pairs:  687.3 ms

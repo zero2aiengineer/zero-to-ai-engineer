@@ -1,0 +1,34 @@
+{
+ "note": "Screenings recorded by the team (made up). Example, not legal advice.",
+ "dpia_screening": {
+  "answers": {
+   "verdict": "consider; record why",
+   "why": "AI tech; no WP29 criterion; in DPIA.md"
+  },
+  "orders": {
+   "verdict": "no flag; record why",
+   "why": "no AI; order lookups only"
+  },
+  "refunds": {
+   "verdict": "consider; record why",
+   "why": "staff confirm each one; in DPIA.md"
+  },
+  "router": {
+   "verdict": "consider; record why",
+   "why": "AI tech; queue only; in DPIA.md"
+  },
+  "logs": {
+   "verdict": "no flag; record why",
+   "why": "no AI; 30-day logs"
+  },
+  "tuning": {
+   "verdict": "consider; record why",
+   "why": "reused chats; erasure removes rows; in DPIA.md"
+  }
+ },
+ "aiact_screening": {
+  "chat": "transparency",
+  "router": "minimal",
+  "voice": "transparency"
+ }
+}

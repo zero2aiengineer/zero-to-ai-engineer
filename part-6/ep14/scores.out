@@ -1,0 +1,17 @@
+keyword ranks [5, 1, 4, 1, 1, 1, 7, 1, 1, 1, 5, 1]
+  recall@1 0.667
+  recall@3 0.667
+  recall@5 0.917
+  recall@10 1.0
+  MRR 0.733
+  miss q01 5 first: contact | How long does UK delivery take?
+  miss q03 4 first: damaged | How many days do I have to return a paperback?
+  miss q07 7 first: preorders | When will my money come back after a return?
+  miss q11 5 first: student-discount | How long does delivery to Spain take?
+meaning ranks [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]
+  recall@1 0.917
+  recall@3 1.0
+  recall@5 1.0
+  recall@10 1.0
+  MRR 0.958
+  miss q11 2 first: delivery-uk | How long does delivery to Spain take?

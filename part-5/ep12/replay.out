@@ -1,0 +1,55 @@
+## setup
+>>> import json
+>>> from check import passes
+>>> cases = [json.loads(l) for l in open("cases.jsonl")]
+## slip
+>>> R = json.load(open("replies_ep12.json"))
+>>> R["c02"]
+"Once downloaded, an ebook can't be returned."
+>>> passes(cases[1], R["c02"])
+False
+>>> R["c07"]
+'A replacement goes out once the book is back.'
+>>> passes(cases[6], R["c07"])
+True
+## count
+>>> code = [passes(c, R[c["id"]]) for c in cases]
+>>> sum(code), len(code)
+(9, 10)
+>>> R["c03"]
+'You have 30 days, and we pay return postage.'
+>>> cases[2]["must_include"]
+'30 days'
+## verdict
+>>> V12 = json.load(open("verdicts_ep12.json"))
+>>> print(V12["c07"])
+<reasons>Policy: damaged items get a free
+replacement, no need to send them back.
+The reply makes the replacement wait for
+the book's return. That contradicts it.</reasons>
+<verdict>FAIL</verdict>
+## parse
+>>> from judge import parse
+>>> parse(V12["c07"])
+'FAIL'
+>>> parse("<verdict> PASS </verdict>")
+'PASS'
+>>> print(parse("Verdict: pass"))
+None
+## call
+>>> from judge import judge
+>>> text = judge(cases[6], R["c07"])
+>>> parse(text)
+'FAIL'
+## rate
+>>> def grade(c): return parse(judge(c, R[c["id"]]))
+>>> v = [grade(c) for c in cases]
+>>> v.count("PASS"), v.count("FAIL"), v.count(None)
+(8, 2, 0)
+>>> v.count("PASS") / len(v)
+0.8
+## compare
+>>> ids = [c["id"] for c in cases]
+>>> ok = [x == "PASS" for x in v]
+>>> [i for i, a, b in zip(ids, code, ok) if a != b]
+['c02', 'c03', 'c07']

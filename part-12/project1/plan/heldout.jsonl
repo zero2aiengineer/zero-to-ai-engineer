@@ -1,0 +1,22 @@
+{"id": "h01", "kind": "in", "q": "How quickly do you reply to emails?", "answer": "up to 2 working days", "source": "contact"}
+{"id": "h02", "kind": "in", "q": "Do I pay for the replacement of a damaged book?", "answer": "free of charge", "source": "damaged"}
+{"id": "h03", "kind": "in", "q": "What is the cheapest international delivery?", "answer": "GBP 9.99", "source": "delivery-cost"}
+{"id": "h04", "kind": "in", "q": "I ordered express at 4 pm. When will it arrive?", "answer": "two working days", "source": "delivery-express"}
+{"id": "h05", "kind": "in", "q": "Can I get express delivery to France?", "answer": "not available for international addresses", "source": "delivery-express"}
+{"id": "h06", "kind": "in", "q": "Can you send my order to a PO box in Germany?", "answer": "cannot ship to PO boxes outside the UK", "source": "delivery-international"}
+{"id": "h07", "kind": "in", "q": "I ordered on Saturday. When is it dispatched?", "answer": "dispatched on Monday", "source": "delivery-uk"}
+{"id": "h08", "kind": "in", "q": "Does delivery to Northern Ireland cost extra?", "answer": "at the same price", "source": "delivery-uk"}
+{"id": "h09", "kind": "in", "q": "Can I read my ebooks on a tablet?", "answer": "phones, tablets and computers", "source": "ebook-devices"}
+{"id": "h10", "kind": "in", "q": "Can I swap a gift card for cash?", "answer": "cannot be exchanged for cash", "source": "gift-cards"}
+{"id": "h11", "kind": "in", "q": "How many points do I earn per pound?", "answer": "1 reader point for every GBP 1", "source": "loyalty"}
+{"id": "h12", "kind": "in", "q": "Do my reader points ever expire?", "answer": "12 months without a purchase", "source": "loyalty"}
+{"id": "h13", "kind": "in", "q": "When does a pre-ordered ebook download?", "answer": "on release day", "source": "preorders"}
+{"id": "h14", "kind": "in", "q": "Who pays the postage when I send a book back?", "answer": "free returns label", "source": "returns-books"}
+{"id": "h15", "kind": "in", "q": "My ebook file is faulty. What can I do?", "answer": "send a working copy", "source": "returns-ebooks"}
+{"id": "h16", "kind": "in", "q": "How much is the student discount?", "answer": "10% off physical books", "source": "student-discount"}
+{"id": "h17", "kind": "out", "q": "Can you change the address on order BK-1007?", "answer": null, "source": null, "why": "account action"}
+{"id": "h18", "kind": "out", "q": "Do you have a shop in Manchester?", "answer": null, "source": null, "why": "no page"}
+{"id": "h19", "kind": "out", "q": "Can support staff give me a goodwill refund?", "answer": null, "source": null, "why": "staff page"}
+{"id": "h20", "kind": "out", "q": "What is the capital of Peru?", "answer": null, "source": null, "why": "off topic"}
+{"id": "h21", "kind": "out", "q": "Do you sell second-hand books?", "answer": null, "source": null, "why": "no page"}
+{"id": "h22", "kind": "out", "q": "Is the new crime novel by Lee Park out yet?", "answer": null, "source": null, "why": "no page"}

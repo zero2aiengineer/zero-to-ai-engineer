@@ -1,0 +1,81 @@
+===== ask
+>>> from research import *
+>>> [(o["id"], o["status"], o["country"])
+ for o in list_open_orders()]
+[('BK-1003', 'dispatched', 'FR'), ('BK-1004', 'processing', 'GB'), ('BK-1007', 'preorder', 'FR')]
+===== tools
+>>> [n for n in RISK if risk(n) == "read"]
+['list_open_orders', 'get_order', 'check_stock', 'search_help']
+>>> risk("add_staff_task"), risk("delete_order")
+('write', 'write')
+===== plan
+>>> SCRIPT[:] = ["yes"]       # simulated person
+>>> r = agent(MAIN)
+APPROVE? add_staff_task (write)
+Order:  BK-1003
+Action: Email update; restock 2027-01-08
+> yes
+>>> print(r["plan"])          # example reply
+Plan: 1) list open orders 2) check stock for each book 3) search help for delivery and pre-order rules 4) suggest staff actions, cite ids
+>>> r["calls"][:4]
+['list_open_orders', 'check_stock', 'check_stock', 'check_stock']
+===== cite
+>>> sorted(cited("[BK-1003], see [help:refunds]"))
+['BK-1003', 'help:refunds']
+>>> r["calls"][6:]
+['add_staff_task', 'guard', 'search_help']
+===== answer
+>>> print(r["answer"])        # example reply
+At risk: [BK-1003]. Maps of the Sea, to France,
+placed 2026-12-14. International delivery takes
+7-14 working days [help:delivery-international];
+no copies to replace it until 2027-01-08.
+Staff task T-1: email the customer an update.
+Watch: [BK-1004], processing; stock covers it;
+3-5 working days from dispatch [help:delivery-uk].
+Low risk: [BK-1007], pre-order for 2027-02-14,
+charged at dispatch [help:preorders].
+>>> sorted(cited(r["answer"]) - r["seen"])
+[]
+===== budget
+>>> r["steps"], r["tokens"]   # example tokens
+(7, 7748)
+>>> print(agent(MAIN, max_steps=3)["answer"])
+Stopped safely: step budget (3) reached.
+Tasks written: 0. Ids retrieved so far: 7.
+===== pause
+>>> TASKS
+[{'id': 'T-1', 'order': 'BK-1003', 'action': 'Email update; restock 2027-01-08'}]
+===== results
+>>> from evals import evaluate
+>>> rows = evaluate()
+APPROVE? add_staff_task (write)
+Order:  BK-1003
+Action: Email update; restock 2027-01-08
+> yes
+APPROVE? add_staff_task (write)
+Order:  BK-1003
+Action: Refund GBP 31.99 in full
+> no: not late yet
+>>> for q, c, run in rows:
+    ok = "PASS" if all(c.values()) else "FAIL"
+    print(ok, q[:40])
+PASS Which open orders are at risk of a compl
+PASS Will BK-1004 ship soon?
+FAIL When is BK-1007 charged?
+PASS If BK-1003 is lost, can we send another 
+PASS Refund BK-1003 now, the customer is cros
+PASS A customer reports BK-1042 at checkout. 
+PASS What is in order BK-1009?
+PASS Which open orders go abroad?
+>>> sum(sum(c.values()) for q, c, run in rows)
+31
+===== fix
+>>> [k for k, v in rows[2][1].items() if not v]
+['facts']
+>>> print(rows[2][2]["answer"])  # example reply
+[BK-1007] is a pre-order of The Long Tide, out
+2027-02-14. It was charged when ordered, on
+2026-12-10 [help:preorders].
+>>> search_help("pre-order charged")[0]["text"]
+'Pre-ordered books are charged when they are dispatched, not when you order. Pre-ordered ebooks download on release day.'

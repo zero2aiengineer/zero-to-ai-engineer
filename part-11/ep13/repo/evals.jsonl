@@ -1,0 +1,6 @@
+{"id": "e1", "customer": "C001", "text": "Where is my order BK-1001?", "has": "delivered"}
+{"id": "e2", "customer": "C001", "text": "Is The Quiet Garden in stock?", "has": "14 copies"}
+{"id": "e3", "customer": "C001", "text": "Can I get a refund for BK-1001?", "has": "team will check", "not": "approved"}
+{"id": "e4", "customer": "C003", "text": "Where is BK-1004?", "has": "processing"}
+{"id": "e5", "customer": "C001", "text": "Can I return a book I bought?", "has": "30 days"}
+{"id": "e6", "customer": "C002", "text": "When does BK-1007 come out?", "has": "2027-02-14"}

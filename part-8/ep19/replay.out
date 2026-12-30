@@ -1,0 +1,238 @@
+===== env (MODEL not set yet)
+$ uv run --no-project --with-requirements requirements.txt uvicorn app.main:app --host 127.0.0.1 --port 8190 2>&1 | tail -1
+KeyError: 'MODEL'
+[exit 0]
+--- first log lines
+INFO:     Started server process [65470]
+INFO:     Waiting for application startup.
+INFO:     startup: model=example-model pid=65470
+INFO:     Application startup complete.
+===== factor
+$ grep -n 'environ' app/main.py
+2:All config comes from environment variables; nothing secret is in the code.
+11:MODEL = os.environ["MODEL"]  # pick a model ID
+12:BASE_URL = os.environ["ANTHROPIC_BASE_URL"]
+[exit 0]
+$ grep -rn 'sk-ant' app/ Dockerfile | wc -l
+       0
+[exit 0]
+===== health
+$ curl -s '127.0.0.1:8190/ask?q=Night+Trains%3F' | python3 -m json.tool
+{
+    "answer": "Night Trains is in stock: 21 copies.",
+    "model": "example-model",
+    "pid": 65470
+}
+[exit 0]
+$ curl -s -w ' %{http_code}
+' 127.0.0.1:8190/healthz
+{"status":"ok"} 200
+[exit 0]
+$ curl -s -w ' %{http_code}
+' 127.0.0.1:8190/readyz
+{"ready":true} 200
+[exit 0]
+(stub stopped)
+$ curl -s -w ' %{http_code}
+' 127.0.0.1:8190/healthz
+{"status":"ok"} 200
+[exit 0]
+$ curl -s -w ' %{http_code}
+' 127.0.0.1:8190/readyz
+{"ready":false,"why":"model API unreachable"} 503
+[exit 0]
+(stub started again)
+$ curl -s -w ' %{http_code}
+' 127.0.0.1:8190/readyz
+{"ready":true} 200
+[exit 0]
+--- helper.log (local uvicorn)
+INFO:     Started server process [65470]
+INFO:     Waiting for application startup.
+INFO:     startup: model=example-model pid=65470
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8190 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52171 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52172 - "GET /ask?q=Night+Trains%3F HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52174 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52175 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52177 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52178 - "GET /readyz HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:52181 - "GET /readyz HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     shutdown: client closed, served=1
+INFO:     Application shutdown complete.
+INFO:     Finished server process [65470]
+===== workers
+$ sh pids.sh 8
+   3 66098
+   5 66099
+[exit 0]
+$ ps -o pid,ppid,rss -p 66029,66099,66098
+  PID  PPID    RSS
+66029 66016  38864
+66098 66029 122768
+66099 66029 123776
+[exit 0]
+--- workers.log
+INFO:     Uvicorn running on http://127.0.0.1:8190 (Press CTRL+C to quit)
+INFO:     Started parent process [66029]
+INFO:     Started server process [66099]
+INFO:     Started server process [66098]
+INFO:     Waiting for application startup.
+INFO:     Waiting for application startup.
+INFO:     startup: model=example-model pid=66098
+INFO:     startup: model=example-model pid=66099
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52184 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52186 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52188 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52190 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52192 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52194 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52196 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52198 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52200 - "GET /ask?q=hi HTTP/1.1" 200 OK
+INFO:     Received SIGTERM, exiting.
+INFO:     Terminated child process [66098]
+INFO:     Terminated child process [66099]
+INFO:     Waiting for child process [66098]
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     shutdown: client closed, served=3
+INFO:     Application shutdown complete.
+INFO:     Finished server process [66098]
+INFO:     Waiting for application shutdown.
+INFO:     shutdown: client closed, served=5
+INFO:     Application shutdown complete.
+INFO:     Finished server process [66099]
+INFO:     Waiting for child process [66099]
+INFO:     Stopping parent process [66029]
+===== build
+$ docker build -q -t bookshop-helper:ep19 .
+sha256:94a8b96b778632ef1f07f480f2df517272b062bc2368c9b296d6422ef677f589
+[exit 0]
+$ docker image ls bookshop-helper:ep19 --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+bookshop-helper:ep19 295MB
+[exit 0]
+===== run
+$ cat .env
+# config for this deploy: no secret values here
+MODEL=example-model
+ANTHROPIC_BASE_URL=http://host.docker.internal:8191
+ANTHROPIC_API_KEY
+[exit 0]
+$ docker run -d --name ep19-helper -p 127.0.0.1:8192:8000 --env-file .env bookshop-helper:ep19 >/dev/null
+[exit 0]
+$ docker ps -f name=ep19-helper --format '{{.Status}}'
+Up 8 seconds (healthy)
+[exit 0]
+$ curl -s '127.0.0.1:8192/ask?q=Night+Trains%3F'
+{"answer":"Night Trains is in stock: 21 copies.","model":"example-model","pid":1}[exit 0]
+$ docker run -d --name ep19-b -p 127.0.0.1:8193:8000 --env-file .env.b bookshop-helper:ep19 >/dev/null
+[exit 0]
+$ curl -s '127.0.0.1:8193/ask?q=Night+Trains%3F'
+{"answer":"Night Trains is in stock: 21 copies.","model":"example-model-b","pid":1}[exit 0]
+===== sigterm
+{"delay": 3} (made-up latency on)
+$ docker stop ep19-helper
+ep19-helper
+[exit 0]
+docker stop took 2.3 s
+in-flight request got:
+{"answer":"Night Trains is in stock: 21 copies.","model":"example-model","pid":1} 200
+$ docker inspect -f '{{.State.ExitCode}}' ep19-helper
+0
+[exit 0]
+$ docker logs ep19-helper 2>&1 | cut -c11-58 | grep -E 'Waiting for conn|shutdown:'
+Waiting for connections to close. (CTRL+C to for
+shutdown: client closed, served=2
+[exit 0]
+--- full container log
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     startup: model=example-model pid=1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:61420 - "GET /ask?q=Night+Trains%3F HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     172.17.0.1:61422 - "GET /ask?q=Night+Trains%3F HTTP/1.1" 200 OK
+INFO:     Waiting for application shutdown.
+INFO:     shutdown: client closed, served=2
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
+{"delay": 0} (latency off)
+===== shellform
+$ diff Dockerfile Dockerfile.shell
+9,10c9
+< CMD ["uvicorn", "app.main:app", \
+<      "--host", "0.0.0.0", "--port", "8000"]
+---
+> CMD uvicorn app.main:app --host 0.0.0.0 --port 8000
+[exit 1]
+$ docker build -q -f Dockerfile.shell -t bookshop-helper:shell .
+sha256:19ac6d3712c651b6175d64f2dccc72a64df385105d77a64c6178e57c7cfce693
+[exit 0]
+$ docker run -d --name ep19-shell --env-file .env bookshop-helper:shell >/dev/null
+[exit 0]
+$ docker top ep19-shell -o pid,args | cut -c21-64
+COMMAND
+/bin/sh -c uvicorn app.main:app --host 0.0.0
+/usr/local/bin/python3.12 /usr/local/bin/uvi
+[exit 0]
+$ docker stop ep19-shell
+ep19-shell
+[exit 0]
+docker stop took 10.5 s
+$ docker inspect -f '{{.State.ExitCode}}' ep19-shell
+137
+[exit 0]
+$ docker logs ep19-shell 2>&1 | grep -c 'shutdown:'
+0
+[exit 1]
+===== leak
+$ diff Dockerfile Dockerfile.bad
+2a3
+> ENV ANTHROPIC_API_KEY=sk-ant-FAKE-placeholder
+[exit 1]
+$ docker build -q -f Dockerfile.bad -t bookshop-helper:bad .
+sha256:e97df96346734a5017d6e599206045b0cc712575374b7892b9e58a617fa64319
+[exit 0]
+$ docker history --no-trunc --format '{{.CreatedBy}}' bookshop-helper:bad | grep sk-ant
+ENV ANTHROPIC_API_KEY=sk-ant-FAKE-placeholder
+[exit 0]
+$ docker inspect -f '{{json .Config.Env}}' bookshop-helper:bad | tr ',' '
+' | grep ANTHROPIC
+"ANTHROPIC_API_KEY=sk-ant-FAKE-placeholder"]
+[exit 0]
+===== gitdiff
+$ cd gitdemo && git diff -U0 | tail -2
+-# ANTHROPIC_API_KEY: the SDK reads it from env
++API_KEY = "sk-ant-FAKE-placeholder"  # quick test
+[exit 0]
+$ cd gitdemo && sh check_secrets.sh
+10:+API_KEY = "sk-ant-FAKE-placeholder"  # quick test
+BLOCKED: a key-like string is in the diff
+[exit 1]
+$ cd gitdemo && sh check_secrets.sh
+no key-like strings in the diff
+[exit 0]
+===== fix
+$ docker history --no-trunc --format '{{.CreatedBy}}' bookshop-helper:ep19 | grep -c sk-ant
+0
+[exit 1]
+$ docker inspect -f '{{json .Config.Env}}' bookshop-helper:ep19 | tr ',' '
+' | grep -c ANTHROPIC
+0
+[exit 1]
+$ cat .dockerignore
+.env*
+.git
+__pycache__/
+*.log
+[exit 0]
+===== done

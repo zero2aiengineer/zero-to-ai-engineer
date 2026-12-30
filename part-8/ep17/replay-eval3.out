@@ -1,0 +1,9 @@
+>>> import add_cases
+cases: 12
+>>> from eval import run
+>>> run('cases.jsonl')       # Part 5's ten cases
+pass rate: 10/10 = 100%
+failed: []
+>>> run('cases_ep17.jsonl')  # ten + two new
+pass rate: 10/12 = 83%
+failed: ['c11', 'c12']

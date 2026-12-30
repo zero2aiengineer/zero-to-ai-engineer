@@ -1,0 +1,4 @@
+$ tail -3 fallback.log
+{"rid": "req_0014", "route": null, "source": "primary", "model": "stub-primary", "trail": ["ok"], "ms": 34}
+{"rid": "req_0015", "route": "easy", "source": "primary", "model": "stub-small", "trail": ["ok"], "ms": 26}
+{"rid": "req_0016", "route": "hard", "source": "primary", "model": "stub-primary", "trail": ["ok"], "ms": 31}

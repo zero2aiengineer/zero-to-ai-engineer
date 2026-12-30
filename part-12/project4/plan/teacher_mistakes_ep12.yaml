@@ -1,0 +1,10 @@
+# HAND-WRITTEN EXAMPLE REPLIES (episode 12) for the local stub that stands in for the large model.
+# No model wrote these. Every other new message gets its verified label as the example reply; these rows get a
+# wrong reply on purpose, written to look like plausible confusions. So the large model's score on the new set
+# is set by this file: a stand-in, not a measurement of any real model.
+# new: the 42-message held-out set (data/new_style_ep12.jsonl). slice: 36 hard-style training messages.
+- {set: new, text: "The courier's website says my parcel was handed over yesterday but your page still shows nothing for BK-1059", reply: '{"label": "delivery"}', why: "courier read as delivery"}
+- {set: new, text: "Could you confirm whether the refund for my returned parcel has been processed?", reply: '{"label": "orders"}', why: "processed read as an order"}
+- {set: new, text: "I moved house last month and every time I check out it still shows my old address in my profile. How do I change it?", reply: '{"label": "delivery"}', why: "address read as delivery"}
+- {set: slice, text: "How long does a refund take to show up?", reply: '{"label": "orders"}', why: "waiting read as an order"}
+- {set: slice, text: "Can a neighbour take the parcel in if I'm out?", reply: '{"label": "orders"}', why: "parcel read as an order"}

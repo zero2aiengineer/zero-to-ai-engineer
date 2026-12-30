@@ -1,0 +1,7 @@
+float32 4 3.4028234663852886e+38
+bfloat16 2 3.3895313892515355e+38
+float16 2 65504.0
+int8 1 127
+tensor(inf, dtype=torch.float16)
+tensor(70144., dtype=torch.bfloat16)
+0.333984375 0.333251953125

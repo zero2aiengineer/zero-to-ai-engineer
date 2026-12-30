@@ -1,0 +1,108 @@
+$ git init -q
+$ git add .
+$ git commit -m "First prompt and code"
+[main (root-commit) b183c94] First prompt and code
+ 5 files changed, 55 insertions(+)
+ create mode 100644 pantry.py
+ create mode 100644 prompting.py
+ create mode 100644 prompts/total.txt
+ create mode 100644 pytest.ini
+ create mode 100644 test_prompting.py
+===== tweak
+>>> import sys; sys.path.insert(0, "..")
+>>> from old_pantry import ask
+>>> float(ask("Total cost?"))
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: could not convert string to float: 'The pantry cost USD 8.80.'
+===== braces
+>>> p = 'Reply like {"total": 8.80}. Q: {q}'
+>>> p.format(q="Total cost?")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: '"total"'
+===== vars
+>>> from prompting import load
+>>> t = load("total")
+>>> t.get_identifiers()
+['pantry', 'question']
+===== fill
+>>> from prompting import render, PANTRY
+>>> from pantry import ask
+>>> p = render("total", pantry=PANTRY,
+...            question="Total cost?")
+>>> 
+>>> p.splitlines()[-1]
+'Question: Total cost?'
+>>> "$" in p
+False
+>>> ask(p)
+'{"total": 8.80}'
+===== missing
+>>> t.substitute(pantry=PANTRY)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/string.py", line 121, in substitute
+    return self.pattern.sub(convert, self.template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/string.py", line 114, in convert
+    return str(mapping[named])
+               ~~~~~~~^^^^^^^
+KeyError: 'question'
+>>> s = t.safe_substitute(pantry=PANTRY)
+>>> s.splitlines()[-1]
+'Question: $question'
+===== jinja
+>>> from jinja2 import Environment, StrictUndefined
+>>> env = Environment(undefined=StrictUndefined)
+>>> t = env.from_string("""Question: {{ q }}
+{% for i in items %}- {{ i }}
+{% endfor %}""")
+>>> items = ["eggs 12", "milk 2"]
+>>> t.render(q="Total?", items=items)
+'Question: Total?\n- eggs 12\n- milk 2\n'
+>>> t.render(items=items)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/C3YChTvMjsfw7EIsSyUZQ/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "~/.cache/uv/archive-v0/C3YChTvMjsfw7EIsSyUZQ/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+jinja2.exceptions.UndefinedError: 'q' is undefined
+===== braces-fix
+>>> from string import Template
+>>> Template('Reply like {"total": 8.80}. Q: $q').substitute(q="Total cost?")
+'Reply like {"total": 8.80}. Q: Total cost?'
+===== whole.py
+{"total": 8.80}
+===== git2
+$ git diff -U1
+diff --git a/prompts/total.txt b/prompts/total.txt
+index 7e6c48b..c1fcd2f 100644
+--- a/prompts/total.txt
++++ b/prompts/total.txt
+@@ -3,2 +3,3 @@ Each price is for the whole line.
+ Reply as JSON, like {"total": 8.80}.
++If it is not listed, reply {"total": null}.
+ 
+$ git commit -am "Say null when an item is missing"
+[main 7b5171e] Say null when an item is missing
+ 1 file changed, 1 insertion(+)
+$ git log --oneline prompts/total.txt
+7b5171e Say null when an item is missing
+b183c94 First prompt and code
+$ git show HEAD~1:prompts/total.txt | head -4
+You answer questions about a pantry.
+Each price is for the whole line.
+Reply as JSON, like {"total": 8.80}.
+
+===== pytest
+$ pytest -q
+.
+1 passed in 0.00s
+===== pytest after renaming $question to $q (temp copy)
+~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/string.py:114: KeyError
+=========================== short test summary info ============================
+FAILED test_prompting.py::test_total_renders - KeyError: 'q'
+1 failed in 0.02s

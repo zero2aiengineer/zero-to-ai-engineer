@@ -1,0 +1,11 @@
+slip                     tess CER    ms vision CER    ms
+slip01. clean               0.000   132      0.000   271
+slip02. small font          0.000   105      0.000   257
+slip03. tiny font           0.070    95      0.000   251
+slip04. rotated 5°          0.043   115      0.091   282
+slip05. low contrast        0.080   133      0.000   271
+slip06. noise               0.797    97      0.005   277
+slip07. blur                0.043   129      0.000   277
+slip08. photo-like          0.214   123      0.000   274
+slip09. two columns         0.670   132      0.665   271
+slip10. handwriting font    0.016   129      0.021   295

@@ -1,0 +1,9 @@
+layers 32 heads 15 kv_heads 5 head_dim 64 hidden 960 max_pos 8192 dtype torch.bfloat16
+numbers per token 20480 bytes bf16 40960 fp32 81920
+model dtype torch.bfloat16
+type DynamicCache
+L=1 nlayers=32 key0 (1, 5, 1, 64) torch.bfloat16 total_bytes 40960 MB 0.04 per_tok 40960
+L=100 nlayers=32 key0 (1, 5, 100, 64) torch.bfloat16 total_bytes 4096000 MB 4.10 per_tok 40960
+L=500 nlayers=32 key0 (1, 5, 500, 64) torch.bfloat16 total_bytes 20480000 MB 20.48 per_tok 40960
+L=1000 nlayers=32 key0 (1, 5, 1000, 64) torch.bfloat16 total_bytes 40960000 MB 40.96 per_tok 40960
+L=2000 nlayers=32 key0 (1, 5, 2000, 64) torch.bfloat16 total_bytes 81920000 MB 81.92 per_tok 40960

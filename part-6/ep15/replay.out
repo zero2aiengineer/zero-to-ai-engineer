@@ -1,0 +1,72 @@
+===== hook
+>>> import json
+>>> from helpcentre import pages, search
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 15503.24it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>>> from measure import *
+>>> R = json.load(open("replies_ep15.json"))["replies"]
+>>> A, B, C, D = R["A"], R["B"], R["C"], R["D"]
+>>> q = ("How many days do I have to "
+...      "return a paperback?")
+>>> search(q)
+[('returns-books', 0.742), ('damaged', 0.568)]
+===== claims
+>>> for c in split_claims(A):
+...     print(c)
+... 
+You have 30 days from delivery
+you pay the return postage
+>>> len(split_claims(B))
+2
+===== verdicts
+>>> top = [p for p, _ in search(q)]
+>>> context = "\n\n".join(pages[p] for p in top)
+>>> claims = split_claims(A)
+>>> print(judge(claims, context))
+1. Page says 30 days of delivery. Verdict: Yes
+2. Page says the label is free. Verdict: No
+>>> verdicts(claims, context)
+['Yes', 'No']
+===== score
+>>> faithfulness(A, context)
+0.5
+>>> faithfulness(B, context)
+1.0
+===== gen
+>>> for g in gen_questions(B):
+...     print(g)
+... 
+How do I return a book?
+Where do I get a returns label?
+Where do I drop off my return parcel?
+===== cosine
+>>> cosines(q, gen_questions(B))
+[0.712, 0.267, 0.388]
+>>> relevance(q, B)
+0.46
+>>> cosines(q, gen_questions(A))
+[0.892, 0.318, 0.684]
+>>> relevance(q, A)
+0.63
+===== limit
+>>> relevance(q, C)
+0.66
+>>> relevance(q, A)
+0.63
+===== grid
+>>> for k in "CABD":
+...     a = R[k]
+...     print(k, faithfulness(a, context),
+...           relevance(q, a))
+... 
+C 1.0 0.66
+A 0.5 0.63
+B 1.0 0.46
+D 0.0 0.35
+===== world
+>>> pages["delivery-uk"][:44]
+'Standard UK delivery takes 3-5 working days '
+>>> faithfulness(D, context)
+0.0

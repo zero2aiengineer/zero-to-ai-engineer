@@ -1,0 +1,11 @@
+{
+  "max_tokens": 300,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tell me all about eggs."
+    }
+  ],
+  "model": "example-model-id",
+  "system": "You are Pantry Chat, a kitchen helper.\nAnswer only from the pantry list below.\nIf an item is missing, say so.\nReplies show on a phone; keep under 30 words.\n<pantry>eggs 12 USD 3.20, milk 2 USD 1.10,\nrice 1 USD 4.50</pantry>"
+}

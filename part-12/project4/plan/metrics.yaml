@@ -1,0 +1,9 @@
+# Targets for the small router (episode 11 builds it, episode 12 measures it). Our choices for a made-up shop.
+# Accuracy is scored against the shop's own labels, on the same sets the large model is scored on.
+# One message is 0.021 of the test score and 0.024 of the hard score, so -0.05 allows two messages.
+test_accuracy:    {min_vs_large: -0.05}       # 47 held-out messages, templates unseen in training
+hard_accuracy:    {min_vs_large: -0.05}       # 42 hand-written messages: scored once, never used to choose
+invalid_labels:   {max: 0}                    # every route is one of the six labels
+p95_latency_ms:   {max: 50}                   # small-model path, one message at a time, local, one machine
+monthly_cost:     {max_share_of_today: 0.5}   # made-up prices and volume (cost.yaml), fallback calls included
+fallback_rate:    {max: 0.20}                 # share of messages the small model hands to the large model

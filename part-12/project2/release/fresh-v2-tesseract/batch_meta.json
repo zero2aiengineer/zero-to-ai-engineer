@@ -1,0 +1,140 @@
+{
+ "wall_s": 0.486791625036858,
+ "catalogue_check": true,
+ "rules": "v2",
+ "ocr": "tesseract",
+ "stub_delay_s": 0.0,
+ "workers": 4,
+ "stub_log": [
+  {
+   "id": "req_stub001",
+   "file": "f01.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub002",
+   "file": "f04.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub003",
+   "file": "f02.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub004",
+   "file": "f09.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub005",
+   "file": "f08.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub006",
+   "file": "f14.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub007",
+   "file": "f15.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub008",
+   "file": "f12.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub009",
+   "file": "f16.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub010",
+   "file": "f18.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  }
+ ]
+}

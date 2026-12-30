@@ -1,0 +1,43 @@
+===== 1. here-doc into chat.py
+Pantry Chat. Type quit to stop.
+you> bot> You have 12 eggs, at USD 3.20.
+  [24 in, 7 out, USD 0.000106 at made-up prices]
+you> bot> You have 2 milk, at USD 1.10.
+  [57 in, 14 out, USD 0.000229 at made-up prices]
+you> you> bot> That is not on the pantry list.
+  [101 in, 21 out, USD 0.000371 at made-up prices]
+you> Bye. Total USD 0.000371 (made-up prices)
+===== stub hits
+{"hits": 3}
+===== 2. input ends with no quit (EOF)
+Pantry Chat. Type quit to stop.
+you> bot> You have 12 eggs, at USD 3.20.
+  [24 in, 7 out, USD 0.000106 at made-up prices]
+you> Bye. Total USD 0.000106 (made-up prices)
+===== 3. typed in a pseudo-terminal, with planned 529s
+[drive: answer took 0.4 s]
+[drive: answer took 0.4 s]
+[drive: answer took 0.8 s]
+[drive: answer took 2.9 s]
+Pantry Chat. Type quit to stop.
+you> How many eggs?
+bot> You have 12 eggs, at USD 3.20.
+  [24 in, 7 out, USD 0.000106 at made-up prices]
+you> And milk?
+bot> You have 2 milk, at USD 1.10.
+  [57 in, 14 out, USD 0.000229 at made-up prices]
+you> And rice?
+bot> You have 1 rice, at USD 4.50.
+  [99 in, 21 out, USD 0.000367 at made-up prices]
+you> Any flour?
+bot> 
+[error: 529 Overloaded (request_id: req_stub12, path: /v1/messages, type: overloaded_error)]
+you> quit
+Bye. Total USD 0.000367 (made-up prices)
+hits before: {"hits": 4}  after: {"hits": 12}
+===== 4. no history (hook)
+>>> from hook import ask
+>>> ask("How many eggs?")
+'You have 12 eggs, at USD 3.20.'
+>>> ask("And milk?")
+'Sorry, and what? Please ask a full question.'

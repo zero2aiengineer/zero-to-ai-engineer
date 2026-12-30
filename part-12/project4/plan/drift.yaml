@@ -1,0 +1,7 @@
+# Drift alert rule (episode 12). Compare a day of live traffic with the training set. Our choices for a made-up shop.
+# Label mix: the router's answers vs the training labels, chi-square test (Production #22). Live traffic has no
+# gold labels, so this watches what the router says, not whether it is right.
+label_mix_p_below: 0.01            # alert if the mix differs this clearly
+# Confidence: share of messages below the threshold (= the fallback rate). Above the cap → a person looks.
+low_confidence_share_above: 0.20   # same number as fallback_rate in metrics.yaml
+action: alert a person; collect and label the low-confidence messages; retrain only after the gate passes

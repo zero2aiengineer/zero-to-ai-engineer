@@ -1,0 +1,73 @@
+===== email
+>>> from chain import *
+>>> print(one_prompt(JO))  # example reply
+So sorry about the damaged cover! We'll send a free replacement of Small Engines (order BK-1005) right away.
+===== why
+>>> o = get_order("BK-1005")
+>>> o["delivered"], TODAY
+('2026-11-03', '2026-12-24')
+>>> print(search_help("damaged")[0]["text"])
+If your book arrives damaged or you receive the wrong item, we send a replacement free of charge.
+You do not need to send the damaged item back. Report it within 14 days with a photo.
+===== extract
+>>> ask = extract(JO)
+>>> ask
+Ask(order_id='BK-1005', issue='damaged cover')
+>>> check_ask(ask, JO)
+(True, 'ok')
+===== facts
+>>> f = facts(ask)
+>>> f
+{'order': 'BK-1005', 'title': 'Small Engines', 'delivered': '2026-11-03', 'days': 51, 'replace_ok': False}
+===== bad-id
+>>> bad = extract(SAM)
+>>> bad
+Ask(order_id='BK-1010', issue='torn page')
+>>> chain(SAM)
+{'stop': 'gate 1', 'why': 'No order BK-1010. Order ids look like BK-1001.'}
+>>> TRACE
+['model:extract', 'gate 1: FAIL']
+===== draft
+>>> d1 = draft(JO, f)
+>>> print(d1)
+Sorry your copy of Small Engines arrived damaged! We'll send a free replacement for order BK-1005 today.
+===== check
+>>> ok, why = check_draft(d1, f)
+>>> ok, why
+(False, 'promises a replacement, but 51 days > 14')
+>>> check_draft("Sorry!", f)
+(False, 'does not mention the order id')
+===== retry
+>>> d2 = draft(JO, f, fix=why)
+>>> print(d2)
+Sorry Small Engines arrived damaged. Damage must be reported within 14 days; order BK-1005 arrived on 2026-11-03, so I can't promise a replacement. Our team will review it.
+>>> check_draft(d2, f)
+(True, 'ok')
+>>> len(d2)
+172
+===== run
+>>> out = chain(JO)
+>>> TRACE
+['model:extract', 'gate 1: ok', 'facts', 'model:draft', 'gate 2: FAIL', 'model:draft', 'gate 2: ok']
+>>> calls(), out["to_staff"]
+(3, True)
+>>> out = chain(RUI)
+>>> TRACE
+['model:extract', 'gate 1: ok', 'facts', 'model:draft', 'gate 2: ok']
+>>> calls()
+2
+===== big
+>>> text = one_prompt(JO)
+>>> print(text)
+So sorry about the damaged cover! We'll send a free replacement of Small Engines (order BK-1005) right away.
+>>> TRACE
+['get_order', 'search_help', 'model:all']
+>>> calls()
+1
+>>> check_draft(text, facts(ask))
+(False, 'promises a replacement, but 51 days > 14')
+===== counts (not on screen)
+>>> facts(extract(RUI))
+{'order': 'BK-1006', 'title': 'Night Trains', 'delivered': '2026-12-12', 'days': 12, 'replace_ok': True}
+>>> out = chain(RUI); out
+{'send': "Sorry Night Trains arrived damaged. We'll send a free replacement for order BK-1006; no need to return it.", 'to_staff': False}

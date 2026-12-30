@@ -1,0 +1,9 @@
+router         test 47  hard 42  hard 95% interval
+majority       0.277    0.167    0.071 to 0.286
+keyword rules  1.000    0.357    0.214 to 0.500
+logistic reg.  0.936    0.595    0.452 to 0.738
+LoRA router    0.979    0.714    0.571 to 0.857
+LoRA - rules  test -0.021  paired -0.064 to +0.000
+LoRA - rules  hard +0.357  paired +0.143 to +0.548
+LoRA - logreg test +0.043  paired -0.043 to +0.128
+LoRA - logreg hard +0.119  paired -0.048 to +0.286

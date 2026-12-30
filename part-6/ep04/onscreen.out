@@ -1,0 +1,69 @@
+
+#broken
+>>> from helpcentre import bm25, tok
+>>> q = "package arrived broken"
+>>> scores = bm25.get_scores(tok(q))
+>>> max(scores)
+np.float64(0.0)
+
+#load
+>>> import sentence_transformers as st
+>>> name = "all-MiniLM-L6-v2"
+>>> model = st.SentenceTransformer(name)
+>>> v = model.encode("package arrived broken")
+>>> v.shape
+(384,)
+>>> v[:3].round(3)
+array([-0.118,  0.003,  0.051], dtype=float32)
+
+#pages
+>>> from helpcentre import ids, texts, bm25_search
+>>> E = model.encode(texts)
+>>> E.shape
+(20, 384)
+
+#cosine
+>>> vec = dict(zip(ids, E))
+>>> model.similarity(v, vec["damaged"])
+tensor([[0.4918]])
+>>> model.similarity(v, vec["gift-cards"])
+tensor([[0.1935]])
+
+#rank
+>>> def search(query, k=3):
+...     q = model.encode(query)
+...     s = model.similarity(q, E)[0]
+...     top = s.argsort(descending=True)[:k]
+...     return [(ids[i], round(s[i].item(), 3))
+...             for i in top]
+...
+>>> for hit in search(q): print(hit)
+...
+('damaged', 0.492)
+('delivery-international', 0.362)
+('returns-books-2025', 0.309)
+
+#spain
+>>> q = "How long does delivery to Spain take?"
+>>> for hit in search(q): print(hit)
+...
+('delivery-uk', 0.599)
+('delivery-international', 0.588)
+('delivery-express', 0.439)
+
+#code
+>>> search("BK-1042", k=2)
+[('known-issues', 0.37), ('contact', 0.173)]
+>>> search("BK-1043", k=2)
+[('known-issues', 0.393), ('contact', 0.184)]
+>>> bm25_search("BK-1042", k=1)
+[('known-issues', 2.22)]
+>>> bm25_search("BK-1043", k=1)
+[('account-delete', 0.0)]
+
+#pieces
+>>> model.tokenizer.tokenize("BK-1042")
+['bk', '-', '104', '##2']
+>>> a, b = model.encode(["BK-1042", "BK-9999"])
+>>> model.similarity(a, b)
+tensor([[0.7856]])

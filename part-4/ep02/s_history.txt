@@ -1,0 +1,5 @@
+from pantry import *
+q1 = PANTRY + " How many eggs?"
+a1 = "You have 12 eggs."
+chat = [{"role": "user", "content": q1}, {"role": "assistant", "content": a1}, {"role": "user", "content": "How much do they cost?"}]
+send(chat).content[0].text

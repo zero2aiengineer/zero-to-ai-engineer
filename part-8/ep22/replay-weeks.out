@@ -1,0 +1,25 @@
+>>> import sqlite3; db = sqlite3.connect('weeks.db')
+>>> from drift import *
+>>> topic_mix(db)
+{'base': {'delivery': 0.34, 'returns': 0.25, 'orders': 0.25, 'other': 0.16}, 'now': {'delivery': 0.31, 'returns': 0.21, 'orders': 0.21, 'other': 0.27}}
+>>> t = counts(db); t
+[[204, 149, 150, 97], [198, 133, 136, 173]]
+>>> chi2(t)  # statistic, dof, p-value
+(21.8, 3, 7.2e-05)
+>>> chi2([row[:3] for row in t])  # leave out other
+(0.3, 2, 0.84)
+>>> b, n = questions(db, 'base'), questions(db, 'now')
+>>> len(b), len(n)
+(600, 640)
+>>> centroid_distance(*split(b))  # base vs base
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18063.02it/s]
+0.008
+>>> centroid_distance(*split(n))  # now vs now
+0.01
+>>> centroid_distance(b, n)       # base vs now
+0.026
+>>> least_like(b, n)
+[('Which app do I need to listen?', 0.15), ('How do I listen to my audiobook?', 0.3), ('Do you sell audiobooks?', 0.46), ('Can I play an audiobook offline?', 0.47)]

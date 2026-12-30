@@ -1,0 +1,29 @@
+{
+ "name": "Bookshop Helper",
+ "intended_use": [
+  "Answer shoppers' questions about orders, delivery,",
+  "returns and stock, from the shop's help pages",
+  "and order data. Users: signed-in shoppers."
+ ],
+ "out_of_scope": [
+  "Approving refunds (staff only).",
+  "Legal, medical or financial advice.",
+  "Anything not about the shop."
+ ],
+ "data_handling": [
+  "Phone numbers and emails in questions are",
+  "redacted before the model (Production #6)."
+ ],
+ "known_limits": [
+  "Eval sets are small: 12, 15 and 10 cases.",
+  "All eval cases are in English."
+ ],
+ "owners": {
+  "product": "support team",
+  "engineering": "platform team",
+  "on-call": "platform on-call rota",
+  "questions": "#bookshop-helper channel"
+ },
+ "provider_card": "the provider's system card for the model",
+ "review_by": "2027-03-24"
+}

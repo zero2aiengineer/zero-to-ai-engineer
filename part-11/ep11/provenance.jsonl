@@ -1,0 +1,3 @@
+{"name": "messages", "source": "own made-up router messages", "licence": "own data (made up)", "date": "2026-12-24", "approved_by": "data lead (example)", "rows": 600, "sha256": "25b2bc6e4a22"}
+{"name": "hard_test", "source": "own hand-written test set", "licence": "own data (made up)", "date": "2026-12-24", "approved_by": "data lead (example)", "rows": 42, "sha256": "d577916a32d2"}
+{"name": "reviews", "source": "scraped review site", "licence": "unknown", "date": "2026-12-26", "approved_by": null}

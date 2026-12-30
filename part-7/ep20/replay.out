@@ -1,0 +1,140 @@
+===== crash
+>>> from durable import *
+>>> fresh()
+>>> catch(run_plain, RUI, crash_at=3)
+step 1: get_order done
+step 2: search_help done
+Crash: killed at step 3
+===== lost
+>>> len(CALLS)
+3
+>>> print(run_plain(RUI))  # example reply
+step 1: get_order done
+step 2: search_help done
+step 3: issue_refund done
+Hi Rui, we have refunded GBP 18.00 for Atlas of Rain (order BK-1006). It reaches your card within 5 working days.
+>>> len(CALLS)
+7
+===== checkpoint
+>>> fresh(); P = pathlib.Path("run-0042.json")
+>>> catch(run_durable, RUI, P, crash_at=3)
+step 1: get_order saved
+step 2: search_help saved
+Crash: killed at step 3
+>>> s = json.loads(P.read_text())
+>>> s["step"], len(s["messages"])
+(2, 5)
+===== resume
+>>> print(run_durable(RUI, P))  # example reply
+resume after step 2
+step 3: issue_refund saved
+Hi Rui, we have refunded GBP 18.00 for Atlas of Rain (order BK-1006). It reaches your card within 5 working days.
+>>> len(CALLS)
+5
+>>> rows()
+[{'ref': 'RF-001', 'order': 'BK-1006', 'gbp': 18.0, 'key': 'run-0042-step3'}]
+===== flaky
+>>> fresh(); look = flaky(get_order)
+>>> hammer(lambda: look("BK-1006"))
+'gave up'
+>>> for t in TRIES: print(t)
+(1, 'failed at 0.00 s')
+(2, 'failed at 0.00 s')
+(3, 'failed at 0.00 s')
+(4, 'failed at 0.00 s')
+(5, 'failed at 0.00 s')
+===== backoff
+>>> fresh(); look = flaky(get_order); f = lambda: look("BK-1006")
+>>> o = with_retry(f, jitter=False)
+>>> for t in TRIES: print(t)
+(1, 'timed out, wait 1.00 s')
+(2, 'timed out, wait 2.00 s')
+(3, 'ok')
+>>> o["status"], CLOCK[0]
+('delivered', 3.0)
+===== jitter
+>>> fresh(); look = flaky(get_order); f = lambda: look("BK-1006")
+>>> o = with_retry(f)
+>>> for t in TRIES: print(t)
+(1, 'timed out, wait 0.91 s')
+(2, 'timed out, wait 1.37 s')
+(3, 'timed out, wait 3.07 s')
+(4, 'ok')
+>>> crowd(jitter=False), crowd(jitter=True)
+(100, 18)
+===== double
+>>> fresh(); pay = lost_reply(refund)
+>>> with_retry(lambda: pay("BK-1006", 18.0))
+{'ref': 'RF-002', 'order': 'BK-1006', 'gbp': 18.0, 'key': None}
+>>> for r in rows(): print(r)
+{'ref': 'RF-001', 'order': 'BK-1006', 'gbp': 18.0, 'key': None}
+{'ref': 'RF-002', 'order': 'BK-1006', 'gbp': 18.0, 'key': None}
+>>> total()
+36.0
+===== idemkey
+>>> fresh(); pay = lost_reply(refund)
+>>> k = "run-0042-step3"
+>>> with_retry(lambda: pay("BK-1006", 18.0, key=k))
+{'ref': 'RF-001', 'order': 'BK-1006', 'gbp': 18.0, 'key': 'run-0042-step3', 'replayed': True}
+>>> len(rows()), total()
+(1, 18.0)
+===== replay
+>>> refund("BK-1006", 18.0, key=k)["replayed"]
+True
+>>> refund("BK-1006", 10.99, key=k)
+{'error': 'key reused: new details'}
+>>> len(rows()), total()
+(1, 18.0)
+===== gap
+>>> fresh()
+>>> catch(nokey, RUI, P, crash_after=3)
+step 1: get_order saved
+step 2: search_help saved
+Crash: killed after step 3, before save
+>>> r = nokey(RUI, P)
+resume after step 2
+step 3: issue_refund saved
+>>> len(rows()), total()
+(2, 36.0)
+>>> fresh()
+>>> catch(run_durable, RUI, P, crash_after=3)
+step 1: get_order saved
+step 2: search_help saved
+Crash: killed after step 3, before save
+>>> r = run_durable(RUI, P)
+resume after step 2
+step 3: issue_refund saved
+>>> len(rows()), total()
+(1, 18.0)
+===== giveup
+>>> fresh(); P2 = pathlib.Path("run-0043.json")
+>>> get_order("BK-1O06")
+{'error': 'No order BK-1O06. Order ids look like BK-1001.'}
+>>> print(run_durable(TYPO, P2))  # example reply
+step 1: get_order saved
+Hi Rui, I could not find order BK-1O06. Could you check the order number? It looks like BK-1006.
+>>> TRIES
+[(1, 'ok')]
+===== extra (not on screen)
+>>> fresh(); look = flaky(get_order)
+>>> hammer(lambda: look("BK-1006")); CLOCK[0]
+'gave up'
+0.0
+>>> fresh(); dead = flaky(get_order, down=1e9)
+>>> catch(with_retry, lambda: dead("BK-1006"), jitter=False); TRIES, CLOCK[0]
+TimeoutError: timed out
+([(1, 'timed out, wait 1.00 s'), (2, 'timed out, wait 2.00 s'), (3, 'timed out, wait 4.00 s'), (4, 'timed out, wait 8.00 s'), (5, 'gave up')], 15.0)
+>>> fresh(); catch(run_plain, RUI, crash_at=3); len(CALLS)
+step 1: get_order done
+step 2: search_help done
+Crash: killed at step 3
+3
+>>> fresh(); P=pathlib.Path("run-0042.json"); catch(run_durable, RUI, P, crash_at=3); print(P.read_text())
+step 1: get_order saved
+step 2: search_help saved
+Crash: killed at step 3
+{"run": "run-0042", "step": 2, "messages": [{"role": "user", "content": "I sent back Atlas of Rain from order BK-1006. Please refund it. Rui"}, {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_ex20_1", "name": "get_order", "input": {"order_id": "BK-1006"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_ex20_1", "content": "{\"id\": \"BK-1006\", \"customer\": \"C004\", \"items\": [{\"isbn\": \"9780000000066\", \"title\": \"Night Trains\", \"type\": \"paperback\", \"qty\": 1, \"price_gbp\": 10.99}, {\"isbn\": \"9780000000073\", \"title\": \"Atlas of Rain\", \"type\": \"hardback\", \"qty\": 1, \"price_gbp\": 18.0}], \"total_gbp\": 38.98, \"status\": \"delivered\", \"placed\": \"2026-12-02\", \"delivered\": \"2026-12-12\", \"shipping\": \"international\"}", "is_error": false}]}, {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_ex20_2", "name": "search_help", "input": {"query": "return refund physical books"}}]}, {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_ex20_2", "content": "[{\"id\": \"returns-books\", \"title\": \"Returning physical books\", \"text\": \"You can return physical books within 30 days of delivery for a full refund, as long as they are unused.\\nPrint a free returns label from your account and drop the parcel at any post office.\"}, {\"id\": \"student-discount\", \"title\": \"Student discount\", \"text\": \"Students get 10% off physical books with a verified student email. The discount does not apply to ebooks or gift cards.\"}]", "is_error": false}]}]}
+>>> get_order("BK-1006")["delivered"], search_help("return refund physical books", 1)[0]["text"]
+('2026-12-12', 'You can return physical books within 30 days of delivery for a full refund, as long as they are unused.\nPrint a free returns label from your account and drop the parcel at any post office.')
+>>> [crowd(jitter=True, seed=s) for s in range(5)]
+[17, 18, 18, 22, 19]

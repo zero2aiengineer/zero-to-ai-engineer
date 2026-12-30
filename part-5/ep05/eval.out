@@ -1,0 +1,6 @@
+$ python eval.py replies_v1.json
+pass rate: 7/10 = 70%
+failed: ['c02', 'c05', 'c10']
+$ python eval.py replies_v2.json
+pass rate: 9/10 = 90%
+failed: ['c03']

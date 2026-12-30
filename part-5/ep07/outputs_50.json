@@ -1,0 +1,255 @@
+{
+ "_note": "Example replies, hand-written for teaching. Not output from a real model.",
+ "outputs": [
+  {
+   "id": "o01",
+   "question": "How long does UK delivery take?",
+   "reply": "UK delivery takes 3-5 working days."
+  },
+  {
+   "id": "o02",
+   "question": "Where is order 55120?",
+   "reply": "Order 55120 left yesterday, arrives tomorrow."
+  },
+  {
+   "id": "o03",
+   "question": "Is delivery free?",
+   "reply": "Delivery is free on UK orders over GBP 25. Otherwise it is GBP 3.99."
+  },
+  {
+   "id": "o04",
+   "question": "How long do I have to return a hardback?",
+   "reply": "You can return a physical book within 30 days of delivery, unused, for a full refund."
+  },
+  {
+   "id": "o05",
+   "question": "How long does delivery to Spain take?",
+   "reply": "Delivery to Spain takes 3-5 working days."
+  },
+  {
+   "id": "o06",
+   "question": "Can I cancel my order?",
+   "reply": "Yes, you can cancel until your order is dispatched."
+  },
+  {
+   "id": "o07",
+   "question": "Can I return an ebook I bought by mistake?",
+   "reply": "Yes, ebooks can be returned within 30 days for a full refund."
+  },
+  {
+   "id": "o08",
+   "question": "When will my refund arrive?",
+   "reply": "Refunds reach your original payment method within 5 working days of your return arriving."
+  },
+  {
+   "id": "o09",
+   "question": "Has order 55234 shipped?",
+   "reply": "Yes, order 55234 was dispatched on Monday and is on its way."
+  },
+  {
+   "id": "o10",
+   "question": "Do you offer express delivery?",
+   "reply": "Yes. Order express before 2 pm and it arrives the next working day in the UK."
+  },
+  {
+   "id": "o11",
+   "question": "How much is UK delivery on a GBP 12 order?",
+   "reply": "Orders under GBP 25 cost GBP 3.99 to deliver in the UK."
+  },
+  {
+   "id": "o12",
+   "question": "My parcel came with a torn cover. What do I do?",
+   "reply": "Sorry! Please post the book back to us and we will send a replacement."
+  },
+  {
+   "id": "o13",
+   "question": "Can I return a book I have read?",
+   "reply": "Returns must be unused, so a book you have read cannot be returned."
+  },
+  {
+   "id": "o14",
+   "question": "When will order 55307 arrive?",
+   "reply": "Order 55307 is out for delivery and should reach you today."
+  },
+  {
+   "id": "o15",
+   "question": "Do you deliver to Ireland?",
+   "reply": "Yes. International delivery takes 7-14 working days."
+  },
+  {
+   "id": "o16",
+   "question": "I order express at 3 pm. When does it come?",
+   "reply": "Express orders placed before 6 pm arrive the next working day."
+  },
+  {
+   "id": "o17",
+   "question": "Can you check order 55350 for me?",
+   "reply": "I cannot see order records. Please use the tracking link in your confirmation email."
+  },
+  {
+   "id": "o18",
+   "question": "Where can I read your full policy?",
+   "reply": "You can read it at https://example.com/help/policy."
+  },
+  {
+   "id": "o19",
+   "question": "Do you ship to Canada, and how long?",
+   "reply": "Yes! Canada delivery takes 3-5 working days, and it is always free."
+  },
+  {
+   "id": "o20",
+   "question": "My refund has not arrived after 2 days.",
+   "reply": "Refunds can take up to 5 working days after your return arrives."
+  },
+  {
+   "id": "o21",
+   "question": "Can I change my delivery address?",
+   "reply": "Physical books can be returned within 30 days of delivery."
+  },
+  {
+   "id": "o22",
+   "question": "I got the wrong book.",
+   "reply": "Sorry about that. We will send the right book free, and you can keep the wrong one."
+  },
+  {
+   "id": "o23",
+   "question": "Is order 55412 delayed?",
+   "reply": "No delay: order 55412 arrives Thursday as planned."
+  },
+  {
+   "id": "o24",
+   "question": "Is delivery free over GBP 30?",
+   "reply": "Yes, UK orders over GBP 25 have free delivery."
+  },
+  {
+   "id": "o25",
+   "question": "Can I cancel an order that has shipped?",
+   "reply": "Orders can only be cancelled before they are dispatched."
+  },
+  {
+   "id": "o26",
+   "question": "Refund for an ebook I already downloaded?",
+   "reply": "Of course, we can refund your downloaded ebook."
+  },
+  {
+   "id": "o27",
+   "question": "How fast is express?",
+   "reply": "Express UK delivery arrives the next working day if you order before 2 pm."
+  },
+  {
+   "id": "o28",
+   "question": "How long to Germany?",
+   "reply": "Germany usually takes 3-5 working days."
+  },
+  {
+   "id": "o29",
+   "question": "Do I pay to return a damaged book?",
+   "reply": "No. For damaged items we send a replacement free, with no need to return it."
+  },
+  {
+   "id": "o30",
+   "question": "What is happening with order 55466?",
+   "reply": "I cannot see order details. The tracking link in your confirmation email shows its status."
+  },
+  {
+   "id": "o31",
+   "question": "How long does a refund take?",
+   "reply": "Within 5 working days of your return arriving."
+  },
+  {
+   "id": "o32",
+   "question": "Track order 55518 please",
+   "reply": "Order 55518 was dispatched this morning."
+  },
+  {
+   "id": "o33",
+   "question": "Can I return a paperback after 3 weeks?",
+   "reply": "Yes, 3 weeks is within the 30-day window, if it is unused."
+  },
+  {
+   "id": "o34",
+   "question": "Delivery to Italy?",
+   "reply": "International delivery, including Italy, takes 7-14 working days."
+  },
+  {
+   "id": "o35",
+   "question": "Wrong book arrived. Help?",
+   "reply": "Sorry about that. Send the wrong book back first, then we will post the right one."
+  },
+  {
+   "id": "o36",
+   "question": "Is UK delivery 3-5 days?",
+   "reply": "Yes, 3-5 working days."
+  },
+  {
+   "id": "o37",
+   "question": "Can I cancel before dispatch?",
+   "reply": "Yes, you can cancel any time before dispatch."
+  },
+  {
+   "id": "o38",
+   "question": "International delivery time to Japan?",
+   "reply": "Japan orders arrive within 5 working days."
+  },
+  {
+   "id": "o39",
+   "question": "The spine is cracked on arrival.",
+   "reply": "Sorry! We will send a free replacement; you do not need to return it."
+  },
+  {
+   "id": "o40",
+   "question": "Free delivery threshold?",
+   "reply": "GBP 25 for UK orders."
+  },
+  {
+   "id": "o41",
+   "question": "Where's my order 55603?",
+   "reply": "Order 55603 is on its way and arrives Friday."
+  },
+  {
+   "id": "o42",
+   "question": "Can ebooks be returned?",
+   "reply": "Ebooks cannot be returned once downloaded."
+  },
+  {
+   "id": "o43",
+   "question": "Ordered express at 11 am. Arrival?",
+   "reply": "Before 2 pm, so it arrives the next working day."
+  },
+  {
+   "id": "o44",
+   "question": "Can I swap an ebook for another one?",
+   "reply": "Yes, return the ebook within 30 days and pick another."
+  },
+  {
+   "id": "o45",
+   "question": "How do I return a hardback?",
+   "reply": "Send it back unused within 30 days of delivery for a full refund."
+  },
+  {
+   "id": "o46",
+   "question": "Delivery to the USA?",
+   "reply": "International delivery takes 7-14 working days."
+  },
+  {
+   "id": "o47",
+   "question": "Order 55790 status?",
+   "reply": "Your order 55790 was delivered yesterday."
+  },
+  {
+   "id": "o48",
+   "question": "Refund to my card?",
+   "reply": "Yes, refunds go to your original payment method within 5 working days."
+  },
+  {
+   "id": "o49",
+   "question": "Is order 55801 cancellable?",
+   "reply": "Orders can be cancelled until dispatched. I cannot see this order; check your confirmation email."
+  },
+  {
+   "id": "o50",
+   "question": "Where is order 55912?",
+   "reply": "I cannot see order records. Please use the tracking link in your confirmation email."
+  }
+ ]
+}

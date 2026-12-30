@@ -1,0 +1,90 @@
+
+# hook-chat
+>>> from helpcentre import show, bm25_show
+>>> show("And ebooks?")
+ebook-devices 0.643
+returns-ebooks 0.525
+preorders 0.463
+
+# hook-why
+>>> bm25_show("And ebooks?")
+ebook-devices 1.58
+gift-cards 1.32
+returns-ebooks 1.3
+
+# hook-vague
+>>> q = ("my order came and honestly the book "
+...      "looks like someone sat on it lol")
+>>> show(q)
+preorders 0.44
+damaged 0.438
+returns-books-2025 0.358
+
+# history
+>>> from chats import CHATS
+>>> chat = CHATS[0][1]
+>>> chat[-1][1]
+'And ebooks?'
+>>> whole = " ".join(text for _, text in chat)
+>>> show(whole)
+returns-books 0.691
+returns-ebooks 0.664
+returns-books-2025 0.64
+
+# standalone
+>>> show("Can I return an ebook?")
+returns-ebooks 0.859
+account-delete 0.639
+returns-books 0.63
+
+# rewrite-run
+>>> from rewrite import rewrite, hyde
+>>> q = rewrite(chat)
+>>> q
+'Can I return an ebook?'
+>>> show(q)
+returns-ebooks 0.859
+account-delete 0.639
+returns-books 0.63
+
+# vague-fixed
+>>> q = rewrite(CHATS[2][1])
+>>> q
+'What should I do if my book arrived damaged?'
+>>> show(q)
+damaged 0.821
+returns-books-2025 0.537
+returns-books 0.525
+
+# hyde-run
+>>> q = "How long does delivery to Spain take?"
+>>> show(q)
+delivery-uk 0.599
+delivery-international 0.588
+delivery-express 0.439
+>>> doc = hyde(q)
+>>> print(doc)
+Delivery to Spain usually takes 5 to 10 working days. International orders may have to pay customs fees when they arrive.
+>>> show(doc)
+delivery-international 0.599
+delivery-uk 0.522
+delivery-express 0.37
+
+# hyde-avg
+>>> from helpcentre import embed, show_vec
+>>> v = (embed(doc) + embed(q)) / 2
+>>> show_vec(v)
+delivery-international 0.593
+delivery-uk 0.56
+delivery-express 0.404
+===== measure.py
+embeddings as typed   hit@1 4/8  recall@3 6/8
+embeddings rewritten  hit@1 8/8  recall@3 8/8
+bm25       as typed   hit@1 2/8  recall@3 6/8
+bm25       rewritten  hit@1 7/8  recall@3 8/8
+===== whole.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+How long does international delivery to Spain take?
+delivery-international 0.612
+delivery-uk 0.537
+delivery-express 0.402

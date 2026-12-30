@@ -1,0 +1,50 @@
+[
+ {
+  "stub_delay_s": 0.0,
+  "conc": 1,
+  "n": 120,
+  "p50_ms": 17,
+  "p95_ms": 23,
+  "per_sec": 36.8
+ },
+ {
+  "stub_delay_s": 0.0,
+  "conc": 8,
+  "n": 120,
+  "p50_ms": 69,
+  "p95_ms": 96,
+  "per_sec": 20.2
+ },
+ {
+  "stub_delay_s": 0.0,
+  "conc": 32,
+  "n": 120,
+  "p50_ms": 320,
+  "p95_ms": 426,
+  "per_sec": 12.3
+ },
+ {
+  "stub_delay_s": 0.8,
+  "conc": 1,
+  "n": 120,
+  "p50_ms": 830,
+  "p95_ms": 833,
+  "per_sec": 1.6
+ },
+ {
+  "stub_delay_s": 0.8,
+  "conc": 8,
+  "n": 120,
+  "p50_ms": 849,
+  "p95_ms": 899,
+  "per_sec": 9.4
+ },
+ {
+  "stub_delay_s": 0.8,
+  "conc": 32,
+  "n": 120,
+  "p50_ms": 943,
+  "p95_ms": 1165,
+  "per_sec": 14.1
+ }
+]

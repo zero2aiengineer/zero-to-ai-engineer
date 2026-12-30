@@ -1,0 +1,219 @@
+{
+ "request": {
+  "type": "subject access (UK GDPR Art. 15)",
+  "customer": "C001"
+ },
+ "processing": true,
+ "personal_data": {
+  "customers": [
+   {
+    "id": "C001",
+    "name": "Sam Patel",
+    "email": "sam@example.com",
+    "country": "GB",
+    "loyalty_points": 340
+   }
+  ],
+  "orders": [
+   {
+    "id": "BK-1001",
+    "customer": "C001",
+    "items": [
+     {
+      "isbn": "9780000000011",
+      "title": "The Quiet Garden",
+      "type": "paperback",
+      "qty": 1,
+      "price_gbp": 9.99
+     }
+    ],
+    "total_gbp": 13.98,
+    "status": "delivered",
+    "placed": "2026-11-20",
+    "delivered": "2026-11-24",
+    "shipping": "uk_standard"
+   },
+   {
+    "id": "BK-1002",
+    "customer": "C001",
+    "items": [
+     {
+      "isbn": "9780000000028",
+      "title": "Learning Python Slowly",
+      "type": "ebook",
+      "qty": 1,
+      "price_gbp": 6.49
+     }
+    ],
+    "total_gbp": 6.49,
+    "status": "delivered",
+    "placed": "2026-12-01",
+    "delivered": "2026-12-01",
+    "shipping": "download"
+   }
+  ],
+  "chats": [
+   {
+    "chat": "ch01",
+    "customer": "C001",
+    "date": "2026-11-25",
+    "turns": [
+     {
+      "role": "customer",
+      "text": "Hi, my order BK-1001 arrived. Can I add a gift note next time?"
+     },
+     {
+      "role": "helper",
+      "text": "Yes. Add a note at checkout under Gift options.",
+      "note": "example reply (made up)"
+     }
+    ]
+   },
+   {
+    "chat": "ch02",
+    "customer": "C001",
+    "date": "2026-12-02",
+    "turns": [
+     {
+      "role": "customer",
+      "text": "My ebook BK-1002 will not open. Email me at sam@example.com"
+     },
+     {
+      "role": "helper",
+      "text": "Sorry about that. I have sent a new download link.",
+      "note": "example reply (made up)"
+     }
+    ]
+   },
+   {
+    "chat": "ch03",
+    "customer": "C001",
+    "date": "2026-12-20",
+    "turns": [
+     {
+      "role": "customer",
+      "text": "I sent a book to my friend [another person] ([another person]). Did it arrive?"
+     },
+     {
+      "role": "helper",
+      "text": "I can only share details of your own orders.",
+      "note": "example reply (made up)"
+     }
+    ]
+   }
+  ],
+  "logs": [
+   {
+    "id": "L001",
+    "date": "2026-11-25",
+    "customer": "C001",
+    "chat": "ch01",
+    "event": "route",
+    "detail": "other"
+   },
+   {
+    "id": "L002",
+    "date": "2026-11-25",
+    "customer": "C001",
+    "chat": "ch01",
+    "event": "prompt",
+    "detail": "Hi, my order BK-1001 arrived. Can I add a gift note next time?"
+   },
+   {
+    "id": "L003",
+    "date": "2026-12-02",
+    "customer": "C001",
+    "chat": "ch02",
+    "event": "route",
+    "detail": "account"
+   },
+   {
+    "id": "L004",
+    "date": "2026-12-02",
+    "customer": "C001",
+    "chat": "ch02",
+    "event": "prompt",
+    "detail": "My ebook BK-1002 will not open. Email me at sam@example.com"
+   },
+   {
+    "id": "L005",
+    "date": "2026-12-20",
+    "customer": "C001",
+    "chat": "ch03",
+    "event": "route",
+    "detail": "orders"
+   },
+   {
+    "id": "L006",
+    "date": "2026-12-20",
+    "customer": "C001",
+    "chat": "ch03",
+    "event": "prompt",
+    "detail": "I sent a book to my friend [another person] ([another person]). Did it arrive?"
+   }
+  ],
+  "tuning": [
+   {
+    "text": "Hi, my order BK-1001 arrived. Can I add a gift note next time?",
+    "label": "other",
+    "chat": "ch01",
+    "customer": "C001"
+   },
+   {
+    "text": "My ebook BK-1002 will not open. Email me at sam@example.com",
+    "label": "account",
+    "chat": "ch02",
+    "customer": "C001"
+   },
+   {
+    "text": "I sent a book to my friend [another person] ([another person]). Did it arrive?",
+    "label": "orders",
+    "chat": "ch03",
+    "customer": "C001"
+   }
+  ]
+ },
+ "information": {
+  "purposes": [
+   "answer customer questions",
+   "tell customers about their orders",
+   "process refunds",
+   "route messages to the right team",
+   "find and fix faults",
+   "improve the router"
+  ],
+  "categories": [
+   "address",
+   "chat text",
+   "customer id",
+   "email",
+   "name",
+   "order history",
+   "orders",
+   "refund amount",
+   "route"
+  ],
+  "recipients": [
+   "courier",
+   "hosting provider (processor)",
+   "model API provider (processor)",
+   "payment provider"
+  ],
+  "retention": [
+   "chats: 90 days",
+   "logs: 30 days",
+   "orders: 6 years",
+   "tuning set: until erased"
+  ],
+  "rights": [
+   "rectification",
+   "erasure",
+   "restriction",
+   "object",
+   "complain to us",
+   "complain to the ICO"
+  ],
+  "source": "from you, through our website and chat",
+  "automated_decisions": "none with legal or similar effect"
+ }
+}

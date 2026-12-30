@@ -1,0 +1,51 @@
+===== drift
+>>> from pantry import *
+>>> for m in MSGS:
+...     print(route(m))
+... 
+Intent: restock. Item: rice.
+price, eggs
+The user wants to add milk.
+===== why
+>>> reply = "Intent: restock. Item: rice."
+>>> intent, item = reply.split(" | ")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: not enough values to unpack (expected 2, got 1)
+===== zero
+>>> route(MSGS[0])
+'Intent: restock. Item: rice.'
+===== few
+>>> [route(m, EXAMPLES) for m in MSGS]
+['restock | rice', 'price | eggs', 'add | milk']
+===== tags
+>>> EXAMPLES.count("<example>")
+4
+===== relevant
+>>> route(MSGS[0], FILMS)
+'negative'
+>>> route(MSGS[0], EXAMPLES)
+'restock | rice'
+===== diverse
+>>> route(MSGS[1], SAME)
+'restock | eggs'
+>>> route(MSGS[1], EXAMPLES)
+'price | eggs'
+===== check
+>>> parse("price | eggs")
+('price', 'eggs')
+>>> parse("buy | eggs")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "ep05/pantry.py", line 93, in parse
+    raise ValueError(f"bad intent: {intent!r}")
+ValueError: bad intent: 'buy'
+===== cost
+>>> a = send(MSGS[0]).usage
+>>> b = send(MSGS[0], EXAMPLES).usage
+>>> a.input_tokens, b.input_tokens
+(29, 75)
+>>> round(46 * 100_000 * 1.80 / 1_000_000, 2)
+8.28
+===== whole.py
+restock rice

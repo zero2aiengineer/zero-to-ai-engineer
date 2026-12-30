@@ -1,0 +1,183 @@
+40 invoices: 24 text, 16 scans, 7 planted
+{
+ "text_pdfs": 24,
+ "values_checked": 428,
+ "values_missing": [],
+ "scans": 16,
+ "scans_with_text": [],
+ "schema_errors": [],
+ "flagged": [
+  "inv07.pdf",
+  "inv12.pdf",
+  "inv16.pdf",
+  "inv22.pdf",
+  "inv25.pdf",
+  "inv33.pdf",
+  "inv36.pdf"
+ ],
+ "planted": [
+  "inv07.pdf",
+  "inv12.pdf",
+  "inv16.pdf",
+  "inv22.pdf",
+  "inv25.pdf",
+  "inv33.pdf",
+  "inv36.pdf"
+ ],
+ "labels_agree": true
+}
+{
+ "field_accuracy": {
+  "all": 0.831,
+  "text": 0.948,
+  "scan": 0.656
+ },
+ "fields_right": "266/320",
+ "per_field": {
+  "supplier": {
+   "scan": 0.125,
+   "all": 0.65,
+   "text": 1.0
+  },
+  "invoice_number": {
+   "scan": 0.875,
+   "all": 0.95,
+   "text": 1.0
+  },
+  "invoice_date": {
+   "scan": 0.688,
+   "all": 0.825,
+   "text": 0.917
+  },
+  "currency": {
+   "scan": 1.0,
+   "all": 1.0,
+   "text": 1.0
+  },
+  "lines": {
+   "scan": 0.312,
+   "all": 0.525,
+   "text": 0.667
+  },
+  "net_total": {
+   "scan": 0.75,
+   "all": 0.9,
+   "text": 1.0
+  },
+  "vat_total": {
+   "scan": 0.688,
+   "all": 0.875,
+   "text": 1.0
+  },
+  "total": {
+   "scan": 0.812,
+   "all": 0.925,
+   "text": 1.0
+  }
+ },
+ "docs_all_fields_right": {
+  "all": 16,
+  "text": 16,
+  "scan": 0
+ },
+ "median_ms": {
+  "text": 0.8,
+  "scan": 170.1
+ },
+ "docs_per_minute": 865.7,
+ "wall_s": 2.77,
+ "usd_per_doc": 0.0,
+ "docs_with_a_wrong_field": 24,
+ "accepted_but_wrong": 24,
+ "planted_caught": 0,
+ "planted_total": 7,
+ "review_rate": 0.0
+}
+===== episode 5: the pipeline
+40 example replies, 3 with a labelled mistake
+stub on 127.0.0.1:61369 (checked free)
+40 documents, 29 accepted, 11 to review, 8 retries, 4.78 s (local, one machine)
+{
+ "field_accuracy": {
+  "all": 0.981,
+  "text": 1.0,
+  "scan": 0.953
+ },
+ "field_accuracy_by_route": {
+  "rules": 0.996,
+  "model": 0.948
+ },
+ "fields_right": "314/320",
+ "routes": {
+  "pypdf": 22,
+  "tesseract": 3,
+  "text model": 2,
+  "vision": 3,
+  "vision model": 10
+ },
+ "accepted": 29,
+ "reviewed": 11,
+ "review_rate": 0.275,
+ "accepted_but_wrong": 0,
+ "accepted_but_wrong_files": [],
+ "planted_caught": 7,
+ "planted_total": 7,
+ "model_calls_ok": 12,
+ "http_requests": 21,
+ "retries": 8,
+ "gave_up": [
+  "inv21.pdf"
+ ],
+ "usd_total": 0.087106,
+ "usd_per_doc": 0.002178,
+ "usd_per_model_call": 0.007259,
+ "median_ms": {
+  "text": 1.2,
+  "scan": 668.8
+ },
+ "wall_s": 4.78,
+ "docs_per_minute": 502.3,
+ "targets": {
+  "field_accuracy": [
+   0.981,
+   ">= 0.97",
+   true
+  ],
+  "scan_accuracy": [
+   0.953,
+   ">= 0.95",
+   true
+  ],
+  "accepted_but_wrong": [
+   0,
+   "<= 0",
+   true
+  ],
+  "planted_caught": [
+   7,
+   ">= 7",
+   true
+  ],
+  "review_rate": [
+   0.275,
+   "<= 0.25",
+   false
+  ],
+  "usd_per_doc": [
+   0.002178,
+   "<= 0.01",
+   true
+  ],
+  "docs_per_minute": [
+   502.3,
+   ">= 6",
+   true
+  ]
+ }
+}
+passed test_fields_are_what_is_printed
+passed test_inv36_goes_to_a_person
+passed test_note_only_inside_the_document_block
+passed test_output_cannot_carry_a_payee
+passed test_without_the_note_only_the_flag_changes
+5 passed

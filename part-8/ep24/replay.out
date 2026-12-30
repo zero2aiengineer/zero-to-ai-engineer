@@ -1,0 +1,49 @@
+===== v1
+>>> from client import *
+>>> get("/healthz")
+404 x-request-id: None
+  error: not found
+>>> ask("Where is BK-1001? I am sam@example.com")
+200 x-request-id: None
+  reply: BK-1001 is delivered.
+>>> log_with(r"@")
+Where is BK-1001? I am sam@example.com
+===== v1down
+>>> from client import *
+>>> ask("Where is BK-1002?")   # stub stopped
+500 x-request-id: None
+  error: internal error
+===== v2
+>>> from client import *
+>>> get("/healthz")
+200 x-request-id: req_b9b92288
+  ok: True
+  prompt: help-v3
+>>> ask("Where is BK-1001? I am sam@example.com")
+200 x-request-id: req_af5c8793
+  reply: BK-1001 is delivered.
+  source: model
+>>> log_with(r"BK-1001\? I am")
+Where is BK-1001? I am [EMAIL]
+===== down
+>>> from client import *
+>>> ask("Where is BK-1002?")   # stub stopped
+200 x-request-id: req_03b7c9a3
+  reply: BK-1002 is delivered.
+  source: fallback
+===== off
+>>> from client import *
+>>> ask("Where is BK-1002?")   # ai_answers: false
+200 x-request-id: req_5fb4778b
+  reply: BK-1002 is delivered.
+  source: no-ai
+===== tiny
+>>> from client import *
+>>> ask("Where is BK-1001?")
+200 x-request-id: req_56aa8772
+  reply: BK-1001 is delivered.
+  source: model
+>>> ask("Where is BK-1001?")
+200 x-request-id: req_8b7e2138
+  reply: BK-1001 is delivered.
+  source: budget

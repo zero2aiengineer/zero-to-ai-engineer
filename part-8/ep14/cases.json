@@ -1,0 +1,8 @@
+[
+ {"q": "Where is BK-1004?", "must": ["processing"]},
+ {"q": "Has BK-1003 shipped?", "must": ["dispatched"]},
+ {"q": "Is BK-1001 delivered?", "must": ["delivered"]},
+ {"q": "Where is BK-1007?", "must": ["preorder"]},
+ {"q": "Where is BK-1006?", "must": ["delivered"]},
+ {"q": "Where is BK-9999?", "must": ["don't know"]}
+]

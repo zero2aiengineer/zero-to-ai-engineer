@@ -1,0 +1,1 @@
+To check stock for several books, call catalogue_lookup once with no arguments: it lists every book.

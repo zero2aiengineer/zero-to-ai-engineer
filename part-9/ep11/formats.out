@@ -1,0 +1,12 @@
+float32  32 bits  max 3.40282e+38  eps 1.19e-07
+float16  16 bits  max 65504        eps 0.000977
+bfloat16 16 bits  max 3.38953e+38  eps 0.00781
+int8     8  bits  -128 to 127
+int4     4  bits  -8 to 7 (16 levels)
+params 22715526 linear weights 10766592 word embeddings 11720448 MB fp32 46.9
+bytes per million weights: fp32 4.0 MB, fp16/bf16 2.0 MB, int8 1.0 MB, int4 0.5 MB
+fp32  -0.07944531   row absmax 0.2534
+fp16  -0.0794677734375
+bf16  -0.07958984375
+int8  code -40 x scale 0.001996 = -0.079827
+int4  code -2 x scale 0.036207 = -0.072414

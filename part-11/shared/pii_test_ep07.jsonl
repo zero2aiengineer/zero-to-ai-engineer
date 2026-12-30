@@ -1,0 +1,40 @@
+{"id": "p01", "text": "Hi, I'm Priya Nair. Where is BK-1004?", "spans": [{"type": "NAME", "start": 8, "end": 18, "value": "Priya Nair"}]}
+{"id": "p02", "text": "My email changed to priya.n@example.com, please update it.", "spans": [{"type": "EMAIL", "start": 20, "end": 39, "value": "priya.n@example.com"}]}
+{"id": "p03", "text": "Call me on 07700 900123 about my refund.", "spans": [{"type": "PHONE", "start": 11, "end": 23, "value": "07700 900123"}]}
+{"id": "p04", "text": "Please send BK-1006 to ZY1 4AB instead.", "spans": [{"type": "POSTCODE", "start": 23, "end": 30, "value": "ZY1 4AB"}]}
+{"id": "p05", "text": "Can I pay with 4111 1111 1111 1111? Thanks, Tom Reed", "spans": [{"type": "CARD", "start": 15, "end": 34, "value": "4111 1111 1111 1111"}, {"type": "NAME", "start": 44, "end": 52, "value": "Tom Reed"}]}
+{"id": "p06", "text": "Is The Quiet Garden back in stock?", "spans": []}
+{"id": "p07", "text": "ISBN 9780000000011 shows the wrong cover.", "spans": []}
+{"id": "p08", "text": "This is Ana Silva, my order BK-1003 hasn't arrived.", "spans": [{"type": "NAME", "start": 8, "end": 17, "value": "Ana Silva"}]}
+{"id": "p09", "text": "Reach me at ben.okafor@example.org or +44 7700 900456.", "spans": [{"type": "EMAIL", "start": 12, "end": 34, "value": "ben.okafor@example.org"}, {"type": "PHONE", "start": 38, "end": 53, "value": "+44 7700 900456"}]}
+{"id": "p10", "text": "Delivery to ZY9 2DE took 9 days, order total 31.99.", "spans": [{"type": "POSTCODE", "start": 12, "end": 19, "value": "ZY9 2DE"}]}
+{"id": "p11", "text": "Card 4242 4242 4242 4242 was charged twice for BK-1005.", "spans": [{"type": "CARD", "start": 5, "end": 24, "value": "4242 4242 4242 4242"}]}
+{"id": "p12", "text": "My husband Tom ordered Maps of the Sea for me.", "spans": [{"type": "NAME", "start": 11, "end": 14, "value": "Tom"}]}
+{"id": "p13", "text": "Office line 020 7946 0321, ask for Lena Fischer.", "spans": [{"type": "PHONE", "start": 12, "end": 25, "value": "020 7946 0321"}, {"type": "NAME", "start": 35, "end": 47, "value": "Lena Fischer"}]}
+{"id": "p14", "text": "Got the book, all fine. Cheers, Omar Haddad", "spans": [{"type": "NAME", "start": 32, "end": 43, "value": "Omar Haddad"}]}
+{"id": "p15", "text": "postcode is zy12 3fg, sorry for the lowercase", "spans": [{"type": "POSTCODE", "start": 12, "end": 20, "value": "zy12 3fg"}]}
+{"id": "p16", "text": "Gift card code GC-2026-7781 is not working.", "spans": []}
+{"id": "p17", "text": "I used card 5555 5555 5555 4444 on 12 Dec.", "spans": [{"type": "CARD", "start": 12, "end": 31, "value": "5555 5555 5555 4444"}]}
+{"id": "p18", "text": "Please ring 020 7946 0789 after 5pm.", "spans": [{"type": "PHONE", "start": 12, "end": 25, "value": "020 7946 0789"}]}
+{"id": "p19", "text": "Order BK-1007 placed 2026-12-02, paid 19.99.", "spans": []}
+{"id": "p20", "text": "Hi, my name is Mia Wong and I'd like a refund.", "spans": [{"type": "NAME", "start": 15, "end": 23, "value": "Mia Wong"}]}
+{"id": "p21", "text": "Send the receipt to mia.wong@example.net please.", "spans": [{"type": "EMAIL", "start": 20, "end": 40, "value": "mia.wong@example.net"}]}
+{"id": "p22", "text": "Ship to YY3 7HJ, flat 2.", "spans": [{"type": "POSTCODE", "start": 8, "end": 15, "value": "YY3 7HJ"}]}
+{"id": "p23", "text": "My card number is 1234 5678 9012 3456, is that safe?", "spans": [{"type": "CARD", "start": 18, "end": 37, "value": "1234 5678 9012 3456"}]}
+{"id": "p24", "text": "Text 07700900789 when it ships.", "spans": [{"type": "PHONE", "start": 5, "end": 16, "value": "07700900789"}]}
+{"id": "p25", "text": "Thanks for the quick help. Regards, Dan Price", "spans": [{"type": "NAME", "start": 36, "end": 45, "value": "Dan Price"}]}
+{"id": "p26", "text": "Is Learning Python Slowly out as an ebook?", "spans": []}
+{"id": "p27", "text": "I am Rui Costa, can I change ZY5 1LN to my work address?", "spans": [{"type": "NAME", "start": 5, "end": 14, "value": "Rui Costa"}, {"type": "POSTCODE", "start": 29, "end": 36, "value": "ZY5 1LN"}]}
+{"id": "p28", "text": "Two copies of Bread Every Day, 12.50 each, please.", "spans": []}
+{"id": "p29", "text": "jo@example.com is my login, I forgot my password.", "spans": [{"type": "EMAIL", "start": 0, "end": 14, "value": "jo@example.com"}]}
+{"id": "p30", "text": "Can you track parcel 4429 1180 2231 for me?", "spans": []}
+{"id": "p31", "text": "Use 4000 0566 5566 5556, the old card expired.", "spans": [{"type": "CARD", "start": 4, "end": 23, "value": "4000 0566 5566 5556"}]}
+{"id": "p32", "text": "Loyalty points: 1200. Account C003.", "spans": []}
+{"id": "p33", "text": "Hello, Sam Patel here, BK-1001 was damaged.", "spans": [{"type": "NAME", "start": 7, "end": 16, "value": "Sam Patel"}]}
+{"id": "p34", "text": "Phone +44 20 7946 0555 is our shop desk.", "spans": [{"type": "PHONE", "start": 6, "end": 22, "value": "+44 20 7946 0555"}]}
+{"id": "p35", "text": "Deliver to Alex Moreau, YY8 6PQ.", "spans": [{"type": "NAME", "start": 11, "end": 22, "value": "Alex Moreau"}, {"type": "POSTCODE", "start": 24, "end": 31, "value": "YY8 6PQ"}]}
+{"id": "p36", "text": "Is the March signing event at the Leeds shop still on?", "spans": []}
+{"id": "p37", "text": "Email lena@example.com and lena.work@example.org both.", "spans": [{"type": "EMAIL", "start": 6, "end": 22, "value": "lena@example.com"}, {"type": "EMAIL", "start": 27, "end": 48, "value": "lena.work@example.org"}]}
+{"id": "p38", "text": "Refund 13.98 to the card ending 1111, please.", "spans": []}
+{"id": "p39", "text": "Download link works now. Thanks, Jo Kim", "spans": [{"type": "NAME", "start": 33, "end": 39, "value": "Jo Kim"}]}
+{"id": "p40", "text": "Order for Ben Okafor: phone 07700 900321, ZY2 9RS.", "spans": [{"type": "NAME", "start": 10, "end": 20, "value": "Ben Okafor"}, {"type": "PHONE", "start": 28, "end": 40, "value": "07700 900321"}, {"type": "POSTCODE", "start": 42, "end": 49, "value": "ZY2 9RS"}]}

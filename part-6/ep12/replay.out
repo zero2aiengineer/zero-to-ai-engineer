@@ -1,0 +1,84 @@
+===== hook
+>>> from grounded import *
+>>> q = "Do you sell audiobooks?"
+>>> top(q)
+0.412 preorders
+0.357 student-discount
+0.351 ebook-devices
+>>> ids = [i for i, s in search(q, 2)]
+>>> print(generate(bare(q, ids)))
+Yes. Audiobooks download on release day.
+===== trace
+>>> q2 = "How long do I have to return a paperback?"
+>>> ids2 = [i for i, s in search(q2, 2)]
+>>> print(generate(bare(q2, ids2)))
+You have 30 days to return it.
+===== tag
+>>> peek(bare(q2, ids2))
+<page id="returns-books">Returning physic...
+<page id="returns-ebooks">Ebook returns. ...
+
+Question: How long do I have to return a ...
+===== rules
+>>> peek(augment(q2, ids2))
+Answer only from the pages below.
+After each sentence, cite its page id in ...
+If the pages do not say, reply: I don't k...
+
+<page id="returns-books">Returning physic...
+<page id="returns-ebooks">Ebook returns. ...
+
+Question: How long do I have to return a ...
+===== cite
+>>> a2 = generate(augment(q2, ids2))
+>>> print(a2)
+Within 30 days of delivery [returns-books].
+===== parse
+>>> cites(a2)
+['returns-books']
+>>> text["returns-books"][:40]
+'Returning physical books. You can return'
+===== nofit
+>>> search(q2, 1)
+[('returns-books', 0.74)]
+>>> search(q, 1)
+[('preorders', 0.412)]
+>>> ids
+['preorders', 'student-discount']
+===== unknown
+>>> a = generate(augment(q, ids))
+>>> print(a)
+I don't know. These pages don't say.
+>>> cites(a)
+[]
+===== check
+>>> q4 = "Is shipping free?"
+>>> ids4 = [i for i, s in search(q4, 2)]
+>>> a4 = generate(augment(q4, ids4))
+>>> print(a4)
+Free over GBP 25 [delivery-cost].
+Express is free too [delivery-express].
+>>> check(a4, ids4)
+['delivery-express']
+>>> check(a2, ids2)
+[]
+>>> check(a, ids)
+[]
+>>> ids4
+['delivery-cost', 'delivery-international']
+===== api
+>>> r.content[0].text
+'You have 30 days from delivery.'
+===== pointer
+>>> c = r.content[0].citations[0]
+>>> c.type, c.document_index, c.document_title
+('char_location', 0, 'returns-books')
+>>> c.cited_text[:40]
+'You can return physical books within 30 '
+>>> s, e = c.start_char_index, c.end_char_index
+>>> text["returns-books"][s:e] == c.cited_text
+True
+===== whole.py
+How long do I have to return a paperback? -> Within 30 days of delivery [returns-books].
+Do you sell audiobooks? -> I don't know. These pages don't say.
+Is shipping free? -> Let me pass you to our support team.

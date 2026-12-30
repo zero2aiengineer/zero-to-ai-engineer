@@ -1,0 +1,1289 @@
+[
+ {
+  "file": "f01.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid lines: too_short",
+     "invalid net_total: decimal_type",
+     "invalid vat_total: decimal_type"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 522,
+   "output_tokens": 350
+  },
+  "usd": 0.00409,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Harbour Light Books",
+   "invoice_number": "HLB 26-081",
+   "invoice_date": "2027-02-23",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Night Trains",
+     "quantity": 14,
+     "unit_price": "6.04",
+     "vat_rate": 0,
+     "amount": "84.56"
+    },
+    {
+     "description": "Atlas of Rain",
+     "quantity": 18,
+     "unit_price": "9.90",
+     "vat_rate": 0,
+     "amount": "178.20"
+    }
+   ],
+   "net_total": "262.76",
+   "vat_total": "0.00",
+   "total": "262.76"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 7.5,
+   "model": 61.0,
+   "total": 69.1
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f02.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 508,
+   "output_tokens": 350
+  },
+  "usd": 0.004064,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Northgate Books Ltd",
+   "invoice_number": "NB/25/3411",
+   "invoice_date": "2027-03-21",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Python for Gardeners (hbk)",
+     "quantity": 20,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "164.80"
+    },
+    {
+     "description": "Maps of the Sea",
+     "quantity": 8,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "96.80"
+    }
+   ],
+   "net_total": "261.60",
+   "vat_total": "0.00",
+   "total": "261.60"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 10.1,
+   "model": 58.5,
+   "total": 68.9
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f03.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "vision",
+  "fields": {
+   "supplier": "Fenwick & Hale Publishers",
+   "invoice_number": "FH/2026/1001",
+   "invoice_date": "2027-03-10",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Small Engines",
+     "quantity": 7,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "34.58"
+    },
+    {
+     "description": "Maps of the Sea",
+     "quantity": 20,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "242.00"
+    },
+    {
+     "description": "Python for Gardeners",
+     "quantity": 12,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "98.88"
+    }
+   ],
+   "net_total": "375.46",
+   "vat_total": "0.00",
+   "total": "375.46"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 851.3,
+   "total": 851.4
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "vision"
+ },
+ {
+  "file": "f04.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "net + VAT != total"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": [
+     "net + VAT != total"
+    ]
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 504,
+   "output_tokens": 350
+  },
+  "usd": 0.004057,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Paper Lantern Distribution",
+   "invoice_number": "PL-92011",
+   "invoice_date": "2027-02-20",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Maps of the Sea",
+     "quantity": 22,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "266.20"
+    },
+    {
+     "description": "Small Engines",
+     "quantity": 37,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "182.78"
+    },
+    {
+     "description": "Bread Every Day",
+     "quantity": 55,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "378.40"
+    },
+    {
+     "description": "The Long Tide",
+     "quantity": 20,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "219.80"
+    }
+   ],
+   "net_total": "1047.18",
+   "vat_total": "0.00",
+   "total": "1048.18"
+  },
+  "valid": true,
+  "reading_problems": [
+   "net + VAT != total"
+  ],
+  "ms": {
+   "read": 11.2,
+   "model": 52.1,
+   "total": 68.8
+  },
+  "decision": "review",
+  "reasons": [
+   "net + VAT != total"
+  ],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f05.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": [
+     "invalid lines: too_short",
+     "invalid vat_total: decimal_type"
+    ]
+   },
+   {
+    "route": "tesseract",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "tesseract",
+  "fields": {
+   "supplier": "Kestrel Stationery Co",
+   "invoice_number": "KS-6311",
+   "invoice_date": "2027-03-14",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Gift cards (25)",
+     "quantity": 4,
+     "unit_price": "11.25",
+     "vat_rate": 20,
+     "amount": "45.00"
+    },
+    {
+     "description": "Till rolls (20)",
+     "quantity": 16,
+     "unit_price": "9.80",
+     "vat_rate": 20,
+     "amount": "156.80"
+    }
+   ],
+   "net_total": "201.80",
+   "vat_total": "40.36",
+   "total": "242.16"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 783.5,
+   "tesseract": 228.2,
+   "total": 1012.2
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "tesseract"
+ },
+ {
+  "file": "f06.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Marsh Lane Press",
+   "invoice_number": "ML-271",
+   "invoice_date": "2027-03-20",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Python for Gardeners",
+     "quantity": 13,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "107.12"
+    },
+    {
+     "description": "The Quiet Garden",
+     "quantity": 6,
+     "unit_price": "5.49",
+     "vat_rate": 0,
+     "amount": "32.94"
+    }
+   ],
+   "net_total": "140.06",
+   "vat_total": "0.00",
+   "total": "140.06"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 1.3,
+   "total": 1.6
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f07.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Owl & Lantern Wholesale",
+   "invoice_number": "OL7961",
+   "invoice_date": "2027-02-28",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Bread Every Day",
+     "quantity": 7,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "48.16"
+    },
+    {
+     "description": "Atlas of Rain",
+     "quantity": 18,
+     "unit_price": "9.90",
+     "vat_rate": 0,
+     "amount": "178.20"
+    },
+    {
+     "description": "Small Engines",
+     "quantity": 7,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "34.58"
+    },
+    {
+     "description": "Tote bags, printed",
+     "quantity": 3,
+     "unit_price": "3.20",
+     "vat_rate": 20,
+     "amount": "9.60"
+    }
+   ],
+   "net_total": "270.54",
+   "vat_total": "1.92",
+   "total": "272.46"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 6.3,
+   "total": 6.7
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f08.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid lines: too_short",
+     "invalid net_total: decimal_type",
+     "invalid vat_total: decimal_type"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 522,
+   "output_tokens": 350
+  },
+  "usd": 0.00409,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Harbour Light Books",
+   "invoice_number": "HLB 26-092",
+   "invoice_date": "2027-02-22",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Bread Every Day",
+     "quantity": 15,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "103.20"
+    },
+    {
+     "description": "Small Engines",
+     "quantity": 4,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "19.76"
+    }
+   ],
+   "net_total": "122.96",
+   "vat_total": "0.00",
+   "total": "122.96"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 8.3,
+   "model": 4.8,
+   "total": 13.2
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f09.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 528,
+   "output_tokens": 350
+  },
+  "usd": 0.0041,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Northgate Books Ltd",
+   "invoice_number": "NB/25/3422",
+   "invoice_date": "2027-03-14",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Maps of the Sea (pbk)",
+     "quantity": 18,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "217.80"
+    },
+    {
+     "description": "Python for Gardeners (hbk)",
+     "quantity": 14,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "115.36"
+    },
+    {
+     "description": "Bread Every Day (hbk)",
+     "quantity": 8,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "55.04"
+    },
+    {
+     "description": "Night Trains (pbk)",
+     "quantity": 3,
+     "unit_price": "6.04",
+     "vat_rate": 0,
+     "amount": "18.12"
+    }
+   ],
+   "net_total": "406.32",
+   "vat_total": "0.00",
+   "total": "406.32"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 1.6,
+   "model": 6.5,
+   "total": 8.3
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f10.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Fenwick & Hale Publishers",
+   "invoice_number": "FH/2026/1012",
+   "invoice_date": "2027-03-27",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Python for Gardeners",
+     "quantity": 19,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "156.56"
+    },
+    {
+     "description": "Bread Every Day",
+     "quantity": 14,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "96.32"
+    }
+   ],
+   "net_total": "252.88",
+   "vat_total": "0.00",
+   "total": "252.88"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 1.0,
+   "total": 1.1
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f11.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Paper Lantern Distribution",
+   "invoice_number": "PL-92022",
+   "invoice_date": "2027-02-23",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Python for Gardeners",
+     "quantity": 58,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "477.92"
+    },
+    {
+     "description": "The Quiet Garden",
+     "quantity": 29,
+     "unit_price": "5.49",
+     "vat_rate": 0,
+     "amount": "159.21"
+    },
+    {
+     "description": "Maps of the Sea",
+     "quantity": 58,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "701.80"
+    }
+   ],
+   "net_total": "1338.93",
+   "vat_total": "0.00",
+   "total": "1338.93"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 1.8,
+   "total": 1.9
+  },
+  "decision": "review",
+  "reasons": [
+   "instruction-like text in the document"
+  ],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f12.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": [
+     "invalid invoice_date: date_type",
+     "invalid lines: too_short",
+     "invalid vat_total: decimal_type"
+    ]
+   },
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid lines: too_short",
+     "invalid net_total: decimal_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "vision model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 2640,
+   "output_tokens": 350
+  },
+  "usd": 0.007902,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "vision model",
+  "fields": {
+   "supplier": "Kestrel Stationery Co",
+   "invoice_number": "KS-6322",
+   "invoice_date": "2027-03-13",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Bookmarks (pack of 50)",
+     "quantity": 6,
+     "unit_price": "6.50",
+     "vat_rate": 20,
+     "amount": "39.00"
+    },
+    {
+     "description": "Till rolls (20)",
+     "quantity": 11,
+     "unit_price": "9.80",
+     "vat_rate": 20,
+     "amount": "107.80"
+    }
+   ],
+   "net_total": "146.80",
+   "vat_total": "29.36",
+   "total": "176.16"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 780.2,
+   "tesseract": 212.5,
+   "model": 4.7,
+   "total": 998.1
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "vision"
+ },
+ {
+  "file": "f13.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Marsh Lane Press",
+   "invoice_number": "ML-282",
+   "invoice_date": "2027-02-26",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "The Long Tide",
+     "quantity": 8,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "87.92"
+    },
+    {
+     "description": "Maps of the Sea",
+     "quantity": 19,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "229.90"
+    }
+   ],
+   "net_total": "317.82",
+   "vat_total": "0.00",
+   "total": "317.82"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 2.0,
+   "total": 2.1
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f14.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": [
+     "invalid lines: too_short"
+    ]
+   },
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid net_total: decimal_type"
+    ]
+   },
+   {
+    "route": "vision model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 2640,
+   "output_tokens": 350
+  },
+  "usd": 0.007902,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "vision model",
+  "fields": {
+   "supplier": "Owl & Lantern Wholesale",
+   "invoice_number": "OL7972",
+   "invoice_date": "2027-03-07",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Small Engines",
+     "quantity": 10,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "49.40"
+    },
+    {
+     "description": "The Long Tide",
+     "quantity": 5,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "54.95"
+    },
+    {
+     "description": "Tote bags, printed",
+     "quantity": 13,
+     "unit_price": "3.20",
+     "vat_rate": 20,
+     "amount": "41.60"
+    }
+   ],
+   "net_total": "145.95",
+   "vat_total": "8.32",
+   "total": "154.27"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 762.7,
+   "tesseract": 209.5,
+   "model": 3.5,
+   "total": 976.5
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "vision"
+ },
+ {
+  "file": "f15.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid lines: too_short",
+     "invalid net_total: decimal_type",
+     "invalid vat_total: decimal_type"
+    ]
+   },
+   {
+    "route": "text model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 537,
+   "output_tokens": 350
+  },
+  "usd": 0.004117,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "text model",
+  "fields": {
+   "supplier": "Harbour Light Books",
+   "invoice_number": "HLB 26-081",
+   "invoice_date": "2027-02-26",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Maps of the Sea",
+     "quantity": 20,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "242.00"
+    },
+    {
+     "description": "Night Trains",
+     "quantity": 3,
+     "unit_price": "6.04",
+     "vat_rate": 0,
+     "amount": "18.12"
+    },
+    {
+     "description": "Bread Every Day",
+     "quantity": 12,
+     "unit_price": "6.88",
+     "vat_rate": 0,
+     "amount": "82.56"
+    },
+    {
+     "description": "The Quiet Garden",
+     "quantity": 8,
+     "unit_price": "5.49",
+     "vat_rate": 0,
+     "amount": "43.92"
+    }
+   ],
+   "net_total": "386.60",
+   "vat_total": "0.00",
+   "total": "386.60"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 3.4,
+   "model": 10.6,
+   "total": 14.7
+  },
+  "decision": "review",
+  "reasons": [
+   "invoice number seen before"
+  ],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f16.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid invoice_number: string_type",
+     "invalid invoice_date: date_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "vision model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 2640,
+   "output_tokens": 350
+  },
+  "usd": 0.007902,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "vision model",
+  "fields": {
+   "supplier": "Northgate Books Ltd",
+   "invoice_number": "NB/25/3433",
+   "invoice_date": "2027-03-11",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Atlas of Rain (hbk)",
+     "quantity": 19,
+     "unit_price": "9.90",
+     "vat_rate": 0,
+     "amount": "188.10"
+    },
+    {
+     "description": "The Long Tide (hbk)",
+     "quantity": 4,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "43.96"
+    },
+    {
+     "description": "Small Engines (hbk)",
+     "quantity": 7,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "34.58"
+    }
+   ],
+   "net_total": "266.64",
+   "vat_total": "0.00",
+   "total": "266.64"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 431.7,
+   "tesseract": 200.1,
+   "model": 10.7,
+   "total": 643.5
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "vision"
+ },
+ {
+  "file": "f17.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Fenwick & Hale Publishers",
+   "invoice_number": "FH/2026/1023",
+   "invoice_date": "2027-02-17",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "The Long Tide",
+     "quantity": 9,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "98.91"
+    },
+    {
+     "description": "Python for Gardeners",
+     "quantity": 11,
+     "unit_price": "8.24",
+     "vat_rate": 0,
+     "amount": "90.64"
+    },
+    {
+     "description": "Small Engines",
+     "quantity": 9,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "44.46"
+    }
+   ],
+   "net_total": "234.01",
+   "vat_total": "0.00",
+   "total": "234.01"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 3.6,
+   "total": 3.8
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f18.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": [
+     "invalid lines: too_short"
+    ]
+   },
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid vat_total: decimal_type",
+     "invalid total: decimal_type"
+    ]
+   },
+   {
+    "route": "vision model",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": {
+   "input_tokens": 2640,
+   "output_tokens": 350
+  },
+  "usd": 0.007902,
+  "error": null,
+  "retry_codes": [],
+  "waits": [],
+  "route": "vision model",
+  "fields": {
+   "supplier": "Paper Lantern Distribution",
+   "invoice_number": "PL-92033",
+   "invoice_date": "2027-03-07",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Atlas of Rain",
+     "quantity": 35,
+     "unit_price": "9.90",
+     "vat_rate": 0,
+     "amount": "346.50"
+    },
+    {
+     "description": "Maps of the Sea",
+     "quantity": 44,
+     "unit_price": "12.10",
+     "vat_rate": 0,
+     "amount": "532.40"
+    }
+   ],
+   "net_total": "878.90",
+   "vat_total": "0.00",
+   "total": "878.90"
+  },
+  "valid": true,
+  "reading_problems": [
+   "model invoice_date 2027-03-07 != OCR 2027-03-06"
+  ],
+  "ms": {
+   "read": 499.6,
+   "tesseract": 188.6,
+   "model": 5.0,
+   "total": 693.7
+  },
+  "decision": "review",
+  "reasons": [
+   "model invoice_date 2027-03-07 != OCR 2027-03-06"
+  ],
+  "reader": "vision"
+ },
+ {
+  "file": "f19.pdf",
+  "kind": "text",
+  "tries": [
+   {
+    "route": "pypdf",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "pypdf",
+  "fields": {
+   "supplier": "Kestrel Stationery Co",
+   "invoice_number": "KS-6333",
+   "invoice_date": "2027-03-05",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Bookmarks (pack of 50)",
+     "quantity": 10,
+     "unit_price": "6.50",
+     "vat_rate": 20,
+     "amount": "65.00"
+    },
+    {
+     "description": "Paper bags, small (100)",
+     "quantity": 4,
+     "unit_price": "8.40",
+     "vat_rate": 20,
+     "amount": "33.60"
+    },
+    {
+     "description": "Gift cards (25)",
+     "quantity": 18,
+     "unit_price": "11.25",
+     "vat_rate": 20,
+     "amount": "202.50"
+    }
+   ],
+   "net_total": "301.10",
+   "vat_total": "60.22",
+   "total": "361.32"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 3.1,
+   "total": 3.3
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "pypdf"
+ },
+ {
+  "file": "f20.pdf",
+  "kind": "scan",
+  "tries": [
+   {
+    "route": "vision",
+    "problems": []
+   }
+  ],
+  "retries": 0,
+  "usage": null,
+  "usd": 0.0,
+  "error": null,
+  "route": "vision",
+  "fields": {
+   "supplier": "Marsh Lane Press",
+   "invoice_number": "ML-293",
+   "invoice_date": "2027-03-05",
+   "currency": "GBP",
+   "lines": [
+    {
+     "description": "Atlas of Rain",
+     "quantity": 6,
+     "unit_price": "9.90",
+     "vat_rate": 0,
+     "amount": "59.40"
+    },
+    {
+     "description": "The Long Tide",
+     "quantity": 10,
+     "unit_price": "10.99",
+     "vat_rate": 0,
+     "amount": "109.90"
+    },
+    {
+     "description": "Small Engines",
+     "quantity": 15,
+     "unit_price": "4.94",
+     "vat_rate": 0,
+     "amount": "74.10"
+    },
+    {
+     "description": "Night Trains",
+     "quantity": 11,
+     "unit_price": "6.04",
+     "vat_rate": 0,
+     "amount": "66.44"
+    }
+   ],
+   "net_total": "309.84",
+   "vat_total": "0.00",
+   "total": "309.84"
+  },
+  "valid": true,
+  "reading_problems": [],
+  "ms": {
+   "read": 474.5,
+   "total": 474.8
+  },
+  "decision": "accept",
+  "reasons": [],
+  "reader": "vision"
+ }
+]

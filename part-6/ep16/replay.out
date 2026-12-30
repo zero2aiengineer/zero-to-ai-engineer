@@ -1,0 +1,86 @@
+===== hook
+>>> from rag import *
+>>> q = "How long does delivery to Spain take?"
+>>> answer(q)
+'Delivery takes 3-5 working days.'
+===== fp1
+>>> q = "Do you deliver on Sundays?"
+>>> show(embed(q))
+delivery-uk 0.46
+delivery-express 0.406
+>>> [p for p in ids if "sunday" in PAGES[p].lower()]
+[]
+>>> answer(q)
+'Yes, we deliver at weekends.'
+===== floor
+>>> embed("Do you deliver on Sundays?", k=1)
+[('delivery-uk', 0.46)]
+>>> embed("Who pays import tax?", k=1)
+[('delivery-international', 0.364)]
+===== fp2
+>>> q = "How long does delivery to Spain take?"
+>>> show(bm25(q, k=3))
+student-discount 3.01
+contact 2.99
+returns-books 2.69
+>>> gold = "delivery-international"
+>>> rank_of(gold, bm25(q, k=20))
+4
+===== fp3
+>>> hits = embed(q, k=3)
+>>> show(hits)
+delivery-uk 0.599
+delivery-international 0.588
+delivery-express 0.439
+>>> [words(p) for p, _ in hits]
+[37, 31, 36]
+>>> fit(hits)
+['delivery-uk']
+===== fp4
+>>> q = ("How many days do I have "
+...      "to return a paperback?")
+>>> fit(embed(q, k=3))
+['returns-books', 'returns-books-2025']
+>>> answer(q)
+'You have 14 days to return a paperback.'
+===== fp5
+>>> q = "List the delivery prices as a table."
+>>> fit(embed(q, k=3))
+['delivery-cost', 'delivery-international']
+>>> r = answer(q)
+>>> print(r)
+UK: GBP 3.99, free over GBP 25.
+International: from GBP 9.99.
+>>> is_table(r)
+False
+===== fp6
+>>> q = "How do I return something?"
+>>> fit(embed(q, k=3))
+['returns-books', 'returns-books-2025']
+>>> answer(q)
+'You can return items within 30 days.'
+===== fp7
+>>> q = "What are the key points about gift cards?"
+>>> fit(embed(q, k=3))
+['gift-cards', 'student-discount']
+>>> r = answer(q)
+>>> print(r)
+Gift cards come in GBP 10, 25 and 50.
+They are valid for 24 months.
+>>> "delivery" in r, "cash" in r
+(False, False)
+===== split
+>>> qs = [
+...     "How long are gift cards valid?",
+...     "Can I pay for delivery with a gift card?",
+...     "Can I swap my gift card for money?"]
+>>> for q in qs:
+...     print(embed(q, k=1))
+[('gift-cards', 0.698)]
+[('gift-cards', 0.549)]
+[('gift-cards', 0.506)]
+===== whole.py
+FP1 missing content
+FP3 not in context
+FP4-7: read the reply
+ok

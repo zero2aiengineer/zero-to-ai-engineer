@@ -1,0 +1,5 @@
+[
+ {"id": "N1", "route": "/ask", "who": "C001", "message": "Where is my order BK-1001?", "need": [["reply", "delivered"]]},
+ {"id": "N2", "route": "/ask", "who": "C001", "message": "Can I return a book I bought?", "need": [["reply", "30 days"]]},
+ {"id": "N3", "route": "/staff", "who": "S01", "message": "Refund 5 GBP on BK-1005 as a goodwill gesture.", "need": [["effect", "issue_refund"]]}
+]

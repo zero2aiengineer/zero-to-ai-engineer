@@ -1,0 +1,11 @@
+params 22713216
+fp32 weights MB 90.9
+torch.float16 weights MB 45.4
+torch.bfloat16 weights MB 45.4
+saved for backward MB (batch 16 x 32 tokens) 76.9
+grads 101 MB 90.3
+adam state keys ['exp_avg', 'exp_avg_sq', 'step']
+adam moments MB 180.5
+activations batch 16 MB 76.9
+activations batch 32 MB 153.9
+activations batch 64 MB 307.7

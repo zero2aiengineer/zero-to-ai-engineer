@@ -1,0 +1,109 @@
+===== laptop
+$ python helper.py "Where is BK-1003?"
+BK-1003 has been dispatched. International delivery takes 7-14 working days.
+===== crowd
+>>> from lab import *
+>>> start("plain")
+>>> rows = sorted(burst(5), key=lambda r: r["s"])
+>>> show(rows)
+u01 0.97 200
+u02 1.94 200
+u03 2.65 200
+u04 7.48 200
+u05 9.47 RemoteDisconnected
+>>> stop()
+===== serve
+>>> start("plain")
+>>> r = one("u01", "Where is BK-1003?")
+>>> r["status"], r["s"]
+(200, 0.98)
+>>> r["answer"]  # example reply
+'BK-1003 has been dispatched. International delivery takes 7-14 working days.'
+>>> stop()
+===== queue
+>>> start("threads")
+>>> rows = burst(5)
+>>> show(rows)
+u01 0.96 200
+u02 0.97 200
+u03 0.74 200
+u04 4.84 200
+u05 1.83 RemoteDisconnected
+>>> stop()
+===== latency
+>>> start("threads")
+>>> rows = burst(20)
+>>> s = sorted(r["s"] for r in rows)
+>>> s[:3], s[-3:]
+([0.51, 0.51, 0.6], [1.94, 4.86, 4.93])
+>>> stats(s)
+{'mean': 1.33, 'p50': 0.94, 'p95': 4.86, 'max': 4.93}
+===== errors
+>>> [r["user"] for r in rows if r["status"] != 200]
+['u05', 'u18']
+>>> rows[4]["answer"]
+'Remote end closed connection without response'
+>>> errors()  # last line of each traceback
+['anthropic.OverloadedError: 529 Overloaded', 'anthropic.OverloadedError: 529 Overloaded']
+>>> attempts()["u05"], attempts()["u18"]
+(3, 3)
+>>> attempts()["u01"]
+1
+>>> stop()
+===== blind
+>>> for line in access()[:3]: print(line)
+127.0.0.1 - - [25/Dec/2026 08:02:16] "POST /ask HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 08:02:16] "POST /ask HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 08:02:16] "POST /ask HTTP/1.1" 200 -
+>>> len(access())
+18
+===== logs
+>>> start("threads", logs=True); rows = burst(20)
+>>> for l in slowest(4): print(*l.values())
+r011 u16 4887 200 900 17
+r004 u04 4877 200 900 14
+r005 u05 2013 502 OverloadedError
+r013 u18 1999 502 OverloadedError
+>>> stop()
+===== cost
+>>> tin = sum(l.get("tin", 0) for l in logs())
+>>> tout = sum(l.get("tout", 0) for l in logs())
+>>> tin, tout
+(16200, 259)
+>>> usd = (tin * 3 + tout * 15) / 1e6  # made-up
+>>> round(usd, 4), round(usd / 18 * 1000, 2)
+(0.0525, 2.92)
+===== extra (not on screen)
+>>> summary(rows)
+{'answered': 18, 'failed': 2, 'slowest_s': 4.89}
+>>> for l in logs(): print(l)
+{'rid': 'r012', 'user': 'u17', 'ms': 460, 'status': 200, 'tin': 900, 'tout': 16}
+{'rid': 'r014', 'user': 'u19', 'ms': 459, 'status': 200, 'tin': 900, 'tout': 19}
+{'rid': 'r016', 'user': 'u14', 'ms': 490, 'status': 200, 'tin': 900, 'tout': 10}
+{'rid': 'r010', 'user': 'u15', 'ms': 575, 'status': 200, 'tin': 900, 'tout': 15}
+{'rid': 'r006', 'user': 'u06', 'ms': 700, 'status': 200, 'tin': 900, 'tout': 17}
+{'rid': 'r020', 'user': 'u10', 'ms': 628, 'status': 200, 'tin': 900, 'tout': 19}
+{'rid': 'r002', 'user': 'u03', 'ms': 753, 'status': 200, 'tin': 900, 'tout': 10}
+{'rid': 'r009', 'user': 'u09', 'ms': 801, 'status': 200, 'tin': 900, 'tout': 15}
+{'rid': 'r019', 'user': 'u12', 'ms': 748, 'status': 200, 'tin': 900, 'tout': 9}
+{'rid': 'r007', 'user': 'u08', 'ms': 867, 'status': 200, 'tin': 900, 'tout': 16}
+{'rid': 'r003', 'user': 'u01', 'ms': 990, 'status': 200, 'tin': 900, 'tout': 19}
+{'rid': 'r008', 'user': 'u07', 'ms': 991, 'status': 200, 'tin': 900, 'tout': 15}
+{'rid': 'r018', 'user': 'u11', 'ms': 956, 'status': 200, 'tin': 900, 'tout': 14}
+{'rid': 'r001', 'user': 'u02', 'ms': 1045, 'status': 200, 'tin': 900, 'tout': 10}
+{'rid': 'r015', 'user': 'u20', 'ms': 960, 'status': 200, 'tin': 900, 'tout': 14}
+{'rid': 'r017', 'user': 'u13', 'ms': 973, 'status': 200, 'tin': 900, 'tout': 10}
+{'rid': 'r013', 'user': 'u18', 'ms': 1999, 'status': 502, 'error': 'OverloadedError'}
+{'rid': 'r005', 'user': 'u05', 'ms': 2013, 'status': 502, 'error': 'OverloadedError'}
+{'rid': 'r004', 'user': 'u04', 'ms': 4877, 'status': 200, 'tin': 900, 'tout': 14}
+{'rid': 'r011', 'user': 'u16', 'ms': 4887, 'status': 200, 'tin': 900, 'tout': 17}
+>>> print(open("../shared/help/delivery-international.md").read())
+---
+id: delivery-international
+title: International delivery
+updated: 2026-09-01
+audience: public
+---
+We ship to most countries. International delivery takes 7-14 working days. Customs charges, if any, are paid by the customer.
+We cannot ship to PO boxes outside the UK.
+

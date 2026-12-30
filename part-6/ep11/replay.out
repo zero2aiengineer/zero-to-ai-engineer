@@ -1,0 +1,86 @@
+===== lost
+>>> from find import terms, parts, bm25, embed, rank_of
+>>> from context import PROMPT, context, contextualise
+>>> from bot import ask
+>>> len(parts)
+17
+>>> q = "How long does standard UK delivery take?"
+>>> bm25(q, parts)
+[('terms#5', 4.35), ('terms#8', 3.16)]
+>>> rank_of(6, bm25(q, parts, k=17))
+5
+===== reply
+>>> ask(q, bm25(q, parts))
+'The terms do not say how long it takes.'
+===== why
+>>> parts[5][-27:]
+' Standard UK delivery takes'
+>>> parts[6][:33]
+'3 to 5 working days from dispatch'
+===== prompt
+>>> p = PROMPT.format(doc=terms, chunk=parts[6])
+>>> len(p.split())
+1088
+===== context
+>>> context(terms, parts[6])
+"From Bookshop Helper's Terms of sale, section 6, Delivery: standard UK delivery times and the free-delivery threshold, UK delivery costs, express next-day delivery, international delivery times and customs charges."
+>>> from textwrap import fill
+>>> print(fill(context(terms, parts[6]), 44))
+From Bookshop Helper's Terms of sale,
+section 6, Delivery: standard UK delivery
+times and the free-delivery threshold, UK
+delivery costs, express next-day delivery,
+international delivery times and customs
+charges.
+===== prepend
+>>> ctxd = contextualise(terms, parts)
+>>> len(ctxd)
+17
+>>> ctxd[6].endswith(parts[6])
+True
+===== bm25
+>>> bm25(q, ctxd)
+[('terms#6', 4.48), ('terms#5', 3.58)]
+>>> rank_of(6, bm25(q, ctxd, k=17))
+1
+>>> ask(q, bm25(q, ctxd))
+'3 to 5 working days from dispatch.'
+===== embed
+>>> q2 = "What if you spell my name wrong?"
+>>> embed(q2, parts)
+[('terms#9', 0.249), ('terms#1', 0.165)]
+>>> rank_of(10, embed(q2, parts, k=17))
+3
+>>> embed(q2, ctxd)
+[('terms#10', 0.179), ('terms#9', 0.176)]
+>>> ask(q2, embed(q2, ctxd))
+'We print a new copy free of charge.'
+===== measure
+>>> import json
+>>> tests = json.load(open("questions.json"))
+>>> len(tests)
+12
+>>> def top1(search, chunks):
+...     hits = 0
+...     for q, g in tests:
+...         top = search(q, chunks, k=1)[0][0]
+...         hits += top == f"terms#{g}"
+...     return hits
+... 
+>>> top1(bm25, parts), top1(bm25, ctxd)
+(9, 10)
+>>> top1(embed, parts), top1(embed, ctxd)
+(9, 12)
+===== cost
+>>> prompts = [PROMPT.format(doc=terms, chunk=c)
+...            for c in parts]
+... 
+>>> sum(len(p.split()) for p in prompts)
+18455
+>>> len(terms.split())
+979
+>>> len(terms.split()) * len(parts)
+16643
+===== whole.py
+[('terms#6', 4.48), ('terms#5', 3.58)]
+3 to 5 working days from dispatch.

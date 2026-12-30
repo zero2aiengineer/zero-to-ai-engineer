@@ -1,0 +1,1 @@
+{"texts": 180, "one_ms_median": 2.71, "one_ms_p95": 3.1, "batch32_ms_per_msg_median": 0.43, "threads": 4, "torch": "2.16.0", "one_per_s": 369, "batch_per_s": 2326}

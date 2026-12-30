@@ -1,0 +1,84 @@
+=== exact
+>>> gold = "returns"
+>>> topics["c02"] == gold
+False
+>>> topics["c02"]
+'Returns\n'
+>>> topics["c02"].strip().lower() == gold
+True
+=== regex
+>>> bool(re.search(P, "3-5 working days"))
+True
+>>> bool(re.search(P, "3 to 5 working days"))
+True
+>>> bool(re.search(P, "3-15 working days"))
+False
+>>> "3-5 working days" in "3 to 5 working days"
+False
+=== mustnot
+>>> [k for k in replies
+...  if re.search(BAN, replies[k])]
+['c10']
+>>> replies["c10"]
+'Your order 55120 was dispatched yesterday and will arrive tomorrow.'
+=== parse
+>>> form = json.loads(x["x1"])
+>>> form["subtotal_gbp"]
+14.28
+>>> json.loads(x["x2"])
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+=== errors
+>>> form1 = json.loads(x["x1"])
+>>> form3 = json.loads(x["x3"])
+>>> v = Draft202012Validator(SCHEMA)
+>>> v.is_valid(form1)
+True
+>>> for e in v.iter_errors(form3):
+...     print(e.message)
+... 
+'subtotal_gbp' is a required property
+'two' is not of type 'integer'
+=== floats
+>>> 0.1 + 0.1 + 0.1 == 0.3
+False
+>>> items_sum(form1)
+14.280000000000001
+>>> items_sum(form1) == form1["subtotal_gbp"]
+False
+>>> math.isclose(items_sum(form1), 14.28,
+...              abs_tol=0.005)
+True
+=== tol
+>>> form4 = json.loads(x["x4"])
+>>> s = items_sum(form4)
+>>> t4 = form4["subtotal_gbp"]
+>>> t4
+14.29
+>>> math.isclose(s, t4, abs_tol=0.005)
+False
+>>> math.isclose(s, t4, rel_tol=0.05)
+True
+=== length
+>>> len(long_c07.split())
+143
+>>> short(long_c07)
+False
+>>> short(replies["c07"])
+True
+>>> len(replies["c07"].split())
+22
+=== hook
+>>> "two" * 5.49
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+TypeError: can't multiply sequence by non-int of type 'float'

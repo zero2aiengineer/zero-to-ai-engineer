@@ -1,0 +1,56 @@
+===== rush
+>>> from helper import *
+>>> srv = serve()
+# Bookshop Helper on 127.0.0.1:8860
+>>> from collections import Counter
+>>> rs = rush("/ask/naive", 12)
+>>> Counter(r.status_code for r in rs)
+Counter({500: 7, 200: 5})
+>>> next(r.json() for r in rs if r.status_code != 200)
+{'error': 'Sorry, something went wrong.'}
+===== burst
+>>> from client import *
+>>> codes = burst(12)
+>>> Counter(codes)
+Counter({429: 7, 200: 5})
+===== retry
+>>> try:
+...     ask()
+... except anthropic.RateLimitError as e:
+...     err = e
+>>> err.status_code
+429
+>>> err.body["error"]["type"]
+'rate_limit_error'
+>>> ra = err.response.headers["retry-after"]
+>>> ra
+'1'
+>>> time.sleep(int(ra))
+>>> ask()
+'BK-1004 is processing.'
+===== smooth
+>>> b = Bucket(rate=0.9, size=4)
+>>> t0 = time.monotonic()
+>>> codes = []
+>>> for i in range(12):
+...     b.take()
+...     codes.append(status())
+>>> Counter(codes)
+Counter({200: 12})
+>>> round(time.monotonic() - t0, 1)
+9.1
+===== workers
+>>> rs = rush("/ask", 16)
+>>> w = waited(rs)
+>>> w
+[0.0, 0.0, 0.2, 0.2, 1.1, 2.2, 3.3, 4.4, 5.5, 6.6]
+>>> w[len(w) // 2], w[-1]
+(2.2, 6.6)
+===== full
+>>> Counter(r.status_code for r in rs)
+Counter({200: 10, 503: 6})
+>>> busy = [r for r in rs if r.status_code == 503]
+>>> busy[0].json()
+{'error': 'Busy. Try again in 5 s.'}
+>>> busy[0].headers["retry-after"]
+'5'

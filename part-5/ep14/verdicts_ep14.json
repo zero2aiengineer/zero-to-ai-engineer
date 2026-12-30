@@ -1,0 +1,6 @@
+{
+  "_note": "Example verdicts, hand-written for teaching: what an imagined pairwise judge might answer to 'Which reply helps the customer more? Answer A, B or tie.' A = the reply shown first. Cases c01..c10 in order. Not output from a real model.",
+  "old_first": "ABBAAABABA",
+  "new_first": "AAAAABAAAA",
+  "padded_c09": {"padded_first": "A", "padded_second": "B"}
+}

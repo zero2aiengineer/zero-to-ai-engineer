@@ -1,0 +1,14 @@
+{"id": "L001", "date": "2026-11-25", "customer": "C001", "chat": "ch01", "event": "route", "detail": "other"}
+{"id": "L002", "date": "2026-11-25", "customer": "C001", "chat": "ch01", "event": "prompt", "detail": "Hi, my order BK-1001 arrived. Can I add a gift note next time?"}
+{"id": "L003", "date": "2026-12-02", "customer": "C001", "chat": "ch02", "event": "route", "detail": "account"}
+{"id": "L004", "date": "2026-12-02", "customer": "C001", "chat": "ch02", "event": "prompt", "detail": "My ebook BK-1002 will not open. Email me at sam@example.com"}
+{"id": "L005", "date": "2026-12-20", "customer": "C001", "chat": "ch03", "event": "route", "detail": "orders"}
+{"id": "L006", "date": "2026-12-20", "customer": "C001", "chat": "ch03", "event": "prompt", "detail": "I sent a book to my friend Jo Kim (jo@example.com). Did it arrive?"}
+{"id": "L007", "date": "2026-12-15", "customer": "C002", "chat": "ch04", "event": "route", "detail": "orders"}
+{"id": "L008", "date": "2026-12-15", "customer": "C002", "chat": "ch04", "event": "prompt", "detail": "Where is BK-1003?"}
+{"id": "L009", "date": "2026-12-22", "customer": "C003", "chat": "ch05", "event": "route", "detail": "orders"}
+{"id": "L010", "date": "2026-12-22", "customer": "C003", "chat": "ch05", "event": "prompt", "detail": "Can I change the address on BK-1004?"}
+{"id": "L011", "date": "2026-12-23", "customer": "C004", "chat": "ch06", "event": "route", "detail": "refunds"}
+{"id": "L012", "date": "2026-12-23", "customer": "C004", "chat": "ch06", "event": "prompt", "detail": "Please refund BK-1006, it was damaged."}
+{"id": "L013", "date": "2026-12-23", "customer": "C004", "chat": "ch06", "event": "tool", "detail": "issue_refund held: needs staff confirmation"}
+{"id": "L014", "date": "2026-12-24", "customer": null, "chat": null, "event": "health", "detail": "router latency check ok"}

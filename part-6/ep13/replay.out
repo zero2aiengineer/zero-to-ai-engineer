@@ -1,0 +1,68 @@
+===== scrape
+>>> text = soup.get_text("\n", strip=True)
+>>> lines = text.splitlines()
+>>> len(lines)
+20
+>>> lines[4:8]
+['UK delivery', 'Delivery charges', 'Returns', 'Refunds']
+>>> lines[10]
+'Track your order'
+===== pdf-mess
+>>> plain = page.extract_text()
+>>> lines = plain.splitlines()
+>>> lines[4:8]
+['Zone', 'UK', 'Europe', 'Rest of world']
+>>> lines[8:12]
+['Standard', 'GBP 3.99', 'GBP 9.99', 'GBP 14.99']
+===== steal
+>>> q = "How much is UK delivery?"
+>>> docs["track-order"] = text
+>>> search(docs, q)
+['track-order', 'delivery-cost', 'delivery-express']
+===== soup
+>>> main = soup.find("main")
+>>> print(main.get_text("\n", strip=True))
+Track your order
+We email a link to track it when it ships.
+The first update can take 24 hours.
+No change for 5 working days? Contact us.
+===== strip
+>>> len(clean_html(html).splitlines())
+4
+===== clean-check
+>>> q = "How much is UK delivery?"
+>>> docs["track-order"] = clean_html(html)
+>>> search(docs, q)
+['delivery-cost', 'delivery-express', 'delivery-uk']
+===== pypdf
+>>> len(reader.pages)
+1
+>>> lines = plain.splitlines()
+>>> lines[-1]
+'Updated 1 September 2026 Page 1 of 1'
+===== layout
+>>> lt = pdf_text(page)
+>>> print(*lt.splitlines()[4:8], sep="\n")
+Zone               Standard         Days       Express
+UK                 GBP 3.99         3-5        GBP 5.99
+Europe             GBP 9.99         7-10       not available
+Rest of world      GBP 14.99        10-14      not available
+===== rows
+>>> rows = table_rows(pdf_text(page))
+>>> rows[2]
+['Europe', 'GBP 9.99', '7-10', 'not available']
+===== row-text
+>>> t = row_texts(rows)
+>>> print(t[1])
+Zone: Europe
+Standard: GBP 9.99
+Days: 7-10
+Express: not available
+===== table-check
+>>> q = "How long does delivery to Europe take?"
+>>> search(docs | {"pdf": plain}, q)
+['contact', 'student-discount', 'returns-books']
+>>> t = row_texts(table_rows(pdf_text(page)))
+>>> rows = dict(uk=t[0], eu=t[1], world=t[2])
+>>> search(docs | rows, q)
+['eu', 'contact', 'student-discount']

@@ -1,0 +1,8 @@
+question: How much is postage in the UK?
+delivery-cost     -3.01
+delivery-express  -3.53
+delivery-uk       -7.20
+lowest refunds -11.34 mean -9.99
+T=1  cost 0.616  express 0.369  uk 0.009  rest 0.006
+T=2  cost 0.445  express 0.344  uk 0.055  rest 0.156
+T=4  cost 0.217  express 0.191  uk 0.076  rest 0.517

@@ -1,0 +1,76 @@
+$ python errbars.py
+pass rate 85.0%, n=400
+95% CI 81.5% to 88.5%
+report: 85.0% ± 3.5 points
+$ python simulate.py
+[0.84 0.86 0.92 0.88 0.84]
+[0.74 0.94]
+## wobble
+>>> import numpy as np
+>>> rng = np.random.default_rng(16)
+>>> rng.binomial(50, 0.85, size=5) / 50
+array([0.84, 0.86, 0.92, 0.88, 0.84])
+
+## spread
+>>> sets = rng.binomial(50, 0.85, 10_000) / 50
+>>> np.percentile(sets, [2.5, 97.5])
+array([0.74, 0.94])
+
+## pass-rate
+>>> n = len(scores)
+>>> p = sum(scores) / n
+>>> scores[:12]
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1]
+>>> n, sum(scores), p
+(400, 340, 0.85)
+
+## std-error
+>>> import math, numpy as np
+>>> se = math.sqrt(p * (1 - p) / n)
+>>> round(se, 4)
+0.0179
+>>> sd = float(np.std(scores, ddof=1))
+>>> round(sd / math.sqrt(n), 4)
+0.0179
+
+## margin
+>>> from statistics import NormalDist
+>>> round(NormalDist().inv_cdf(0.975), 2)
+1.96
+>>> m = 1.96 * se
+>>> round(m, 3)
+0.035
+
+## interval
+>>> lo, hi = ci(0.85, 400)
+>>> round(lo, 3), round(hi, 3)
+(0.815, 0.885)
+
+## fifty
+>>> lo, hi = ci(0.85, 50)
+>>> round(lo, 3), round(hi, 3)
+(0.751, 0.949)
+>>> round((hi - 0.85) * 100, 1)
+9.9
+
+## more-n
+>>> for k in (50, 100, 200, 400, 800):
+...     lo, hi = ci(0.85, k)
+...     print(k, round((hi - 0.85) * 100, 1))
+... 
+50 9.9
+100 7.0
+200 4.9
+400 3.5
+800 2.5
+
+## wilson
+>>> lo, hi = ci(19 / 20, 20)
+>>> round(lo, 3), round(hi, 3)
+(0.854, 1.046)
+>>> import statsmodels.stats.proportion as sp
+>>> lo, hi = sp.proportion_confint(
+...     19, 20, method="wilson")
+>>> round(lo, 3), round(hi, 3)
+(0.764, 0.991)
+

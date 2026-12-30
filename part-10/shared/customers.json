@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C001",
+  "name": "Sam Patel",
+  "email": "sam@example.com",
+  "country": "GB",
+  "loyalty_points": 340
+ },
+ {
+  "id": "C002",
+  "name": "Alex Moreau",
+  "email": "alex@example.com",
+  "country": "FR",
+  "loyalty_points": 0
+ },
+ {
+  "id": "C003",
+  "name": "Jo Kim",
+  "email": "jo@example.com",
+  "country": "GB",
+  "loyalty_points": 1200
+ },
+ {
+  "id": "C004",
+  "name": "Rui Costa",
+  "email": "rui@example.com",
+  "country": "ES",
+  "loyalty_points": 75
+ }
+]

@@ -1,0 +1,11 @@
+# What gets traced: one trace per task, spans nested task > model_call / tool_call / confirm.
+# Kept: ids, counts, timings, decisions. Not kept: full invoice text (a hash and a length instead).
+spans:
+  task: [task id, question, final answer, stop rule that fired, total input/output tokens, cost_usd, ms]
+  model_call: [step, input_tokens, output_tokens, stop_reason, ms]
+  tool_call: [tool, args, ok or error, result_chars, result_sha, ms]
+  confirm: [tool, args, person's answer (yes/no), ms]
+used_for:
+  - "replay a wrong answer step by step (episode 9's trace review)"
+  - "cost per task and the slowest step"
+  - "check the expected tool calls in the eval set"

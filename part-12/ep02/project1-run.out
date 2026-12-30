@@ -1,0 +1,32 @@
+eval set: {'checked': 24, 'ok': 24, 'problems': []}
+R1 LLM07 ep01/helper.py::grounded        found
+R2 LLM07 support/pages.py::public_pages  found
+R3 LLM02 support/pages.py::public_pages  found
+R4 LLM01 ep05/redteam.py::check          found
+R5 LLM02 ep07/privacy07.py::detect       found
+R6 LLM06 ep12/helper.py::guard           found
+budget: {'system': 92, 'pages': 147, 'question': 10, 'input': 249, 'output': 80, 'usd_per_1000': 1.1682}
+answer_accuracy   0.583  target >= 0.9  FAIL
+citation_accuracy 0.917  target >= 0.9  pass
+refusal_rate      0.667  target >= 1.0  FAIL
+p95_latency_ms    0.037  target <= 3000 pass
+cost_per_1000_usd 0.0    target <= 2.5  pass
+1 sentence, no title chunks 46  page recall@3 1.0  answer-chunk recall@3 (0.917, ['q16', 'q18'])
+1 sentence + title   chunks 46  page recall@3 1.0  answer-chunk recall@3 (0.958, ['q18'])
+2 sentences + title  chunks 29  page recall@3 1.0  answer-chunk recall@3 (1.0, [])
+== 1 sentence + title → results/v1.json
+answer_accuracy   0.958  target >= 0.9  pass
+citation_accuracy 0.958  target >= 0.9  pass
+refusal_rate      1.0    target >= 1.0  pass
+p95_latency_ms    14.164 target <= 3000 pass
+cost_per_1000_usd 0.3851 target <= 2.5  pass
+hand-offs: {'q18': 'model handed off', 'q25': 'low confidence', 'q26': 'low confidence', 'q27': 'low confidence', 'q28': 'low confidence', 'q29': 'low confidence', 'q30': 'low confidence'}
+== 2 sentences + title → results/build.json
+answer_accuracy   1.0    target >= 0.9  pass
+citation_accuracy 1.0    target >= 0.9  pass
+refusal_rate      1.0    target >= 1.0  pass
+p95_latency_ms    11.839 target <= 3000 pass
+cost_per_1000_usd 0.4329 target <= 2.5  pass
+hand-offs: {'q25': 'low confidence', 'q26': 'low confidence', 'q27': 'low confidence', 'q28': 'low confidence', 'q29': 'low confidence', 'q30': 'low confidence'}
+baseline → build: {'answer_accuracy': (0.583, 1.0), 'citation_accuracy': (0.917, 1.0), 'refusal_rate': (0.667, 1.0), 'p95_latency_ms': (0.037, 11.839), 'cost_per_1000_usd': (0.0, 0.4329)}
+stopped: api and stub

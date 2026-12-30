@@ -1,0 +1,102 @@
+=== repeat
+>>> from helper import *
+>>> from stream import STREAM
+>>> srv = serve()
+>>> t = time.perf_counter(); res = run(STREAM)
+>>> secs(t)
+53.7
+>>> keys = {normalise(q) for q, _ in STREAM}
+>>> calls["model"], len(keys)
+(200, 69)
+>>> usd()
+0.0329
+=== key
+>>> normalise("Is delivery FREE?")
+'is delivery free'
+>>> normalise("is  delivery free")
+'is delivery free'
+>>> normalise("Hi, is delivery free?")
+'hi is delivery free'
+=== ttl
+>>> clock = Clock()
+>>> c = AnswerCache(ttl=3600, clock=clock)
+>>> c.put("Is delivery free?", "Free over GBP 25.")
+>>> c.get("is delivery free")
+'Free over GBP 25.'
+>>> clock.t += 3601
+>>> print(c.get("is delivery free"))
+None
+=== stream
+>>> use("exact", ttl=3600)
+>>> t = time.perf_counter(); res = run(STREAM)
+>>> secs(t)
+17.8
+>>> answers.hits, answers.misses, calls["model"]
+(131, 69, 69)
+>>> round(answers.hits / len(STREAM), 3), usd()
+(0.655, 0.0112)
+=== embed
+>>> e = EmbedCache(mini, "all-MiniLM-L6-v2")
+>>> t = time.perf_counter()
+>>> v = [mini.encode(q) for q, _ in STREAM]
+>>> ms(t)
+624
+>>> t = time.perf_counter()
+>>> v = [e.embed(q) for q, _ in STREAM]
+>>> ms(t)
+302
+>>> e.misses, e.hits
+(106, 94)
+>>> len(v[0])
+384
+=== semantic
+>>> use("semantic", threshold=0.8)
+>>> post("Do you have a student discount?")["cache"]
+'miss'
+>>> r = post("Is there a discount for students?")
+>>> r["cache"], r["score"]
+('semantic', 0.887)
+>>> use("semantic", threshold=0.8)
+>>> res = run(STREAM)
+>>> calls["model"], len(STREAM) - calls["model"]
+(47, 153)
+=== wrong
+>>> bad = wrong(STREAM, res)
+>>> q, r = bad[0]
+>>> len(bad), q
+(8, 'can i return a book?')
+>>> r["near"], r["score"]
+('Can I return a damaged book?', 0.864)
+>>> show(r["answer"])
+If your book arrives damaged or you receive
+the wrong item, we send a replacement free of
+charge.
+>>> use("semantic", threshold=0.9)
+>>> res = run(STREAM)
+>>> calls["model"], len(wrong(STREAM, res))
+(51, 0)
+=== stale
+>>> show(post("Can I return a book?")["answer"])
+You can return physical books within 30 days
+of delivery for a full refund, as long as they
+are unused.
+>>> edit_page("returns-books", "30 days", "14 days")
+>>> r = post("Can I return a book?")
+>>> r["cache"]; show(r["answer"])
+'exact'
+You can return physical books within 30 days
+of delivery for a full refund, as long as they
+are unused.
+=== invalid
+>>> n = emb.misses
+>>> page_changed("returns-books")
+6
+>>> r = post("Can I return a book?")
+>>> r["cache"]; show(r["answer"])
+'miss'
+You can return physical books within 14 days
+of delivery for a full refund, as long as they
+are unused.
+>>> emb.misses - n
+1
+>>> srv.shutdown()

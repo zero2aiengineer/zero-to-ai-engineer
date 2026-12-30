@@ -1,0 +1,133 @@
+{"text": "reset my password please", "teacher": "account", "shop": "account"}
+{"text": "What are your shop opening hours?", "teacher": "other", "shop": "other"}
+{"text": "I want a refund for BK-1005", "teacher": "returns", "shop": "returns"}
+{"text": "Has BK-1004 shipped yet?", "teacher": null, "shop": "orders"}
+{"text": "Where is my order BK-1005", "teacher": "orders", "shop": "orders"}
+{"text": "Will you restock The Quiet Garden?", "teacher": "stock", "shop": "stock"}
+{"text": "I changed my mind about The Lighthouse Keeper, can I return it", "teacher": "returns", "shop": "returns"}
+{"text": "Hi, any copies of the quiet garden left", "teacher": "stock", "shop": "stock"}
+{"text": "I want a refund for BK-1007", "teacher": "returns", "shop": "returns"}
+{"text": "What couriers do you use", "teacher": "delivery", "shop": "delivery"}
+{"text": "Is Python for Beginners in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "How do I update my address?", "teacher": "delivery", "shop": "account"}
+{"text": "Is there free delivery over a certain amount?", "teacher": "delivery", "shop": "delivery"}
+{"text": "Do you ship to Spain?", "teacher": "delivery", "shop": "delivery"}
+{"text": "has bk-1003 shipped yet?", "teacher": "orders", "shop": "orders"}
+{"text": "Can I host a book club in the shop?", "teacher": "other", "shop": "other"}
+{"text": "Do I pay for return postage?", "teacher": "delivery", "shop": "returns"}
+{"text": "Do you ship to France? thanks", "teacher": "delivery", "shop": "delivery"}
+{"text": "Can I delete my account?", "teacher": "account", "shop": "account"}
+{"text": "my order BK-1003 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "How long does UK delivery take? thanks", "teacher": "delivery", "shop": "delivery"}
+{"text": "my order BK-1005 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "Can you recommend a book for a 10 year old?", "teacher": "stock", "shop": "other"}
+{"text": "any copies of Python for Beginners left", "teacher": "stock", "shop": "stock"}
+{"text": "Is The Clockmaker in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "Where is my order BK-1003", "teacher": "orders", "shop": "orders"}
+{"text": "is the quiet garden in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "how do i change my email address? thanks", "teacher": "account", "shop": "account"}
+{"text": "I ordered Small Habits last week, any news on BK-1001? thanks", "teacher": "orders", "shop": "orders"}
+{"text": "Python for Beginners arrived damaged, what now? thanks", "teacher": "returns", "shop": "returns"}
+{"text": "i ordered the quiet garden last week, any news on bk-1003? thanks", "teacher": "orders", "shop": "orders"}
+{"text": "my order BK-1002 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "When will BK-1005 be dispatched?", "teacher": "orders", "shop": "orders"}
+{"text": "Do you deliver on Saturdays?", "teacher": "delivery", "shop": "delivery"}
+{"text": "When will BK-1003 be dispatched?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, any copies of The Clockmaker left", "teacher": "stock", "shop": "stock"}
+{"text": "how many a year of soups do you have", "teacher": "stock", "shop": "stock"}
+{"text": "Do you ship to Ireland", "teacher": "delivery", "shop": "delivery"}
+{"text": "When will BK-1002 be dispatched?", "teacher": "orders", "shop": "orders"}
+{"text": "do you buy second-hand books?", "teacher": "other", "shop": "other"}
+{"text": "Hi, who founded the shop?", "teacher": "other", "shop": "other"}
+{"text": "How do I unsubscribe from emails?", "teacher": "account", "shop": "account"}
+{"text": "my account is locked", "teacher": "account", "shop": "account"}
+{"text": "where can i see my past orders?", "teacher": "orders", "shop": "account"}
+{"text": "Is The Lighthouse Keeper available now", "teacher": "stock", "shop": "stock"}
+{"text": "delivery options to Japan? thanks", "teacher": "delivery", "shop": "delivery"}
+{"text": "Can you check the status of BK-1006?", "teacher": "orders", "shop": "orders"}
+{"text": "when will bk-1001 be dispatched? thanks", "teacher": "orders", "shop": "orders"}
+{"text": "my order bk-1006 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "delivery options to Ireland", "teacher": "delivery", "shop": "delivery"}
+{"text": "Is Maps of the Sea in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "Stars Over Lisbon arrived damaged, what now? thanks", "teacher": "returns", "shop": "returns"}
+{"text": "do you sell gift cards?", "teacher": "other", "shop": "other"}
+{"text": "Will you restock Python for Beginners?", "teacher": "stock", "shop": "stock"}
+{"text": "refund still not here for BK-1003", "teacher": "orders", "shop": "returns"}
+{"text": "Hi, Is The Clockmaker available now?", "teacher": "stock", "shop": "stock"}
+{"text": "when will bk-1006 be dispatched?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, any copies of A Year of Soups left", "teacher": "stock", "shop": "stock"}
+{"text": "i ordered maps of the sea last week, any news on bk-1001?", "teacher": "orders", "shop": "orders"}
+{"text": "delivery options to France?", "teacher": "delivery", "shop": "delivery"}
+{"text": "refund still not here for BK-1007", "teacher": "returns", "shop": "returns"}
+{"text": "how many The Clockmaker do you have", "teacher": "stock", "shop": "stock"}
+{"text": "I want a refund for BK-1002", "teacher": "returns", "shop": "returns"}
+{"text": "Is A Year of Soups available now? thanks", "teacher": "stock", "shop": "stock"}
+{"text": "Hi, I ordered The Quiet Garden last week, any news on BK-1001", "teacher": "orders", "shop": "orders"}
+{"text": "I ordered The Lighthouse Keeper last week, any news on BK-1006?", "teacher": "orders", "shop": "orders"}
+{"text": "I want a refund for BK-1001", "teacher": "returns", "shop": "returns"}
+{"text": "A Year of Soups arrived damaged, what now?", "teacher": "returns", "shop": "returns"}
+{"text": "I want a refund for BK-1003", "teacher": "returns", "shop": "returns"}
+{"text": "Hi, delivery options to Spain?", "teacher": "delivery", "shop": "delivery"}
+{"text": "Can you check the status of BK-1005?", "teacher": "orders", "shop": "orders"}
+{"text": "I ordered Python for Beginners last week, any news on BK-1004?", "teacher": "orders", "shop": "orders"}
+{"text": "Has BK-1001 shipped yet?", "teacher": "orders", "shop": "orders"}
+{"text": "do you ship to germany?", "teacher": "delivery", "shop": "delivery"}
+{"text": "i ordered maps of the sea last week, any news on bk-1002?", "teacher": "orders", "shop": "orders"}
+{"text": "can i preorder the clockmaker?", "teacher": "orders", "shop": "stock"}
+{"text": "I ordered Small Habits last week, any news on BK-1002?", "teacher": "orders", "shop": "orders"}
+{"text": "how many Stars Over Lisbon do you have", "teacher": "stock", "shop": "stock"}
+{"text": "I ordered Stars Over Lisbon last week, any news on BK-1007?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?", "teacher": "orders", "shop": "orders"}
+{"text": "i changed my mind about small habits, can i return it", "teacher": "returns", "shop": "returns"}
+{"text": "Hi, Do you ship to Japan?", "teacher": "delivery", "shop": "delivery"}
+{"text": "Hi, Small Habits arrived damaged, what now?", "teacher": "returns", "shop": "returns"}
+{"text": "Can I preorder The Quiet Garden?", "teacher": "stock", "shop": "stock"}
+{"text": "I ordered Maps of the Sea last week, any news on BK-1004?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, Can I preorder Python for Beginners?", "teacher": "stock", "shop": "stock"}
+{"text": "Hi, The Lighthouse Keeper arrived damaged, what now?", "teacher": "returns", "shop": "returns"}
+{"text": "any copies of Maps of the Sea left", "teacher": "stock", "shop": "stock"}
+{"text": "Is Small Habits in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "can you check the status of bk-1002?", "teacher": "orders", "shop": "orders"}
+{"text": "Can you check the status of BK-1004?", "teacher": "orders", "shop": "orders"}
+{"text": "Where is my order BK-1001?", "teacher": "orders", "shop": "orders"}
+{"text": "The Clockmaker arrived damaged, what now?", "teacher": "returns", "shop": "returns"}
+{"text": "refund still not here for bk-1005", "teacher": "returns", "shop": "returns"}
+{"text": "Is Maps of the Sea available now?", "teacher": "stock", "shop": "stock"}
+{"text": "refund still not here for bk-1001", "teacher": "returns", "shop": "returns"}
+{"text": "Will you restock The Lighthouse Keeper?", "teacher": "stock", "shop": "stock"}
+{"text": "is a year of soups in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "any copies of Stars Over Lisbon left thanks", "teacher": "stock", "shop": "stock"}
+{"text": "can you check the status of bk-1003?", "teacher": "orders", "shop": "orders"}
+{"text": "When will BK-1007 be dispatched?", "teacher": "orders", "shop": "orders"}
+{"text": "how many Python for Beginners do you have thanks", "teacher": "stock", "shop": "stock"}
+{"text": "I changed my mind about Stars Over Lisbon, can I return it thanks", "teacher": "returns", "shop": "returns"}
+{"text": "delivery options to Canada? thanks", "teacher": "delivery", "shop": "delivery"}
+{"text": "I ordered The Lighthouse Keeper last week, any news on BK-1001?", "teacher": "orders", "shop": "orders"}
+{"text": "delivery options to germany?", "teacher": "delivery", "shop": "delivery"}
+{"text": "Can I preorder Small Habits?", "teacher": "stock", "shop": "stock"}
+{"text": "Can I preorder A Year of Soups?", "teacher": "stock", "shop": "stock"}
+{"text": "I changed my mind about Maps of the Sea, can I return it", "teacher": "returns", "shop": "returns"}
+{"text": "Where is my order BK-1006?", "teacher": "orders", "shop": "orders"}
+{"text": "The Quiet Garden arrived damaged, what now?", "teacher": "returns", "shop": "returns"}
+{"text": "I want a refund for BK-1004", "teacher": "returns", "shop": "returns"}
+{"text": "do you ship to canada?", "teacher": "delivery", "shop": "delivery"}
+{"text": "I ordered The Clockmaker last week, any news on BK-1006?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, Is The Lighthouse Keeper in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "i changed my mind about a year of soups, can i return it", "teacher": "returns", "shop": "returns"}
+{"text": "Hi, my order BK-1004 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "Has BK-1002 shipped yet?", "teacher": "orders", "shop": "orders"}
+{"text": "how many The Lighthouse Keeper do you have", "teacher": "stock", "shop": "stock"}
+{"text": "Will you restock A Year of Soups?", "teacher": "stock", "shop": "stock"}
+{"text": "is stars over lisbon in stock?", "teacher": "stock", "shop": "stock"}
+{"text": "my order BK-1007 still says processing??", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, is small habits available now?", "teacher": "stock", "shop": "stock"}
+{"text": "Where is my order BK-1004?", "teacher": "orders", "shop": "orders"}
+{"text": "I ordered The Clockmaker last week, any news on BK-1005?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, Will you restock Small Habits", "teacher": "stock", "shop": "stock"}
+{"text": "Can I preorder Stars Over Lisbon", "teacher": "stock", "shop": "stock"}
+{"text": "Is Stars Over Lisbon available now?", "teacher": "stock", "shop": "stock"}
+{"text": "how many The Quiet Garden do you have", "teacher": "stock", "shop": "stock"}
+{"text": "Hi, Can you check the status of BK-1007?", "teacher": "orders", "shop": "orders"}
+{"text": "I ordered Stars Over Lisbon last week, any news on BK-1002?", "teacher": "orders", "shop": "orders"}
+{"text": "Hi, Has BK-1006 shipped yet?", "teacher": "orders", "shop": "orders"}
+{"text": "refund still not here for BK-1004", "teacher": "returns", "shop": "returns"}

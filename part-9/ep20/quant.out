@@ -1,0 +1,6 @@
+size MB     fp32 90.9   int8 58.7
+test        46/47      47/47
+hard        30/42      30/42
+to human    20/89      21/89
+labels changed 1/89  routes changed 1/89
+'Is there parking near your store?' 0.750 -> 0.722

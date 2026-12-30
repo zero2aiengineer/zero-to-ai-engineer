@@ -1,0 +1,19 @@
+load + draw seconds 4.3
+parameters 151277313
+image encoder 87849216
+text encoder 63428096
+pixel_values (1, 3, 224, 224)
+embedding (1, 512) (1, 512)
+200 drawings seconds 1.6 one CPU thread
+logit scale 100.0
+similarity [[0.3, 0.29, 0.19, 0.19, 0.21], [0.24, 0.32, 0.21, 0.2, 0.23], [0.21, 0.22, 0.24, 0.2, 0.21], [0.22, 0.21, 0.24, 0.22, 0.23], [0.23, 0.23, 0.24, 0.25, 0.25]]
+kind confusion {('book', 'book'): 156, ('book', 'slip'): 4, ('receipt', 'book'): 5, ('receipt', 'slip'): 15, ('slip', 'receipt'): 5, ('slip', 'slip'): 15}
+count 1-4 confusion {(1, 1): 4, (1, 2): 15, (1, 3): 3, (1, 4): 21, (2, 1): 2, (2, 2): 12, (2, 3): 9, (2, 4): 20, (3, 1): 3, (3, 2): 10, (3, 3): 1, (3, 4): 19, (4, 1): 6, (4, 2): 7, (4, 3): 10, (4, 4): 18}
+torn picks {False: 27, True: 133}
+top 10 [(109, 0.3), (70, 0.29), (151, 0.28), (37, 0.27), (159, 0.27), (112, 0.27), (30, 0.27), (26, 0.27), (172, 0.27), (7, 0.27)]
+top 10 red 10 torn 2
+red and torn in held-out set 20
+six titles 14 px (0.93, 160)
+photo-of template:
+ colour (1.0, 160) torn (0.59, 160) kind (0.58, 200) count (0.42, 160)
+torch 2.16.0 transformers 5.27.1

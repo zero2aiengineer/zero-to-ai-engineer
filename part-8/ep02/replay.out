@@ -1,0 +1,46 @@
+>>> from client import ask
+>>> Q = ('How long will international '
+...      'delivery take for BK-1003?')
+>>> ask(Q, token='wrong')
+(401, {'rid': 'req_0001', 'error': 'bad token'})
+>>> code, body = ask('x' * 600)
+>>> code, body['error']
+(422, 'String should have at most 500 characters')
+>>> status, out = ask(Q)
+>>> print(status, out['rid'])
+200 req_0003
+>>> print(out['reply'])
+BK-1003 (Maps of the Sea) has been dispatched. International delivery takes 7-14 working days.
+>>> for s in out['spans']: print(*s)
+api auth 0.0
+api validate 0.02
+retrieval search_help 3.74
+model call 1 794.93
+tools get_order 1.03
+model call 2 167.75
+storage save 4.64
+>>> out['total_ms']
+975.7
+>>> status, out = ask(Q)
+>>> for s in out['spans']: print(*s)
+api auth 0.01
+api validate 0.05
+retrieval search_help 2.15
+model call 1 162.11
+tools get_order 0.62
+model call 2 160.48
+storage save 2.77
+>>> out['total_ms']
+328.9
+>>> ask('Where is my order BK-1001?')[1]['reply']
+"Sorry, I can't find that order on your account."
+>>> import sqlite3
+>>> db = sqlite3.connect('helper.db')
+>>> sql = 'SELECT rid, prompt, model_calls FROM answers'
+>>> db.execute(sql).fetchone()
+('req_0003', 'help-v3', 2)
+>>> sql = 'SELECT customer, reply FROM answers'
+>>> db.execute(sql).fetchone()
+('C002', 'BK-1003 (Maps of the Sea) has been dispatched. International delivery takes 7-14 working days.')
+>>> db.execute('SELECT COUNT(*) FROM answers').fetchone()
+(3,)

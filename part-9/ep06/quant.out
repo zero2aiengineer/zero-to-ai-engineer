@@ -1,0 +1,6 @@
+W (1536, 384) 589824 fp32 bytes 2359296
+nf4-style levels [-1.0, -0.696, -0.525, -0.395, -0.284, -0.185, -0.091, 0.0, 0.08, 0.161, 0.246, 0.338, 0.441, 0.563, 0.723, 1.0]
+absmax bytes 331776 ratio 7.11 mean abs err 0.00586 rel 0.118
+nf4-style bytes 331776 ratio 7.11 mean abs err 0.00463 rel 0.093
+W mean abs 0.0498 std 0.06436
+bnb nf4 max diff vs ours 2e-05

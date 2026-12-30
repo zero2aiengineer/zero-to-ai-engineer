@@ -1,0 +1,173 @@
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key               | Status  | 
+------------------+---------+-
+classifier.bias   | MISSING | 
+classifier.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] early stopping required metric_for_best_model, but did not find eval_accuracy so early stopping is disabled
+## dataset
+>>> files = {"train": "train.jsonl",
+...          "validation": "validation.jsonl",
+...          "test": "test.jsonl"}
+>>> ds = load_dataset("json", data_files=files)
+... 
+>>> {k: v.num_rows for k, v in ds.items()}
+{'train': 110, 'validation': 16, 'test': 54}
+>>> ds["train"][0]
+{'text': 'reset my password please', 'label': 'account'}
+>>> ds["train"].features
+{'text': Value('string'), 'label': Value('string')}
+## map
+>>> tok = AutoTokenizer.from_pretrained(NAME)
+>>> label2id = {l: i for i, l in enumerate(LABELS)}
+>>> def prep(batch):
+...     enc = tok(batch["text"], truncation=True)
+...     enc["label"] = [label2id[l]
+...                     for l in batch["label"]]
+...     return enc
+... 
+>>> ds = ds.map(prep, batched=True)
+>>> ds["train"][0]["input_ids"]
+[101, 25141, 2026, 20786, 3531, 102]
+>>> tok.decode(ds["train"][0]["input_ids"])
+'[CLS] reset my password please [SEP]'
+>>> ds["train"][0]["label"]
+4
+>>> [len(x) for x in ds["train"][:4]["input_ids"]]
+[6, 9, 10, 10]
+>>> tok.model_max_length
+512
+## model
+>>> id2label = {i: l for l, i in label2id.items()}
+>>> Auto = AutoModelForSequenceClassification
+>>> model = Auto.from_pretrained(
+...     NAME, num_labels=6,
+...     id2label=id2label, label2id=label2id)
+... 
+>>> type(model).__name__
+'BertForSequenceClassification'
+>>> model.classifier
+Linear(in_features=384, out_features=6, bias=True)
+>>> model.config.id2label[1]
+'returns'
+>>> f"{sum(p.numel() for p in model.parameters()):,}"
+'22,715,526'
+## args
+>>> args = TrainingArguments(
+...     output_dir="runs",
+...     learning_rate=1e-4,
+...     num_train_epochs=20,
+...     per_device_train_batch_size=16,
+...     eval_strategy="epoch",
+...     save_strategy="epoch",
+...     logging_strategy="epoch",
+...     load_best_model_at_end=True,
+...     metric_for_best_model="accuracy",
+...     save_total_limit=2,
+...     seed=9,
+...     use_cpu=True, report_to="none",
+...     disable_tqdm=True)
+... 
+>>> args.lr_scheduler_type
+<SchedulerType.LINEAR: 'linear'>
+>>> args.weight_decay
+0.0
+>>> args.device
+device(type='cpu')
+## trainer
+>>> def compute_metrics(p):
+...     pred = np.argmax(p.predictions, axis=-1)
+...     y = p.label_ids
+...     return {"accuracy": round(float(
+...                 (pred == y).mean()), 3),
+...             "macro_f1": round(float(
+...                 f1_score(y, pred,
+...                 average="macro")), 3)}
+... 
+>>> trainer = Trainer(
+...     model=model, args=args,
+...     train_dataset=ds["train"],
+...     eval_dataset=ds["validation"],
+...     processing_class=tok,
+...     data_collator=DataCollatorWithPadding(tok),
+...     compute_metrics=compute_metrics,
+...     callbacks=[EarlyStoppingCallback(
+...         early_stopping_patience=3)])
+... 
+## train
+>>> out = trainer.train()
+{'loss': '1.716', 'grad_norm': '1.535', 'learning_rate': '9.571e-05', 'epoch': '1'}
+{'eval_loss': '1.527', 'eval_accuracy': '0.812', 'eval_macro_f1': '0.467', 'eval_runtime': '0.0261', 'eval_samples_per_second': '612.4', 'eval_steps_per_second': '76.55', 'epoch': '1'}
+{'loss': '1.452', 'grad_norm': '2.19', 'learning_rate': '9.071e-05', 'epoch': '2'}
+{'eval_loss': '1.201', 'eval_accuracy': '0.812', 'eval_macro_f1': '0.467', 'eval_runtime': '0.0156', 'eval_samples_per_second': '1025', 'eval_steps_per_second': '128.1', 'epoch': '2'}
+{'loss': '1.183', 'grad_norm': '2.132', 'learning_rate': '8.571e-05', 'epoch': '3'}
+{'eval_loss': '0.9311', 'eval_accuracy': '0.812', 'eval_macro_f1': '0.404', 'eval_runtime': '0.0156', 'eval_samples_per_second': '1025', 'eval_steps_per_second': '128.2', 'epoch': '3'}
+{'loss': '0.9502', 'grad_norm': '2.308', 'learning_rate': '8.071e-05', 'epoch': '4'}
+{'eval_loss': '0.7254', 'eval_accuracy': '0.875', 'eval_macro_f1': '0.598', 'eval_runtime': '0.0155', 'eval_samples_per_second': '1032', 'eval_steps_per_second': '129', 'epoch': '4'}
+{'loss': '0.7205', 'grad_norm': '1.645', 'learning_rate': '7.571e-05', 'epoch': '5'}
+{'eval_loss': '0.6387', 'eval_accuracy': '0.875', 'eval_macro_f1': '0.598', 'eval_runtime': '0.0158', 'eval_samples_per_second': '1013', 'eval_steps_per_second': '126.6', 'epoch': '5'}
+{'loss': '0.5529', 'grad_norm': '1.524', 'learning_rate': '7.071e-05', 'epoch': '6'}
+{'eval_loss': '0.4954', 'eval_accuracy': '0.875', 'eval_macro_f1': '0.611', 'eval_runtime': '0.0158', 'eval_samples_per_second': '1014', 'eval_steps_per_second': '126.8', 'epoch': '6'}
+{'loss': '0.407', 'grad_norm': '1.327', 'learning_rate': '6.571e-05', 'epoch': '7'}
+{'eval_loss': '0.4158', 'eval_accuracy': '0.938', 'eval_macro_f1': '0.821', 'eval_runtime': '0.0228', 'eval_samples_per_second': '700.6', 'eval_steps_per_second': '87.57', 'epoch': '7'}
+{'loss': '0.3168', 'grad_norm': '1.144', 'learning_rate': '6.071e-05', 'epoch': '8'}
+{'eval_loss': '0.3055', 'eval_accuracy': '1', 'eval_macro_f1': '1', 'eval_runtime': '0.0158', 'eval_samples_per_second': '1015', 'eval_steps_per_second': '126.8', 'epoch': '8'}
+{'loss': '0.2458', 'grad_norm': '0.9916', 'learning_rate': '5.571e-05', 'epoch': '9'}
+{'eval_loss': '0.2554', 'eval_accuracy': '0.938', 'eval_macro_f1': '0.821', 'eval_runtime': '0.0158', 'eval_samples_per_second': '1016', 'eval_steps_per_second': '127', 'epoch': '9'}
+{'loss': '0.1945', 'grad_norm': '0.7315', 'learning_rate': '5.071e-05', 'epoch': '10'}
+{'eval_loss': '0.2402', 'eval_accuracy': '0.938', 'eval_macro_f1': '0.821', 'eval_runtime': '0.0159', 'eval_samples_per_second': '1006', 'eval_steps_per_second': '125.7', 'epoch': '10'}
+{'loss': '0.1661', 'grad_norm': '1.077', 'learning_rate': '4.571e-05', 'epoch': '11'}
+{'eval_loss': '0.2106', 'eval_accuracy': '0.938', 'eval_macro_f1': '0.821', 'eval_runtime': '0.0159', 'eval_samples_per_second': '1005', 'eval_steps_per_second': '125.7', 'epoch': '11'}
+{'train_runtime': '6.391', 'train_samples_per_second': '189.3', 'train_steps_per_second': '12.05', 'train_loss': '0.7187', 'epoch': '11'}
+[train time: 6.6 s, local, one machine, CPU]
+>>> out.global_step, round(out.metrics["epoch"])
+(77, 11)
+>>> trainer.state.best_model_checkpoint
+'runs/checkpoint-56'
+>>> trainer.state.best_metric
+1.0
+>>> [(round(h["epoch"]), h["eval_accuracy"]) for h in trainer.state.log_history if "eval_accuracy" in h]
+[(1, 0.812), (2, 0.812), (3, 0.812), (4, 0.875), (5, 0.875), (6, 0.875), (7, 0.938), (8, 1.0), (9, 0.938), (10, 0.938), (11, 0.938)]
+>>> [(round(h["epoch"]), round(h["loss"], 3)) for h in trainer.state.log_history if "loss" in h]
+[(1, 1.716), (2, 1.452), (3, 1.183), (4, 0.95), (5, 0.72), (6, 0.553), (7, 0.407), (8, 0.317), (9, 0.246), (10, 0.195), (11, 0.166)]
+## test
+>>> m = trainer.evaluate(ds["test"], metric_key_prefix="test")
+{'test_loss': '1.002', 'test_accuracy': '0.537', 'test_macro_f1': '0.517', 'test_runtime': '0.0526', 'test_samples_per_second': '1027', 'test_steps_per_second': '133.2', 'epoch': '11'}
+>>> m["test_accuracy"], m["test_macro_f1"]
+(0.537, 0.517)
+>>> round(m["test_loss"], 3)
+1.002
+## save
+>>> trainer.save_model("router-model")
+>>> tok.save_pretrained("router-model")
+('router-model/tokenizer_config.json', 'router-model/tokenizer.json')
+>>> sorted(os.listdir("router-model"))
+['config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'training_args.bin']
+>>> round(os.path.getsize("router-model/model.safetensors") / 1e6, 1)
+90.9
+>>> json.load(open("router-model/config.json"))["id2label"]
+{'0': 'orders', '1': 'returns', '2': 'delivery', '3': 'stock', '4': 'account', '5': 'other'}
+## pipeline
+>>> router = pipeline("text-classification", model="router-model", device="cpu")
+>>> router("Has BK-1003 shipped yet?")
+[{'label': 'orders', 'score': 0.8834435343742371}]
+>>> router("Do you deliver on Saturdays?")
+[{'label': 'delivery', 'score': 0.7314814329147339}]
+>>> router("Can I preorder Small Habits?")
+[{'label': 'stock', 'score': 0.7626521587371826}]
+>>> router("my card was charged twice")
+[{'label': 'account', 'score': 0.4249109923839569}]
+>>> router("how do i change my email address")
+[{'label': 'account', 'score': 0.5736883878707886}]
+## misses
+>>> wrong = [(r["text"], r["label"], s["label"]) for r, s in zip(test_rows, said) if s["label"] != r["label"]]
+>>> len(wrong)
+25
+>>> Counter((w[1], w[2]) for w in wrong).most_common()
+[(('orders', 'stock'), 15), (('returns', 'stock'), 7), (('other', 'stock'), 1), (('other', 'delivery'), 1), (('account', 'stock'), 1)]
+>>> wrong
+[('Can you recommend a book for a 10 year old?', 'other', 'stock'), ('I ordered Small Habits last week, any news on BK-1001? thanks', 'orders', 'stock'), ('Python for Beginners arrived damaged, what now? thanks', 'returns', 'stock'), ('i ordered the quiet garden last week, any news on bk-1003? thanks', 'orders', 'stock'), ('Are you hiring?', 'other', 'delivery'), ('where can i see my past orders?', 'account', 'stock'), ('Stars Over Lisbon arrived damaged, what now? thanks', 'returns', 'stock'), ('i ordered maps of the sea last week, any news on bk-1001?', 'orders', 'stock'), ('Hi, I ordered The Quiet Garden last week, any news on BK-1001', 'orders', 'stock'), ('I ordered The Lighthouse Keeper last week, any news on BK-1006?', 'orders', 'stock'), ('A Year of Soups arrived damaged, what now?', 'returns', 'stock'), ('I ordered Python for Beginners last week, any news on BK-1004?', 'orders', 'stock'), ('i ordered maps of the sea last week, any news on bk-1002?', 'orders', 'stock'), ('I ordered Small Habits last week, any news on BK-1002?', 'orders', 'stock'), ('I ordered Stars Over Lisbon last week, any news on BK-1007?', 'orders', 'stock'), ('Hi, I ordered Stars Over Lisbon last week, any news on BK-1006?', 'orders', 'stock'), ('Hi, Small Habits arrived damaged, what now?', 'returns', 'stock'), ('I ordered Maps of the Sea last week, any news on BK-1004?', 'orders', 'stock'), ('Hi, The Lighthouse Keeper arrived damaged, what now?', 'returns', 'stock'), ('The Clockmaker arrived damaged, what now?', 'returns', 'stock'), ('I ordered The Lighthouse Keeper last week, any news on BK-1001?', 'orders', 'stock'), ('The Quiet Garden arrived damaged, what now?', 'returns', 'stock'), ('I ordered The Clockmaker last week, any news on BK-1006?', 'orders', 'stock'), ('I ordered The Clockmaker last week, any news on BK-1005?', 'orders', 'stock'), ('I ordered Stars Over Lisbon last week, any news on BK-1002?', 'orders', 'stock')]
+>>> sum(s["label"] == r["label"] for r, s in zip(test_rows, said)) / len(test_rows)
+0.5370370370370371

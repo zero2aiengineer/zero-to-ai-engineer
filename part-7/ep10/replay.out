@@ -1,0 +1,79 @@
+===== setup
+>>> from agent import *
+===== drift
+>>> [t["name"] for t in HAND_TOOLS]
+['get_order', 'check_stock']
+>>> r = await once(SHOP, "check_stock", {})
+>>> r.is_error, r.content[0].text
+(True, 'Unknown tool: check_stock')
+===== start
+>>> async with Client(SHOP) as shop:
+...     print(shop.server_info.name)
+...     print(shop.protocol_version)
+shop
+2026-07-28
+===== list
+>>> async with Client(SHOP) as shop:
+...     tools = (await shop.list_tools()).tools
+>>> [t.name for t in tools]
+['get_order', 'search']
+>>> tools[0].description
+'Look up an order by id, like BK-1001.'
+>>> tools[0].input_schema["required"]
+['order_id']
+===== convert
+>>> wire = tools[0].model_dump(by_alias=True)
+>>> "inputSchema" in wire, "input_schema" in wire
+(True, False)
+>>> TOOLS = [to_claude(t) for t in tools]
+>>> list(TOOLS[0])
+['name', 'description', 'input_schema']
+>>> [t["name"] for t in TOOLS]
+['get_order', 'search']
+===== trace
+>>> print(await agent("Where is BK-1004?", ONE))
+step 1: get_order → shop/get_order, isError=False
+BK-1004 is processing (placed 2026-12-22).
+===== crash
+>>> v1 = {"shop": CRASH}   # raises ValueError
+>>> print(await agent("Where is BK-1040?", v1))
+step 1: get_order → shop/get_order, isError=True
+Sorry, something went wrong. Please try again later.
+>>> BAD = {"order_id": "BK-1040"}
+>>> r = await once(CRASH, "get_order", BAD)
+>>> r.content[0].text
+'Error executing tool get_order'
+===== tool-error
+>>> print(await agent("Where is BK-1040?", ONE))
+step 1: get_order → shop/get_order, isError=True
+I can't find BK-1040. Could you check the number?
+>>> r = await once(SHOP, "get_order", BAD)
+>>> print(r.content[0].text)
+Error executing tool get_order: No order BK-1040. Order ids look like BK-1001.
+===== collide
+>>> async with Client(SHOP) as s, Client(HELP) as h:
+...     a = (await s.list_tools()).tools
+...     b = (await h.list_tools()).tools
+>>> [t.name for t in a], [t.name for t in b]
+(['get_order', 'search'], ['search'])
+>>> names = [t.name for t in a + b]
+>>> len(names), len(set(names))
+(3, 2)
+===== prefix
+>>> async with AsyncExitStack() as st:
+...     tools, route = await connect(st, BOTH, True)
+>>> [t["name"] for t in tools]
+['shop_get_order', 'shop_search', 'help_search']
+>>> route["help_search"][::2]
+('help', 'search')
+>>> bool(re.match(NAME, "help_search"))
+True
+>>> bool(re.match(NAME, "help.search"))
+False
+===== two
+>>> Q = "Is Maps of the Sea in stock? And refunds?"
+>>> print(await agent(Q, BOTH, prefix=True))
+step 1: shop_search → shop/search, isError=False
+step 1: help_search → help/search, isError=False
+Maps of the Sea is out of stock until 2027-01-08.
+Refunds: see "Refund timing".

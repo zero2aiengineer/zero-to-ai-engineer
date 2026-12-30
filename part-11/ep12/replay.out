@@ -1,0 +1,59 @@
+===== disclose
+>>> from helper import *
+>>> m = chat_reply(Ctx(first=True))
+>>> m['label']
+'AI assistant'
+>>> print(m['text'])
+Hi, I'm Bookshop Helper, an AI assistant. BK-1001 was delivered on 24 November.
+>>> print(voice_reply(Ctx(first=True))['text'])
+You're talking to Bookshop Helper, an AI. BK-1001 was delivered on 24 November. Say 'person' to reach our team.
+===== ui
+>>> from make_ui import build
+>>> build()
+'chat_ui.png'
+===== paths
+$ HELPER=helper_v1 python -m pytest tests
+....F                            [100%]
+1 failed, 4 passed in 0.00s
+$ HELPER=helper python -m pytest tests
+.....                            [100%]
+5 passed in 0.00s
+===== png
+>>> from mark import *
+>>> p = make_cover()
+>>> read_mark(p)
+{'ai_generated': 'true', 'generator': 'cover-tool (local stub)', 'made': '2026-12-24'}
+>>> read_mark(resave(p, 'copy.png'))
+{}
+===== header
+>>> srv = serve()
+>>> URL = 'http://127.0.0.1:8212/reply'
+>>> status, h, body = fetch(URL)
+>>> status, h
+(200, {'AI-Generated': 'true', 'AI-Disclosure': 'Bookshop Helper, an AI assistant'})
+>>> body['note']
+'example reply'
+>>> srv.shutdown(); srv.server_close()
+===== explain
+>>> from explain import *
+>>> decide('BK-1005')[:2]
+('decline', '51 days since delivery; returns: 30 days')
+>>> print(explain('BK-1005'))
+We suggest: decline. A person checks every refund.
+Why: 51 days since delivery; returns: 30 days.
+Used: order BK-1005, delivered, paperback, 51 days ago.
+Not used: your chat history or loyalty points.
+Want a person to look again? Type 'person'.
+===== score
+>>> print(DRAFT)
+Your refund request has been declined following automated evaluation of eligibility criteria, including delivery chronology relative to the applicable returns window.
+>>> flesch(DRAFT)
+-36.1
+>>> flesch(explain('BK-1005'))
+69.9
+===== gate
+>>> scores = [flesch(explain(o)) for o in ORDERS]
+>>> min(scores), max(scores)
+(60.6, 72.4)
+>>> all(s >= 60 for s in scores)
+True

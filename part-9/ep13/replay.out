@@ -1,0 +1,13 @@
+$ curl 127.0.0.1:53400/health
+{"status":"ok","mode":"single"}
+>>> r.object
+'chat.completion'
+>>> r.choices[0].finish_reason
+'length'
+>>> r.usage.prompt_tokens, r.usage.completion_tokens
+(39, 32)
+content: I'm sorry for the confusion, but as a Bookshop Helper, I'm unable to assist with specific orders or help with specific books. I'm here
+>>> list(raw)
+['id', 'object', 'created', 'model', 'choices', 'usage']
+>>> raw['choices'][0]['message']['role']
+'assistant'

@@ -1,0 +1,94 @@
+===== setup
+>>> from helper import *
+>>> m = []
+>>> for t in TURNS: print(chat(m, t))
+
+Hello Jo! How can I help?
+Noted: email only, no phone calls.
+Sorry about that. I can see the note on BK-1005.
+Yes: 3 copies of Bread Every Day.
+Maps of the Sea is back on 2027-01-08.
+===== grows
+>>> len(m)
+20
+>>> SENT
+[57, 125, 273, 344, 660, 815, 887, 1075, 1144, 1353]
+>>> len(SENT), sum(SENT)
+(10, 6733)
+===== forget
+>>> ASK
+'What can you do about the damaged cover?'
+>>> chat([], ASK)   # no history sent
+'Which order is that?'
+>>> chat(list(m), ASK)   # 5 turns sent
+"BK-1005: new copy or refund. I'll email you."
+===== messages
+>>> m[0]["content"]
+"Hi, I'm Jo Kim, customer C003."
+>>> [x["role"] for x in m[:4]]
+['user', 'assistant', 'user', 'assistant']
+>>> len(m)
+20
+===== tokens
+>>> tokens(m[:1])
+57
+>>> tokens(m)
+1400
+>>> tokens(m) > BUDGET
+True
+===== trim
+>>> short = trim(m)
+>>> len(short), tokens(short)
+(8, 564)
+>>> "BK-1005" in json.dumps(short)
+False
+>>> "email" in json.dumps(short)
+False
+>>> chat(short, ASK)
+'Which order is that?'
+===== summary
+>>> note, kept = summarise(m)
+>>> print(note)
+Summary: Jo Kim (C003).
+Wants email, never phone.
+BK-1005 (Small Engines): damaged cover.
+>>> s2 = SYSTEM + "\n" + note
+>>> tokens(kept, s2)
+601
+>>> chat(kept[:], ASK, s2)
+"BK-1005: new copy or refund. I'll email you."
+===== compare
+>>> q = user(ASK)
+>>> tokens(m + [q])
+1426
+>>> tokens(trim(m) + [q])
+590
+>>> tokens(kept + [q], s2)
+627
+===== save
+>>> m[3]["content"][0]["name"]
+'remember'
+>>> m[3]["content"][0]["input"]["value"]
+'email only, never phone'
+>>> for k, v in recall().items(): print(k, "=", v)
+
+contact = email only, never phone
+open_issue = BK-1005 damaged cover
+>>> DB.execute("SELECT COUNT(*) FROM facts").fetchone()
+(2,)
+===== setup2
+>>> from helper import *
+===== next-day
+>>> later = []
+>>> LATER
+'Jo again. Any news on my damaged cover?'
+>>> chat(later, LATER)
+'Which order is that?'
+===== recall
+>>> print(system_with_memory())
+You are Bookshop Helper for a small UK bookshop.
+Saved facts about this customer:
+- contact: email only, never phone
+- open_issue: BK-1005 damaged cover
+>>> chat([], LATER, system_with_memory())
+"BK-1005: new copy or refund. I'll email you."

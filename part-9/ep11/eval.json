@@ -1,0 +1,74 @@
+{
+ "fp32": {
+  "mb": 90.9,
+  "ms1": 2.1,
+  "ms_batch": 0.28,
+  "test": 46,
+  "hard": 30,
+  "changed": 0
+ },
+ "fp16": {
+  "mb": 45.5,
+  "ms1": 2.5,
+  "ms_batch": 2.51,
+  "test": 46,
+  "hard": 30,
+  "changed": 0
+ },
+ "bf16": {
+  "mb": 45.5,
+  "ms1": 3.12,
+  "ms_batch": 2.84,
+  "test": 46,
+  "hard": 30,
+  "changed": 0
+ },
+ "int8 weight-only": {
+  "mb": 58.7,
+  "ms1": 2.78,
+  "ms_batch": 0.28,
+  "test": 47,
+  "hard": 30,
+  "changed": 1
+ },
+ "int8 dynamic": {
+  "mb": 58.7,
+  "ms1": 6.68,
+  "ms_batch": 0.45,
+  "test": 47,
+  "hard": 30,
+  "changed": 1
+ },
+ "quantize_dynamic": {
+  "mb": 58.6,
+  "ms1": 2.87,
+  "ms_batch": 1.1,
+  "test": 46,
+  "hard": 30,
+  "changed": 5
+ },
+ "LLM.int8 t=6": {
+  "mb": 58.7,
+  "ms1": 6.52,
+  "ms_batch": 0.85,
+  "test": 46,
+  "hard": 30,
+  "changed": 0
+ },
+ "int8 t=0": {
+  "mb": 58.7,
+  "ms1": 5.18,
+  "ms_batch": 0.55,
+  "test": 47,
+  "hard": 30,
+  "changed": 1
+ },
+ "nf4": {
+  "mb": 53.8,
+  "ms1": 6.05,
+  "ms_batch": 2.84,
+  "test": 46,
+  "hard": 32,
+  "changed": 3
+ }
+}

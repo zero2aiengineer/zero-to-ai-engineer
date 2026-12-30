@@ -1,0 +1,96 @@
+## hook
+>>> import json
+>>> L = json.load(open("runs_ep22.json"))
+>>> sum(r["pass"] for r in L["A"]) / 40
+0.7
+>>> sum(r["pass"] for r in L["B"]) / 40
+0.95
+## ask
+>>> import os, time, anthropic
+>>> client = anthropic.Anthropic()
+>>> MODEL = os.environ["MODEL"]
+>>> def ask(client, msgs):
+...     t0 = time.perf_counter()
+...     m = client.messages.create(
+...         model=MODEL, max_tokens=300, messages=msgs)
+...     s = time.perf_counter() - t0
+...     return {"in": m.usage.input_tokens,
+...             "out": m.usage.output_tokens,
+...             "secs": round(s, 1)}
+>>> q = "How long does UK delivery take?"
+>>> ask(client, [{"role": "user", "content": q}])
+{'in': 1490, 'out': 160, 'secs': 0.5}
+## log
+>>> len(L["A"]), len(L["B"])
+(40, 40)
+>>> list(L["B"][0])
+['id', 'in', 'out', 'secs', 'pass']
+>>> r = L["B"][0]
+>>> r["in"], r["out"], r["secs"], r["pass"]
+(1490, 152, 1.9, 1)
+## price
+>>> PRICE = {"A": (0.62, 3.1), "B": (1.8, 9.0)}
+>>> def usd(r, v):
+...     i, o = PRICE[v]
+...     return (r["in"] * i + r["out"] * o) / 1e6
+>>> round(usd(r, "B"), 5)
+0.00405
+>>> cost = {v: sum(usd(r, v) for r in L[v])
+...         for v in "AB"}
+>>> {v: round(cost[v], 4) for v in "AB"}
+{'A': 0.0371, 'B': 0.1606}
+## p50
+>>> from statistics import median
+>>> t = {v: [r["secs"] for r in L[v]] for v in "AB"}
+>>> median(t["A"]), median(t["B"])
+(1.1, 2.55)
+>>> round(sum(t["B"]) / 40, 2)
+2.42
+## p95
+>>> from statistics import quantiles
+>>> def p95(xs):
+...     q = quantiles(xs, n=100, method="inclusive")
+...     return q[94]
+>>> round(p95(t["A"]), 2), round(p95(t["B"]), 2)
+(2.01, 3.5)
+>>> sum(s > 3.5 for s in t["B"])
+2
+>>> max(t["B"])
+4.0
+## percorrect
+>>> ok = {v: sum(r["pass"] for r in L[v])
+...       for v in "AB"}
+>>> ok
+{'A': 28, 'B': 38}
+>>> per = {v: cost[v] / ok[v] for v in "AB"}
+>>> {v: round(1000 * per[v], 2) for v in "AB"}
+{'A': 1.33, 'B': 4.23}
+## fails
+>>> round(cost["B"] / cost["A"], 1)
+4.3
+>>> round(per["B"] / per["A"], 1)
+3.2
+>>> 40 - ok["A"], round(1000 * cost["A"] / 40, 2)
+(12, 0.93)
+## report
+>>> def row(v):
+...     a, b = ok[v] / 40, 1000 * per[v]
+...     c, d = median(t[v]), p95(t[v])
+...     s = f"{a:5.0%}{b:10.2f}{c:7.2f}{d:7.2f}"
+...     print(v, s)
+>>> print("v  pass USD/1k ok  p50 s  p95 s")
+v  pass USD/1k ok  p50 s  p95 s
+>>> row("A"); row("B")
+A   70%      1.33   1.10   2.01
+B   95%      4.23   2.55   3.50
+## decide
+>>> RULE = {"pass": 0.90, "p95": 5.0, "usd": 10.0}
+>>> def ships(v):
+...     return (ok[v] / 40 >= RULE["pass"]
+...             and p95(t[v]) <= RULE["p95"]
+...             and 1000 * per[v] <= RULE["usd"])
+>>> ships("A"), ships("B")
+(False, True)
+>>> RULE["usd"] = 4.0
+>>> ships("B")
+False

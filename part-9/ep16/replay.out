@@ -1,0 +1,10 @@
+>>> d_tok.get_vocab() == tok.get_vocab()
+True
+>>> torch.equal(plain, fast)
+True
+>>> fast.shape[1] - n
+23
+>>> p_plain, p_fast   # hook counts
+(23, 4)
+>>> tok.decode(new, skip_special_tokens=True)
+'Standard UK delivery takes 3-5 working days from dispatch. Orders placed at weekends are dispatched on Monday.'

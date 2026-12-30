@@ -1,0 +1,13 @@
+question | gold | bm25 plain -> ctx | embed plain -> ctx
+What if you spell my name wrong? | terms#10 | 2 -> 2 | 3 -> 1
+How long does standard UK delivery take? | terms#6 | 5 -> 1 | 1 -> 1
+Who pays customs charges? | terms#6 | 1 -> 1 | 2 -> 1
+Can I return a signed copy? | terms#9 | 3 -> 2 | 1 -> 1
+Can I replace a lost gift card? | terms#11 | 1 -> 1 | 1 -> 1
+Can I use two discounts on one order? | terms#13 | 1 -> 1 | 1 -> 1
+Are you liable if a postal strike delays my parcel? | terms#14 | 1 -> 1 | 1 -> 1
+Can you refuse my order? | terms#3 | 1 -> 1 | 2 -> 1
+When is a pre-ordered book charged? | terms#5 | 1 -> 1 | 1 -> 1
+What happens to my ebooks when I close my account? | terms#2 | 1 -> 1 | 1 -> 1
+How long do refunds take after a return? | terms#8 | 1 -> 1 | 1 -> 1
+What does error BK-2210 mean? | terms#12 | 1 -> 1 | 1 -> 1

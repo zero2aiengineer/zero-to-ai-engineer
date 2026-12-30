@@ -1,0 +1,32 @@
+$ python licences19.py
+cross-encoder/ms-marco-MiniLM-L2-v2      MISSING (no local card)
+cross-encoder/ms-marco-MiniLM-L6-v2      MISSING (no local card)
+intfloat/multilingual-e5-small           mit
+sentence-transformers/all-MiniLM-L6-v2   apache-2.0
+$ python files19.py
+cross-encoder/ms-marco-MiniLM-L2-v2 | card: False | LICENSE/NOTICE files: none | datasets tag: 0 | base_model: None
+cross-encoder/ms-marco-MiniLM-L6-v2 | card: False | LICENSE/NOTICE files: none | datasets tag: 0 | base_model: None
+intfloat/multilingual-e5-small | card: True | LICENSE/NOTICE files: none | datasets tag: 0 | base_model: None
+sentence-transformers/all-MiniLM-L6-v2 | card: True | LICENSE/NOTICE files: none | datasets tag: 21 | base_model: ['nreimers/MiniLM-L6-H384-uncased']
+$ python check19.py
+FLAG ms-marco-MiniLM-L2-v2  no licence tag
+FLAG ms-marco-MiniLM-L6-v2  no licence tag
+ok   multilingual-e5-small  mit
+ok   all-MiniLM-L6-v2       apache-2.0 + 21 datasets
+2 flagged of 4
+exit 1
+$ python check19.py --saved
+ok   ms-marco-MiniLM-L2-v2  apache-2.0 + 1 dataset
+ok   ms-marco-MiniLM-L6-v2  apache-2.0 + 1 dataset
+ok   multilingual-e5-small  mit
+ok   all-MiniLM-L6-v2       apache-2.0 + 21 datasets
+FLAG router-candidate       other: not on list
+1 flagged of 5
+exit 1
+>>> meta["license"]
+'apache-2.0'
+>>> meta.get("license_name")
+>>> len(meta["datasets"])
+21
+>>> meta["datasets"][2]
+'ms_marco'

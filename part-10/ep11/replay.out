@@ -1,0 +1,91 @@
+===== kb
+>>> from rag import *
+>>> len(text_pages())
+18
+>>> IMAGES
+['delivery_zones.png', 'returns_flow.png', 'size_table.png']
+===== miss
+>>> T = Index(text_pages())
+>>> T.search("How much does delivery to Canada cost?", k=2)
+[('delivery-cost', 0.624), ('delivery-international', 0.479)]
+>>> pages = {d["source"]: d["text"] for d in T.docs}
+>>> pages["delivery-cost"][-44:]
+'. International delivery starts at GBP 9.99.'
+===== textidx
+>>> T.vecs.shape
+(18, 384)
+>>> T.vecs[0][:3].round(3)
+array([ 0.015, -0.031, -0.034], dtype=float32)
+>>> T.search("I forgot my password", k=1)
+[('account-password', 0.708)]
+===== recall
+>>> txt, img = split()
+>>> len(txt), len(img)
+(10, 10)
+>>> recall(T, 3, txt)
+(10, 10)
+>>> recall(T, 3, img)
+(0, 10)
+>>> T.search("What chest size is a medium T-shirt?", k=1)
+[('preorders', 0.05)]
+===== ocr
+>>> import json
+>>> ocr = json.load(open("ocr.json"))
+>>> ocr["delivery_zones.png"]["tesseract"][:2]
+['International delivery zones', '[BB 7 working days, GBP 9.99']
+>>> len(ocr["delivery_zones.png"]["tesseract"])
+4
+>>> ocr["delivery_zones.png"]["vision"][1:7]
+['Canada', 'Ireland', 'Germany', 'USA', 'France', 'Spaln']
+===== ocrrecall
+>>> A = Index(text_pages() + ocr_pages())
+>>> recall(A, 3, img)
+(9, 10)
+>>> recall(A, 3)
+(19, 20)
+>>> A.search("How much does delivery to Canada cost?", k=2)
+[('delivery-cost', 0.624), ('delivery_zones.png', 0.567)]
+===== lost
+>>> ocr["returns_flow.png"]["vision"][1:7]
+['Store credit', 'only', 'yes', 'Book arrived', 'Damaged?', 'no']
+>>> ocr["size_table.png"]["vision"][2:9]
+['S', 'M', 'L', 'XL', 'Chest (cm)', '88-93', '98-103']
+===== vision
+>>> from mm import *
+>>> q = "Cash or store credit for an opened book?"
+>>> reply, src, use = answer(q)
+>>> src
+['returns_flow.png', 'preorders']
+>>> json.load(open("last.json"))[:2]
+['[returns_flow.png]', 'image']
+>>> reply
+'An opened book gets store credit only, not a refund. [returns_flow.png]'
+===== cost
+>>> tokens("returns_flow.png")
+((800, 620), 667)
+>>> [tokens(f)[1] for f in IMAGES]
+[580, 667, 375]
+>>> round(667 * 1.80 / 1_000_000, 6)  # USD
+0.001201
+>>> round(10_000 * 667 * 1.80 / 1e6, 2)  # USD
+12.01
+===== cite
+>>> q = "How much does delivery to Canada cost?"
+>>> reply, src, use = answer(q)
+>>> src
+['delivery-cost', 'delivery_zones.png']
+>>> reply
+'Canada is a blue zone: 10 working days, GBP 12.99. [delivery_zones.png]'
+>>> cited(reply)
+['delivery_zones.png']
+>>> check(reply, src)
+'ok'
+===== citecheck
+>>> q = "Can I return a book given as a present?"
+>>> reply, src, use = answer(q)
+>>> src
+['returns-books', 'returns_flow.png']
+>>> reply
+'A gift is refunded to a gift card. [refunds]'
+>>> check(reply, src)
+"cites ['refunds'] but it was not retrieved"

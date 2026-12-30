@@ -1,0 +1,103 @@
+# outage
+>>> from client import ask, outage, config, stats
+>>> qs = ['Where is BK-1003?', 'Can I return a book?']
+>>> [ask(q, path='/ask-naive')[0] for q in qs]
+[200, 200]
+>>> outage('primary', 529)  # made-up outage
+>>> [ask(q, path='/ask-naive')[0] for q in qs]
+[500, 500]
+>>> ask(qs[0], path='/ask-naive')[1]
+{'error': 'Something went wrong'}
+# timeout
+>>> import time, anthropic
+>>> from fallback import primary, PRIMARY, once
+>>> anthropic.DEFAULT_TIMEOUT
+Timeout(connect=5.0, read=600, write=600, pool=600)
+>>> outage('primary', 'slow')  # made-up 5 s delay
+>>> q = 'Where is BK-1003?'
+>>> t0 = time.perf_counter()
+>>> try: once(primary, PRIMARY, q)
+... except anthropic.APITimeoutError as e: print(type(e).__name__)
+... 
+APITimeoutError
+>>> round(time.perf_counter() - t0, 1)
+2.0
+# retry
+>>> from fallback import call_with_retry
+>>> outage('primary', [529, 529])
+>>> trail = []
+>>> text = call_with_retry(primary, PRIMARY, q, trail=trail)
+>>> trail
+['529 wait 0.36', '529 wait 0.78', 'ok']
+>>> outage('primary', [400])
+>>> trail = []
+>>> try: call_with_retry(primary, PRIMARY, q, trail=trail)
+... except anthropic.BadRequestError as e: print(e.status_code)
+... 
+400
+>>> trail
+['400 no retry']
+# backoff
+>>> from fallback import backoff
+>>> [round(backoff(n), 2) for n in range(5)]
+[0.48, 0.73, 1.51, 3.17, 4.74]
+>>> outage('primary', [429])
+>>> trail = []
+>>> _ = call_with_retry(primary, PRIMARY, q, trail=trail)
+>>> trail
+['429 wait 1.00', 'ok']
+# backup
+>>> config(reset=True)
+{'route': False, 'breaker': True}
+>>> outage('primary', 529)
+>>> r = ask('Where is BK-1003?')[1]
+>>> r['source'], r['model']
+('backup', 'stub-backup')
+>>> r['trail']
+['529 wait 0.36', '529 wait 0.78', '529 give up', 'ok']
+>>> r['reply']
+'BK-1003 (Maps of the Sea) was dispatched. International delivery takes 7-14 working days.'
+# canned
+>>> outage('backup', 529)
+>>> r = ask('Where is BK-1003?')[1]
+>>> r['source'], r['trail']
+('cache', ['529 wait 0.48', '529 wait 0.73', '529 give up', '529 wait 0.38', '529 give up'])
+>>> r = ask('Can I pay by cheque?')[1]
+>>> r['source']
+'canned'
+>>> r['reply']
+"Sorry, the helper can't answer right now. Our support team answers chat 8 am to 8 pm, Mon to Sat (UK time)."
+# breaker
+>>> config(reset=True); outage('backup', 'ok')
+{'route': False, 'breaker': True}
+>>> for i in range(5):
+...     r = ask(q)[1]
+...     print(r['source'], r['ms'], r['trail'])
+... 
+backup 1453 ['529 wait 0.41', '529 wait 0.90', '529 give up', 'ok']
+backup 1066 ['529 wait 0.27', '529 wait 0.65', '529 give up', 'ok']
+backup 1314 ['529 wait 0.27', '529 wait 0.90', '529 give up', 'ok']
+backup 29 ['breaker open', 'ok']
+backup 33 ['breaker open', 'ok']
+>>> stats()['breaker']
+'open'
+>>> outage('primary', 'ok'); time.sleep(5)
+>>> stats()['breaker']
+'half-open'
+>>> r = ask(q)[1]
+>>> r['source'], stats()['breaker']
+('primary', 'closed')
+# route
+>>> from fallback import difficulty
+>>> difficulty('Is Maps of the Sea in stock?')
+'easy'
+>>> difficulty('BK-1003 and BK-1005 both came late')
+'hard'
+>>> config(route=True, reset=True)
+{'route': True, 'breaker': True}
+>>> r = ask('Is Maps of the Sea in stock?')[1]
+>>> r['route'], r['model']
+('easy', 'stub-small')
+>>> r = ask('Why did BK-1006 come in two boxes?')[1]
+>>> r['route'], r['model']
+('hard', 'stub-primary')

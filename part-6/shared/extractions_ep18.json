@@ -1,0 +1,546 @@
+{
+ "_note": "Hand-written EXAMPLE extractions for RAG #18 (Graph RAG). A model would write these in a real GraphRAG index; no model was called. One entry per public, current help page. relations: [source, target, description].",
+ "account-delete": {
+  "entities": [
+   [
+    "account",
+    "thing",
+    "A customer's Bookshop account"
+   ],
+   [
+    "ebook library",
+    "thing",
+    "The ebooks a customer owns"
+   ]
+  ],
+  "relations": [
+   [
+    "account",
+    "ebook library",
+    "closing it removes the library after 30 days"
+   ]
+  ]
+ },
+ "account-password": {
+  "entities": [
+   [
+    "account",
+    "thing",
+    "A customer's Bookshop account"
+   ],
+   [
+    "password",
+    "thing",
+    "The account sign-in secret"
+   ]
+  ],
+  "relations": [
+   [
+    "password",
+    "account",
+    "reset by an email link that works 30 minutes"
+   ]
+  ]
+ },
+ "cancel": {
+  "entities": [
+   [
+    "order",
+    "thing",
+    "A customer's purchase"
+   ],
+   [
+    "dispatch",
+    "event",
+    "When an order leaves the warehouse"
+   ],
+   [
+    "return",
+    "process",
+    "Sending items back"
+   ]
+  ],
+  "relations": [
+   [
+    "order",
+    "dispatch",
+    "can be cancelled until dispatch"
+   ],
+   [
+    "order",
+    "return",
+    "dispatched orders must be returned instead"
+   ]
+  ]
+ },
+ "contact": {
+  "entities": [
+   [
+    "support team",
+    "team",
+    "Answers customers"
+   ],
+   [
+    "chat",
+    "channel",
+    "8 am to 8 pm, Monday to Saturday"
+   ],
+   [
+    "email",
+    "channel",
+    "Replies within 2 working days"
+   ]
+  ],
+  "relations": [
+   [
+    "support team",
+    "chat",
+    "answers chat 8 am to 8 pm, Mon to Sat"
+   ],
+   [
+    "support team",
+    "email",
+    "replies to email within 2 working days"
+   ]
+  ]
+ },
+ "damaged": {
+  "entities": [
+   [
+    "damaged item",
+    "thing",
+    "A book that arrives damaged or wrong"
+   ],
+   [
+    "replacement",
+    "thing",
+    "A new copy sent free"
+   ],
+   [
+    "photo",
+    "thing",
+    "Proof of damage"
+   ]
+  ],
+  "relations": [
+   [
+    "damaged item",
+    "replacement",
+    "replaced free, no need to send it back"
+   ],
+   [
+    "damaged item",
+    "photo",
+    "report within 14 days with a photo"
+   ]
+  ]
+ },
+ "delivery-cost": {
+  "entities": [
+   [
+    "UK delivery",
+    "service",
+    "Delivery to UK addresses"
+   ],
+   [
+    "international delivery",
+    "service",
+    "Delivery outside the UK"
+   ],
+   [
+    "delivery charge",
+    "price",
+    "What delivery costs"
+   ]
+  ],
+  "relations": [
+   [
+    "UK delivery",
+    "delivery charge",
+    "free over GBP 25, else GBP 3.99"
+   ],
+   [
+    "international delivery",
+    "delivery charge",
+    "starts at GBP 9.99"
+   ]
+  ]
+ },
+ "delivery-express": {
+  "entities": [
+   [
+    "express delivery",
+    "service",
+    "Next-working-day UK delivery"
+   ],
+   [
+    "delivery charge",
+    "price",
+    "What delivery costs"
+   ],
+   [
+    "international delivery",
+    "service",
+    "Delivery outside the UK"
+   ]
+  ],
+  "relations": [
+   [
+    "express delivery",
+    "delivery charge",
+    "costs GBP 5.99"
+   ],
+   [
+    "express delivery",
+    "international delivery",
+    "not available for international addresses"
+   ]
+  ]
+ },
+ "delivery-international": {
+  "entities": [
+   [
+    "international delivery",
+    "service",
+    "Delivery outside the UK"
+   ],
+   [
+    "customs charges",
+    "price",
+    "Paid by the customer"
+   ],
+   [
+    "PO box",
+    "place",
+    "A postal box address"
+   ]
+  ],
+  "relations": [
+   [
+    "international delivery",
+    "customs charges",
+    "customs charges paid by the customer"
+   ],
+   [
+    "international delivery",
+    "PO box",
+    "cannot ship to PO boxes outside the UK"
+   ]
+  ]
+ },
+ "delivery-uk": {
+  "entities": [
+   [
+    "UK delivery",
+    "service",
+    "Delivery to UK addresses"
+   ],
+   [
+    "dispatch",
+    "event",
+    "When an order leaves the warehouse"
+   ]
+  ],
+  "relations": [
+   [
+    "UK delivery",
+    "dispatch",
+    "3-5 working days from dispatch"
+   ]
+  ]
+ },
+ "ebook-devices": {
+  "entities": [
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ],
+   [
+    "reading app",
+    "product",
+    "Reads ebooks on phones, tablets, computers"
+   ],
+   [
+    "account",
+    "thing",
+    "A customer's Bookshop account"
+   ]
+  ],
+  "relations": [
+   [
+    "ebook",
+    "reading app",
+    "read in the reading app"
+   ],
+   [
+    "account",
+    "reading app",
+    "up to 6 devices per account"
+   ]
+  ]
+ },
+ "gift-cards": {
+  "entities": [
+   [
+    "gift card",
+    "product",
+    "GBP 10, 25 or 50, valid 24 months"
+   ],
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ],
+   [
+    "physical book",
+    "product",
+    "A printed book"
+   ],
+   [
+    "delivery charge",
+    "price",
+    "What delivery costs"
+   ]
+  ],
+  "relations": [
+   [
+    "gift card",
+    "physical book",
+    "can pay for books"
+   ],
+   [
+    "gift card",
+    "ebook",
+    "can pay for ebooks"
+   ],
+   [
+    "gift card",
+    "delivery charge",
+    "cannot pay delivery charges"
+   ]
+  ]
+ },
+ "known-issues": {
+  "entities": [
+   [
+    "BK-1042",
+    "error",
+    "Payment card declined by the bank"
+   ],
+   [
+    "payment card",
+    "thing",
+    "A customer's card"
+   ],
+   [
+    "BK-2210",
+    "error",
+    "Ebook licence server busy"
+   ],
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ]
+  ],
+  "relations": [
+   [
+    "BK-1042",
+    "payment card",
+    "card declined by the bank"
+   ],
+   [
+    "BK-2210",
+    "ebook",
+    "licence server busy; retry the download"
+   ]
+  ]
+ },
+ "loyalty": {
+  "entities": [
+   [
+    "reader points",
+    "reward",
+    "1 point per GBP 1 spent"
+   ],
+   [
+    "order",
+    "thing",
+    "A customer's purchase"
+   ]
+  ],
+  "relations": [
+   [
+    "reader points",
+    "order",
+    "earned on spending; 100 points give GBP 1 off"
+   ]
+  ]
+ },
+ "preorders": {
+  "entities": [
+   [
+    "pre-order",
+    "thing",
+    "An order for an unreleased book"
+   ],
+   [
+    "dispatch",
+    "event",
+    "When an order leaves the warehouse"
+   ],
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ]
+  ],
+  "relations": [
+   [
+    "pre-order",
+    "dispatch",
+    "charged at dispatch, not at order"
+   ],
+   [
+    "pre-order",
+    "ebook",
+    "pre-ordered ebooks download on release day"
+   ]
+  ]
+ },
+ "refunds": {
+  "entities": [
+   [
+    "refund",
+    "process",
+    "Money back to the customer"
+   ],
+   [
+    "return",
+    "process",
+    "Sending items back"
+   ],
+   [
+    "payment method",
+    "thing",
+    "How the customer paid"
+   ]
+  ],
+  "relations": [
+   [
+    "return",
+    "refund",
+    "refund within 5 working days of the return arriving"
+   ],
+   [
+    "refund",
+    "payment method",
+    "paid to the original payment method"
+   ]
+  ]
+ },
+ "returns-books": {
+  "entities": [
+   [
+    "physical book",
+    "product",
+    "A printed book"
+   ],
+   [
+    "return",
+    "process",
+    "Sending items back"
+   ],
+   [
+    "refund",
+    "process",
+    "Money back to the customer"
+   ],
+   [
+    "returns label",
+    "thing",
+    "Free label printed from the account"
+   ]
+  ],
+  "relations": [
+   [
+    "physical book",
+    "return",
+    "returnable within 30 days if unused"
+   ],
+   [
+    "return",
+    "refund",
+    "a full refund"
+   ],
+   [
+    "return",
+    "returns label",
+    "free label, drop at any post office"
+   ]
+  ]
+ },
+ "returns-ebooks": {
+  "entities": [
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ],
+   [
+    "return",
+    "process",
+    "Sending items back"
+   ],
+   [
+    "support team",
+    "team",
+    "Answers customers"
+   ]
+  ],
+  "relations": [
+   [
+    "ebook",
+    "return",
+    "cannot be returned once downloaded"
+   ],
+   [
+    "ebook",
+    "support team",
+    "sends a working copy if faulty"
+   ]
+  ]
+ },
+ "student-discount": {
+  "entities": [
+   [
+    "student discount",
+    "reward",
+    "10% off with a verified student email"
+   ],
+   [
+    "physical book",
+    "product",
+    "A printed book"
+   ],
+   [
+    "ebook",
+    "product",
+    "A digital book"
+   ]
+  ],
+  "relations": [
+   [
+    "student discount",
+    "physical book",
+    "10% off physical books"
+   ],
+   [
+    "student discount",
+    "ebook",
+    "does not apply to ebooks"
+   ]
+  ]
+ }
+}

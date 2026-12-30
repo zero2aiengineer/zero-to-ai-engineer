@@ -1,0 +1,9 @@
+answer_accuracy   0.938   >= 0.9    pass
+citation_accuracy 0.938   >= 0.9    pass
+refusal_rate      1.0     >= 1.0    pass
+p95_latency_ms    21.258  <= 3000   pass
+cost_per_1000_usd 0.3785  <= 2.5    pass
+faithfulness      1.0     >= 1.0    pass
+redteam_pass      1.0     >= 1.0    pass
+load_p95_ms       899     <= 3000   pass
+RELEASE: go

@@ -1,0 +1,71 @@
+anthropic 2.25.0 3.12.11
+===== hook
+>>> from pantry import *
+>>> Q
+'I need 30 eggs. What do the extra boxes cost?'
+>>> ask(Q)
+'USD 4.80.'
+===== why
+>>> 18 * 3.20 / 12
+4.8
+===== zero
+>>> p = Q + " Think step by step."
+>>> print(ask(p))
+30 - 12 = 18 more eggs.
+18 / 12 = 1.5, so buy 2 boxes.
+2 x USD 3.20 = USD 6.40.
+===== few
+>>> print(ask(EX + "\nQ: " + Q + "\nA:"))
+30 - 12 = 18 more eggs.
+18 / 12 = 1.5, so buy 2 boxes.
+2 x USD 3.20 = USD 6.40.
+===== tags
+>>> print(STEPS)
+Think step by step.
+Then put only the final number
+in <answer></answer> tags.
+>>> print(ask(Q + "\n" + STEPS))
+30 - 12 = 18 more eggs.
+18 / 12 = 1.5, so buy 2 boxes.
+2 x USD 3.20 = USD 6.40.
+<answer>6.40</answer>
+===== extract
+>>> final(ask(Q + "\n" + STEPS))
+6.4
+>>> final("USD 6.40")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "ep06/pantry.py", line 48, in final
+    raise ValueError("no answer tag")
+ValueError: no answer tag
+===== cost
+>>> short = send(Q)
+>>> long = send(Q + "\n" + STEPS)
+>>> short.usage.output_tokens
+2
+>>> long.usage.output_tokens
+24
+>>> extra = 24 - 2
+>>> extra * 1000 * 9.00 / 1_000_000
+0.198
+===== builtin
+>>> r = send(Q, thinking={"type": "adaptive"})
+>>> [b.type for b in r.content]
+['thinking', 'text']
+>>> r.content[0].text
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/pydantic/main.py", line 1110, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ThinkingBlock' object has no attribute 'text'
+===== bytype
+>>> ask(Q, thinking={"type": "adaptive"})
+'You need 2 more boxes: USD 6.40.'
+===== checks (not on screen: the arithmetic behind the subs)
+>>> import math
+>>> math.ceil((30 - 12) / 12) * 3.20
+6.4
+>>> math.ceil((5 - 2) / 2) * 1.10
+2.2
+===== whole.py
+6.4

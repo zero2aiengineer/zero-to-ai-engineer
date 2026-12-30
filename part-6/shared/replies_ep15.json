@@ -1,0 +1,58 @@
+{
+ "_note": "Hand-written EXAMPLES for RAG #15. No model wrote these. replies = example replies to q03; questions = example questions an LLM might generate from each reply alone; verdicts = example judge verdicts per claim against the top-2 retrieved pages (returns-books, damaged).",
+ "question": "How many days do I have to return a paperback?",
+ "replies": {
+  "C": "You have 30 days from delivery, and the returns label is free.",
+  "A": "You have 30 days from delivery, and you pay the return postage.",
+  "B": "Print a free returns label from your account. Then drop the parcel at any post office.",
+  "D": "Standard UK delivery takes 3-5 working days."
+ },
+ "verdicts": {
+  "You have 30 days from delivery": [
+   "Page says 30 days of delivery.",
+   "Yes"
+  ],
+  "the returns label is free": [
+   "Page says the label is free.",
+   "Yes"
+  ],
+  "you pay the return postage": [
+   "Page says the label is free.",
+   "No"
+  ],
+  "Print a free returns label from your account": [
+   "Page says this.",
+   "Yes"
+  ],
+  "Then drop the parcel at any post office": [
+   "Page says any post office.",
+   "Yes"
+  ],
+  "Standard UK delivery takes 3-5 working days": [
+   "No page here gives delivery times.",
+   "No"
+  ]
+ },
+ "questions": {
+  "C": [
+   "How long do I have to return a book?",
+   "Is the returns label free?",
+   "How many days do I have to send a book back?"
+  ],
+  "A": [
+   "How long do I have to return a book?",
+   "Who pays for return postage?",
+   "How many days do I get to return an item?"
+  ],
+  "B": [
+   "How do I return a book?",
+   "Where do I get a returns label?",
+   "Where do I drop off my return parcel?"
+  ],
+  "D": [
+   "How long does UK delivery take?",
+   "How many working days is standard delivery?",
+   "When will my order arrive?"
+  ]
+ }
+}

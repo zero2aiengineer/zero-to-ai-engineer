@@ -1,0 +1,88 @@
+## problem / before
+>>> route(["Has BK-1003 shipped yet?"])
+['account']
+>>> route(["Do you deliver on Saturdays?"])
+['account']
+>>> route(["Can I preorder Small Habits?"])
+['returns']
+>>> len(train), len(test)
+(126, 54)
+## weight
+>>> W.shape
+torch.Size([384, 384])
+>>> show(W[0, :4])
+[-0.1486, 0.0436, 0.0856, 0.0242]
+>>> f"{count(model.encoder):,}"
+'22,713,216'
+>>> tok.vocab_size
+30522
+>>> cfg.num_hidden_layers, cfg.hidden_size
+(6, 384)
+>>> size_mb(model)
+90.9
+## head
+>>> model.head.weight.shape
+torch.Size([6, 384])
+>>> count(model.head)
+2310
+>>> show(model.head.weight[0, :4])
+[0.0159, -0.0202, -0.0021, 0.0283]
+>>> accuracy(test)
+0.111
+## loss + gradient (one step by hand)
+>>> x, y = next(batches(train, 16))
+>>> loss = loss_fn(model(x), y)
+>>> loss
+tensor(1.8669, grad_fn=<NllLossBackward0>)
+>>> loss.backward()
+>>> tiny(W.grad[0, :4])
+[-6.7e-05, -0.00019, 3.6e-05, -5.6e-05]
+>>> opt.step()
+>>> show(W[0, :4])
+[-0.1485, 0.0437, 0.0855, 0.0243]
+## loop
+>>> for epoch in range(4):
+...     for x, y in batches(train, 16):
+...         loss = loss_fn(model(x), y)
+...         opt.zero_grad()
+...         loss.backward()
+...         opt.step()
+...         losses.append(round(loss.item(), 3))
+... 
+[loop time: 1.6 s, local, one machine, CPU]
+>>> len(losses)
+32
+>>> losses[:4]
+[1.584, 1.413, 1.43, 1.03]
+>>> losses[-4:]
+[0.035, 0.039, 0.019, 0.02]
+218
+## after
+>>> accuracy(test)
+0.87
+>>> accuracy(train)
+1.0
+>>> route(["Has BK-1003 shipped yet?"])
+['orders']
+>>> route(["Do you deliver on Saturdays?"])
+['delivery']
+>>> route(["Can I preorder Small Habits?"])
+['stock']
+>>> show(W[0, :4])
+[-0.147, 0.0434, 0.0861, 0.0247]
+>>> moved(before, model)
+'22,565,359 of 22,713,216'
+>>> change(before, model)
+{'embeddings': 0.1, 'layer 0': 1.32, 'layer 1': 1.31, 'layer 2': 1.36, 'layer 3': 1.55, 'layer 4': 1.73, 'layer 5': 2.11}
+>>> tok.vocab_size
+30522
+>>> cfg.num_hidden_layers, cfg.hidden_size
+(6, 384)
+>>> f"{count(model):,}"
+'22,715,526'
+>>> size_mb(model)
+90.9
+>>> len(wrong(test))
+7
+>>> wrong(test)[:2]
+[('where can i see my past orders?', 'account', 'returns'), ('Stars Over Lisbon arrived damaged, what now? thanks', 'returns', 'stock')]

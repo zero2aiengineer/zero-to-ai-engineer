@@ -1,0 +1,17 @@
+INVOICE INV-LW-2610
+From: Larkspur Wholesale (made-up supplier)
+To: The Bookshop (made up)
+Date: 2026-10-01
+
+9780000000035  Maps of the Sea          55 x GBP  12.10 = GBP   665.50
+9780000000073  Atlas of Rain            65 x GBP   9.90 = GBP   643.50
+9780000000114  Slow Roads North         45 x GBP   7.14 = GBP   321.30
+9780000000097  Python for Gardeners     45 x GBP   8.24 = GBP   370.80
+9780000000115  How Clouds Work          35 x GBP   4.39 = GBP   153.65
+9780000000116  The Tiny Universe        50 x GBP   7.14 = GBP   357.00
+
+Copies: 295
+Total: GBP 2511.75
+
+Terms
+Damaged copies are replaced at half the unit cost if reported within 30 days of delivery.

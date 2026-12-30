@@ -1,0 +1,21 @@
+{
+ "field_accuracy": {
+  "tesseract": 0.667,
+  "vision OCR": 0.925,
+  "routed": 0.992
+ },
+ "accepted_but_wrong": [],
+ "mean_cer": {
+  "tesseract": 0.134,
+  "vision OCR": 0.02
+ },
+ "usd_per_receipt": {
+  "all model": 0.001854,
+  "OCR first": 0.00036
+ },
+ "median_ms": {
+  "tesseract": 124.0,
+  "vision OCR": 392.5,
+  "vision model": 378.0
+ }
+}

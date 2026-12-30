@@ -1,0 +1,3 @@
+dtype torch.bfloat16 layers 32 kv_heads 5 head_dim 64
+formula bytes/token 40960 x 1000 = 40960000
+measured cache bytes 40960000 shape (1, 5, 1000, 64)

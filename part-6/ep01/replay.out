@@ -1,0 +1,54 @@
+===== ask
+>>> from help import pages, search
+>>> from bot import ask, build
+>>> from tokens import count
+>>> q = "Can I return a book after 3 weeks?"
+>>> ask(q)
+'Most shops allow 14 days, so probably not.'
+===== code
+>>> ask("What does error BK-1042 mean?")
+'BK-1042 is probably a network error.'
+===== recent
+>>> pages["returns-books"]["updated"]
+'2026-10-15'
+>>> pages["known-issues"]["updated"]
+'2026-11-20'
+===== prompt
+>>> page = pages["returns-books"]
+>>> ask(q, [page])
+'Yes. You have 30 days, with a free label.'
+===== paste
+>>> everything = list(pages.values())
+>>> len(everything)
+20
+>>> count(build(q, everything))
+701
+===== cost
+>>> PRICE = 1.80 / 1_000_000
+>>> DAY = 10_000
+>>> n = count(build(q, everything))
+>>> round(n * DAY * PRICE, 2)
+12.62
+===== clash
+>>> ask(q, everything)
+'You have 14 days, and you pay the postage.'
+===== retrieve
+>>> b = "What does error BK-1042 mean?"
+>>> for page, score in search(b):
+...     print(page, score)
+... 
+known-issues 8.68
+student-discount 2.82
+===== augment
+>>> top = [pages[i] for i, _ in search(b)]
+>>> count(build(b, top))
+92
+>>> count(build(b, everything))
+701
+>>> ask(b, top)
+'Your bank declined the card. Try another.'
+>>> round(count(build(b, top)) * DAY * PRICE, 2)
+1.66
+===== whole.py
+701 92
+Your bank declined the card. Try another.

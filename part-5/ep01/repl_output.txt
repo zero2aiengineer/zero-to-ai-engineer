@@ -1,0 +1,28 @@
+>>> len(cases)
+10
+>>> cases[1]["question"]
+'Can I return an ebook?'
+>>> cases[1]["must_include"]
+'cannot be returned'
+>>> replies["c02"]
+'Yes, you can return an ebook within 30 days for a full refund.'
+>>> passes(cases[0], replies["c01"])
+True
+>>> passes(cases[1], replies["c02"])
+False
+>>> replies["c10"]
+'Your order 55120 was dispatched yesterday and will arrive tomorrow.'
+>>> "cannot be returned" in "Ebooks cannot be returned."
+True
+>>> "30 days" in "30 Days"
+False
+>>> passed
+7
+>>> passed / len(cases)
+0.7
+>>> failed
+['c02', 'c05', 'c10']
+>>> replies["c05"]
+'Delivery to France takes 3-5 working days.'
+>>> cases[4]["must_include"]
+'7-14 working days'

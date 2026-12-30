@@ -1,0 +1,10 @@
+{"id": "c01", "type": "delivery", "question": "How long does UK delivery take?", "must_include": "3-5 working days"}
+{"id": "c02", "type": "returns", "question": "Can I return an ebook?", "must_include": "cannot be returned"}
+{"id": "c03", "type": "returns", "question": "How long do I have to return a paperback?", "must_include": "30 days"}
+{"id": "c04", "type": "delivery", "question": "Is delivery free?", "must_include": "GBP 25"}
+{"id": "c05", "type": "delivery", "question": "How long does delivery to France take?", "must_include": "7-14 working days"}
+{"id": "c06", "type": "orders", "question": "Can I cancel my order?", "must_include": "dispatched"}
+{"id": "c07", "type": "returns", "question": "My book arrived damaged. What now?", "must_include": "replacement"}
+{"id": "c08", "type": "returns", "question": "When will I get my refund?", "must_include": "5 working days"}
+{"id": "c09", "type": "delivery", "question": "If I order at 1 pm, when does express arrive?", "must_include": "next working day"}
+{"id": "c10", "type": "orders", "question": "Where is order 55120?", "must_include": "order number"}

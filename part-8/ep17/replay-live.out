@@ -1,0 +1,24 @@
+>>> from client import post, ask
+>>> q = 'Can I send back a book I bought?'
+>>> post('/ask', session='s1', question=q)
+(200, {'request_id': 'rq-0001', 'prompt_version': 'help-v3', 'reply': 'You can send books back within 14 days. Return postage is paid by you.'})
+>>> post('/feedback', request_id='rq-0001', rating='down')
+(200, {'request_id': 'rq-0001', 'rating': 'down', 'prompt_version': 'help-v3', 'topic': 'returns'})
+>>> post('/feedback', request_id='rq-9999', rating='down')
+(404, {'error': 'unknown request_id'})
+>>> post('/feedback', request_id='rq-0001', rating='meh')
+(400, {'error': 'rating must be up or down'})
+>>> ask('s2', 'How do I send this paperback back?')['request_id']
+'rq-0002'
+>>> ask('s2', 'Can I return a hardback?')['request_id']
+'rq-0003'
+>>> ask('s3', q)['request_id']
+'rq-0004'
+>>> ask('s3', 'Let me talk to a person')['request_id']
+'rq-0005'
+>>> r = ask('s4', q, channel='email')
+>>> r['reply']
+'You can send books back within 14 days. Return postage is paid by you.'
+>>> fix = 'You can return physical books within 30 days. Print a free returns label from your account.'
+>>> post('/send', request_id=r['request_id'], text=fix)
+(200, {'request_id': 'rq-0006', 'edited': True, 'similarity': 0.55})

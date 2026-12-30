@@ -1,0 +1,245 @@
+===== slow
+>>> from service import serve, BASE
+>>> srv = serve()
+# Bookshop Helper on 127.0.0.1:8968
+>>> import httpx, time
+>>> t0 = time.perf_counter()
+>>> httpx.post(f"{BASE}/digest", timeout=5)
+Traceback (most recent call last):
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 126, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_api.py", line 304, in post
+    return request(
+           ^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_api.py", line 109, in request
+    return client.request(
+           ^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+>>> round(time.perf_counter() - t0, 1)
+5.1
+===== wasted
+>>> time.sleep(4)
+>>> from service import SERVER_LOG
+>>> from client import calls
+>>> SERVER_LOG
+['digest: 20 summaries in 8.1 s']
+>>> calls()
+20
+>>> httpx.post(f"{BASE}/digest", timeout=5)
+Traceback (most recent call last):
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 126, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_api.py", line 304, in post
+    return request(
+           ^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_api.py", line 109, in request
+    return client.request(
+           ^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "~/.cache/uv/archive-v0/hJ5H1z018_WTIzKxyH9zS/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+>>> time.sleep(4)
+>>> calls()
+40
+===== submit
+>>> r = httpx.post(f"{BASE}/jobs")
+>>> r.status_code
+202
+>>> r.json()
+{'job_id': 'job_bea41a', 'status': 'queued'}
+>>> round(r.elapsed.total_seconds(), 3)
+0.008
+===== poll
+>>> jid = r.json()["job_id"]
+>>> httpx.get(f"{BASE}/jobs/{jid}").json()
+{'status': 'queued', 'done': 0, 'total': 20}
+>>> time.sleep(3)
+>>> httpx.get(f"{BASE}/jobs/{jid}").json()
+{'status': 'queued', 'done': 0, 'total': 20}
+===== worker
+>>> from client import start_worker, tail
+>>> w = start_worker()
+>>> time.sleep(3)
+>>> httpx.get(f"{BASE}/jobs/{jid}").json()
+{'status': 'running', 'done': 4, 'total': 20}
+>>> tail(2)
+[pid 84728] job_bea41a: step 3/20 saved
+[pid 84728] job_bea41a: step 4/20 saved
+===== steps
+>>> from client import wait_until
+>>> wait_until(jid, 20); time.sleep(0.3)
+>>> httpx.get(f"{BASE}/jobs/{jid}").json()
+{'status': 'done', 'done': 20, 'total': 20}
+>>> out = httpx.get(f"{BASE}/jobs/{jid}/result").json()
+>>> len(out["summaries"])
+20
+>>> out["summaries"][8]
+'UK delivery times: Standard UK delivery takes 3-5 working days from dispatch.'
+===== crash
+>>> import os, signal
+>>> n_before = calls()
+>>> j2 = httpx.post(f"{BASE}/jobs").json()["job_id"]
+>>> wait_until(j2, 7)
+>>> os.kill(w.pid, signal.SIGKILL)
+>>> w.wait()
+-9
+>>> time.sleep(1)
+>>> httpx.get(f"{BASE}/jobs/{j2}").json()
+{'status': 'running', 'done': 7, 'total': 20}
+>>> tail(2)
+[pid 84728] job_b4e465: step 6/20 saved
+[pid 84728] job_b4e465: step 7/20 saved
+===== resume
+>>> n0 = calls()
+>>> w2 = start_worker()
+>>> wait_until(j2, 20); time.sleep(0.3)
+>>> httpx.get(f"{BASE}/jobs/{j2}").json()
+{'status': 'done', 'done': 20, 'total': 20}
+>>> tail(1, has="resume")
+[pid 85096] job_b4e465: resume, 7 steps already saved
+>>> calls() - n0
+13
+>>> calls() - n_before
+21
+===== batchwhy
+>>> std = 2000 * (120 * 1.80 + 5 * 9.00) / 1e6
+>>> std, std / 2
+(0.522, 0.261)
+===== batch
+>>> from reviews_ep18 import reviews
+>>> from batch import req, wait_for, tag, client
+>>> rs = reviews()
+>>> len(rs)
+2000
+>>> reqs = [req(r) for r in rs]
+>>> b = client.messages.batches.create(requests=reqs)
+>>> b.id[:16], b.processing_status
+('msgbatch_example', 'in_progress')
+>>> b.request_counts.processing
+2000
+===== results
+>>> b = wait_for(b.id)
+>>> b.processing_status, b.request_counts.succeeded
+('ended', 2000)
+>>> res = list(client.messages.batches.results(b.id))
+>>> [x.custom_id for x in res[:3]]
+['R0162', 'R0563', 'R1878']
+>>> tags = {x.custom_id: tag(x) for x in res}
+>>> tags["R0001"], rs[0]["text"]
+('positive', 'Great gift, well packed.')
+>>> from collections import Counter
+>>> dict(Counter(tags.values()))
+{'negative': 468, 'positive': 1212, 'delivery': 320}
+-9

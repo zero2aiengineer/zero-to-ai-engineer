@@ -1,0 +1,37 @@
+ 0.420 s  message_start 
+ 0.420 s  content_block_start 
+ 0.420 s  ping 
+ 0.694 s  content_block_delta 'Your '
+ 0.725 s  content_block_delta 'order '
+ 0.756 s  content_block_delta 'BK-1003 '
+ 0.792 s  content_block_delta 'is '
+ 0.820 s  content_block_delta 'dispatched. '
+ 0.851 s  content_block_delta 'You '
+ 0.882 s  content_block_delta 'can '
+ 0.914 s  content_block_delta 'return '
+ 0.947 s  content_block_delta 'physical '
+ 0.977 s  content_block_delta 'books '
+ 1.010 s  content_block_delta 'within '
+ 1.042 s  content_block_delta '30 '
+ 1.074 s  content_block_delta 'days '
+ 1.106 s  content_block_delta 'of '
+ 1.138 s  content_block_delta 'delivery, '
+ 1.170 s  content_block_delta 'as '
+ 1.202 s  content_block_delta 'long '
+ 1.234 s  content_block_delta 'as '
+ 1.266 s  content_block_delta 'they '
+ 1.298 s  content_block_delta 'are '
+ 1.330 s  content_block_delta 'unused.'
+ 1.330 s  content_block_stop 
+ 1.330 s  message_delta 
+ 1.330 s  message_stop 
+--- raw SSE, first 3 events (curl -N)
+event: message_start
+data: {"type": "message_start", "message": {"id": "msg_ex13", "type": "message", "role": "assistant", "content": [], "model": "placeholder-model-id", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 129, "output_tokens": 1}}}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: ping
+data: {"type": "ping"}
+

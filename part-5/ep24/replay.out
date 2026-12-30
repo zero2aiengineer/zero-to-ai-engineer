@@ -1,0 +1,77 @@
+## log
+>>> import json
+>>> LOG = "logs_ep24.jsonl"
+>>> L = [json.loads(x) for x in open(LOG)]
+>>> len(L)
+8240
+>>> t = L[3866]
+>>> t["id"], t["day"], t["time"], t["version"]
+('t03867', 'Thu', '09:59', 'v3')
+>>> t["question"]
+'Do you send orders to Ireland?'
+>>> t["reply"]
+'Yes! Delivery takes 3-5 working days.'
+## otel
+>>> t["in"], t["out"]
+(446, 12)
+## sample
+>>> import random
+>>> def sample(d, share=0.10):
+...     day = [t for t in L if t["day"] == d]
+...     rng = random.Random("ep24-" + d)
+...     return rng.sample(day, k=round(share*len(day)))
+>>> len([x for x in L if x["day"] == "Thu"])
+1260
+>>> s = sample("Thu")
+>>> len(s)
+126
+>>> t in s
+True
+## checks
+>>> from checks import failed
+>>> failed(t)
+['right_days']
+>>> failed(L[0])
+[]
+## rate
+>>> bad = [x for x in s if failed(x)]
+>>> k, n = len(s) - len(bad), len(s)
+>>> k, n
+(97, 126)
+>>> round(k / n, 3)
+0.77
+>>> from wilson import wilson
+>>> lo, hi = wilson(k, n)
+>>> round(lo, 3), round(hi, 3)
+(0.689, 0.835)
+## alert
+>>> from rules import verdict
+>>> verdict(lo, hi)
+'ALERT'
+>>> verdict(0.80, 0.926)
+'look'
+>>> verdict(0.905, 0.982)
+'ok'
+## look
+>>> from collections import Counter
+>>> sat = [x for x in sample("Sat") if failed(x)]
+>>> len(sat)
+13
+>>> Counter(x["version"] for x in sat)
+Counter({'v3': 12, 'v4': 1})
+>>> Counter(x["version"] for x in sample("Sat"))
+Counter({'v4': 69, 'v3': 36})
+## group
+>>> from collections import Counter
+>>> bad = [x for d in ("Thu", "Fri")
+...        for x in sample(d) if failed(x)]
+>>> len(bad)
+63
+>>> Counter(c for x in bad for c in failed(x))
+Counter({'no_status': 27, 'right_days': 25, 'short': 12})
+>>> for c in ("no_status", "right_days"):
+...     qs = Counter(x["question"] for x in bad
+...                  if c in failed(x))
+...     print(c, qs.most_common(1))
+no_status [("my order hasn't arrived yet", 12)]
+right_days [('how long to ship to France', 9)]

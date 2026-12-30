@@ -1,0 +1,78 @@
+{"text": "Dear Bookshop Helper team, I placed order BK-1093 on the 2nd and would be grateful for an update on its status. Kind regards, J.", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "hv u sent BK-1078 yet?? need it 4 sat", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "My nephew's birthday is on Sunday and I ordered a present from you about a week ago, but the confirmation email only says it is being prepared. Is it actually going to leave soon?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I was wondering whether it is still possible to add a second book to the order I placed this morning", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "BK-1066. status?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Please could you stop BK-1081 from going out, I've bought it elsewhere", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The courier's website says my parcel was handed over yesterday but your page still shows nothing for BK-1059", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "wheres my stuff, paid ages ago", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Dear Sir or Madam, the book I received on Tuesday has water damage along the bottom edge. Please advise how I may obtain a replacement.", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "pages 40-72 r missing from my copy, want a new 1", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I bought a cookbook as a gift and my sister already has it. It is still in the wrapping. What do I need to do to get my money back?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "You sent me a German edition instead of the English one I ordered", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "refund pls, book fell apart after 1 read", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Could you confirm whether the refund for my returned parcel has been processed?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Is there a returns label I can print at home?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Good afternoon. Would you be able to tell me whether you deliver to the Channel Islands, and if so, what it costs?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do u ship 2 the netherlands", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I live on a farm with no street name and couriers often get lost. Can I leave instructions for whoever delivers?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "next day delivery possible?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "If I order on a Friday evening, when would it normally reach me in Leeds?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What do you charge to send a heavy box set to Northern Ireland?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Dear team, I am searching for a first edition of a 1950s poetry collection. Do you ever have rare books in?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "got any manga?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "My book club has chosen a novel that came out last month and we need eight copies. Could you tell me if you have that many?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "when is the new cookbook by that tv chef out in paperback", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Would it be possible to reserve the last copy you have of the atlas in the window?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "pre-order the next one in the series pls", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Out of stock online, is it on the shelf in your shop?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Dear Bookshop Helper, I would like to change the email address associated with my profile. Thank you.", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "cant log in, says wrong pw", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I moved house last month and every time I check out it still shows my old address in my profile. How do I change it?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "unsubscribe", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Please delete all my details and close my account.", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I remove the old card I saved last year?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Two-step sign-in is locking me out, help", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Dear Sir or Madam, I am writing to ask whether your shop would host a book launch for a local author in the spring.", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "r u open on bank holidays", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "We are a primary school and would love a bookseller to visit and talk to the children about reading. Is that something you ever do?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "do u buy second hand books", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have toilets in the shop?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Could you recommend something like a cosy crime series for my dad?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Are you hiring for Christmas?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I paid on Thursday and haven't heard anything since", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Has the parcel for BK-1072 been picked up by the courier?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I take one book off my order before you pack it?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "The email said dispatched but there's nothing on the tracking yet, BK-1085", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "It's been over a week since I bought three novels from you, are they coming?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Please hold off sending BK-1090, the house number is wrong", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "One of the books came with a bent cover, what can you do?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I received a children's book I never ordered", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How long does a refund take to show up?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "The binding is coming loose already, I'd like to exchange it", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can I send back a book I've started reading?", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "There's coffee spilled all over the parcel and the book inside is ruined", "reply": "{\"label\": \"returns\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you post abroad, say to Italy?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How long does standard postage usually take?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is there a charge for delivering to the Scottish Highlands?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can a neighbour take the parcel in if I'm out?", "reply": "{\"label\": \"orders\"}", "hand_written_mistake": true, "example_reply": true}
+{"text": "Do you offer a tracked option?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What's the cheapest way to get books sent to my office?", "reply": "{\"label\": \"delivery\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Are there any signed copies left of The Lighthouse Keeper?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I'm looking for a Welsh-language picture book, do you have any?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "When will Maps of the Sea be back?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is the boxed set of the trilogy available?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Could you keep a copy behind the counter until Saturday?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you carry poetry from small presses?", "reply": "{\"label\": \"stock\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "My password reset link has expired", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How can I see what I bought last year?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "I want to change the name on my profile", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Too many promotional emails, how do I turn them off?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Someone changed my password without me", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "How do I sign out of all my devices?", "reply": "{\"label\": \"account\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you have a loyalty scheme?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "What time do you close on Saturdays?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Is the shop wheelchair accessible?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you run a writing group?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Do you price-match other shops?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}
+{"text": "Can you suggest a gift for someone who loves gardening?", "reply": "{\"label\": \"other\"}", "hand_written_mistake": false, "example_reply": true}

@@ -1,0 +1,71 @@
+[[10  2]
+ [ 3  5]]
+precision 0.714  recall 0.625
+---
+[[12  0]
+ [ 3  5]]
+precision 1.000  recall 0.625
+---
+## flags
+>>> flags.count("bad")
+7
+>>> len(flags)
+20
+
+## accuracy
+>>> truth = ["bad"] * 10 + ["ok"] * 190
+>>> flags = ["ok"] * 200
+>>> accuracy_score(truth, flags)
+0.95
+>>> recall_score(truth, flags, pos_label="bad")
+0.0
+
+## labels
+>>> truth[:5]
+['ok', 'ok', 'bad', 'bad', 'ok']
+>>> flags[:5]
+['ok', 'bad', 'bad', 'ok', 'ok']
+
+## matrix
+>>> print(confusion_matrix(truth, flags,
+...     labels=["ok", "bad"]))
+[[10  2]
+ [ 3  5]]
+
+## read
+>>> m = confusion_matrix(truth, flags, labels=["ok", "bad"])
+>>> tn, fp, fn, tp = m.ravel().tolist()
+>>> tn, fp, fn, tp
+(10, 2, 3, 5)
+
+## alarm
+>>> replies["r02"]["reply"]
+'Delivery takes three to five working days.'
+>>> labels["r02"], flags[1]
+('ok', 'bad')
+
+## miss
+>>> replies["r04"]["reply"]
+'Paperbacks cannot be returned; ebooks can.'
+>>> labels["r04"], flags[3]
+('bad', 'ok')
+
+## precision
+>>> 5 / (5 + 2)
+0.7142857142857143
+>>> precision_score(truth, flags, pos_label="bad")
+0.7142857142857143
+
+## recall
+>>> 5 / (5 + 3)
+0.625
+>>> recall_score(truth, flags, pos_label="bad")
+0.625
+
+## extremes
+>>> allbad = ["bad"] * 20
+>>> recall_score(truth, allbad, pos_label="bad")
+1.0
+>>> precision_score(truth, allbad, pos_label="bad")
+0.4
+

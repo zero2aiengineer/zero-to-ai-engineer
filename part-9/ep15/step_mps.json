@@ -1,0 +1,47 @@
+[
+ {
+  "device": "mps",
+  "context": 128,
+  "step_off_ms": 34.4,
+  "step_on_ms": 8.9,
+  "prefill_ms": 29.7,
+  "prefill_tok_s": 4315,
+  "ratio": 3.9
+ },
+ {
+  "device": "mps",
+  "context": 256,
+  "step_off_ms": 57.2,
+  "step_on_ms": 9.2,
+  "prefill_ms": 53.1,
+  "prefill_tok_s": 4819,
+  "ratio": 6.2
+ },
+ {
+  "device": "mps",
+  "context": 512,
+  "step_off_ms": 102.7,
+  "step_on_ms": 9.2,
+  "prefill_ms": 96.7,
+  "prefill_tok_s": 5293,
+  "ratio": 11.1
+ },
+ {
+  "device": "mps",
+  "context": 1024,
+  "step_off_ms": 198.2,
+  "step_on_ms": 9.9,
+  "prefill_ms": 189.3,
+  "prefill_tok_s": 5408,
+  "ratio": 19.9
+ },
+ {
+  "device": "mps",
+  "context": 2048,
+  "step_off_ms": 416.2,
+  "step_on_ms": 11.1,
+  "prefill_ms": 406.1,
+  "prefill_tok_s": 5043,
+  "ratio": 37.4
+ }
+]

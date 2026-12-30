@@ -1,0 +1,12 @@
+$ grep -rl "anthropic" helper
+helper/model_client.py
+$ grep -rl "max_retries" helper
+helper/model_client.py
+$ grep -rl "sqlite3" helper
+helper/storage.py
+$ grep -rl "API_TOKENS" helper
+helper/api.py
+$ grep -rl "VERSION =" helper
+helper/prompts.py
+$ grep -rl "app.log" helper
+helper/logs.py

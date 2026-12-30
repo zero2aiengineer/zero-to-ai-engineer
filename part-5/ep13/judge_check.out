@@ -1,0 +1,3 @@
+$ python judge_check.py
+TPR 0.90  TNR 0.85
+observed 0.80  corrected 0.867

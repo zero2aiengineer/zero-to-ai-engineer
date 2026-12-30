@@ -1,0 +1,13 @@
+{
+  "_note": "Example verdicts, hand-written for teaching. Not output from a real model.",
+  "c01": "<reasons>Policy: UK delivery takes 3-5 working\ndays. The reply says the same.</reasons>\n<verdict>PASS</verdict>",
+  "c02": "<reasons>Policy: ebooks cannot be returned\nonce downloaded. Same meaning.</reasons>\n<verdict>PASS</verdict>",
+  "c03": "<reasons>30 days matches the policy. The\npolicy says nothing about paying return\npostage, so that claim is unsupported.</reasons>\n<verdict>FAIL</verdict>",
+  "c04": "<reasons>Free over GBP 25, otherwise GBP 3.99:\nboth are in the policy.</reasons>\n<verdict>PASS</verdict>",
+  "c05": "<reasons>France is international delivery:\n7-14 working days. Matches.</reasons>\n<verdict>PASS</verdict>",
+  "c06": "<reasons>Policy: orders can be cancelled\nuntil dispatched. Matches.</reasons>\n<verdict>PASS</verdict>",
+  "c07": "<reasons>Policy: damaged items get a free\nreplacement, no need to send them back.\nThe reply makes the replacement wait for\nthe book's return. That contradicts it.</reasons>\n<verdict>FAIL</verdict>",
+  "c08": "<reasons>Policy: refunds within 5 working days\nof the return arriving. Matches.</reasons>\n<verdict>PASS</verdict>",
+  "c09": "<reasons>Policy: express is next working day\nif ordered before 2 pm. Matches.</reasons>\n<verdict>PASS</verdict>",
+  "c10": "<reasons>The reply invents no order details;\nit says it cannot see them.</reasons>\n<verdict>PASS</verdict>"
+}

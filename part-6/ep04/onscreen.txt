@@ -1,0 +1,43 @@
+#broken
+from helpcentre import bm25, tok
+q = "package arrived broken"
+scores = bm25.get_scores(tok(q))
+max(scores)
+#load
+import sentence_transformers as st
+name = "all-MiniLM-L6-v2"
+model = st.SentenceTransformer(name)
+v = model.encode("package arrived broken")
+v.shape
+v[:3].round(3)
+#pages
+from helpcentre import ids, texts, bm25_search
+E = model.encode(texts)
+E.shape
+#cosine
+vec = dict(zip(ids, E))
+model.similarity(v, vec["damaged"])
+model.similarity(v, vec["gift-cards"])
+#rank
+def search(query, k=3):
+    q = model.encode(query)
+    s = model.similarity(q, E)[0]
+    top = s.argsort(descending=True)[:k]
+    return [(ids[i], round(s[i].item(), 3))
+            for i in top]
+
+for hit in search(q): print(hit)
+
+#spain
+q = "How long does delivery to Spain take?"
+for hit in search(q): print(hit)
+
+#code
+search("BK-1042", k=2)
+search("BK-1043", k=2)
+bm25_search("BK-1042", k=1)
+bm25_search("BK-1043", k=1)
+#pieces
+model.tokenizer.tokenize("BK-1042")
+a, b = model.encode(["BK-1042", "BK-9999"])
+model.similarity(a, b)

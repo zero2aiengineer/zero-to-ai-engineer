@@ -1,0 +1,9 @@
+--> {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "helper", "version": "0.1"}}}
+<-- {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"bookshop","version":""}}}
+
+--> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+
+--> {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+<-- {"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Look up one order by id, e.g. BK-1005.","inputSchema":{"properties":{"order_id":{"type":"string"}},"required":["order_id"],"type":"object"},"name":"get_order"},{"description":"How many copies of a book are in stock.","inputSchema":{"properties":{"title":{"type":"string"}},"required":["title"],"type":"object"},"name":"check_stock"}]}}
+
+exit code 0

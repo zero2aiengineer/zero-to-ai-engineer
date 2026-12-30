@@ -1,0 +1,106 @@
+### sizes
+±10 points: 62 cases
+±5 points: 246 cases
+±3 points: 683 cases
+±2 points: 1537 cases
+±1 points: 6147 cases
+worst case p=0.5, ±5: 385
+### simulate
+25 0.32
+100 0.16
+400 0.078
+### power
+969.0 1.96 0.84
+### whole
+246 0.05
+25 0.32
+100 0.16
+400 0.078
+### replay
+## wobble
+>>> import numpy as np
+>>> rng = np.random.default_rng(18)
+>>> rng.binomial(10, 0.8, size=5) / 10
+array([0.8, 0.7, 0.9, 1. , 0.5])
+
+## stakes
+>>> sets = rng.binomial(10, 0.8, 10_000) / 10
+>>> np.percentile(sets, [2.5, 97.5])
+array([0.5, 1. ])
+
+## margin
+>>> round(margin(0.8, 10), 3)
+0.248
+>>> round(margin(0.8, 100), 3)
+0.078
+>>> round(margin(0.8, 1000), 3)
+0.025
+
+## guess
+>>> for p in (0.5, 0.7, 0.8, 0.9, 0.95):
+...     print(p, round(p * (1 - p), 4))
+... 
+0.5 0.25
+0.7 0.21
+0.8 0.16
+0.9 0.09
+0.95 0.0475
+
+## solve
+>>> p, m = 0.8, 0.05
+>>> n = 1.96**2 * p * (1 - p) / m**2
+>>> round(n, 2)
+245.86
+>>> math.ceil(n)
+246
+>>> round(margin(p, 246), 4)
+0.05
+
+## table
+>>> for m in (0.10, 0.05, 0.03, 0.02, 0.01):
+...     print(m, cases_needed(0.8, m))
+... 
+0.1 62
+0.05 246
+0.03 683
+0.02 1537
+0.01 6147
+>>> cases_needed(0.5, 0.05)
+385
+
+## simulate
+>>> import numpy as np
+>>> rng = np.random.default_rng(18)
+>>> for n in (25, 100, 400):
+...     rates = rng.binomial(n, 0.8, 10_000) / n
+...     lo, hi = np.percentile(rates, [2.5, 97.5])
+...     print(n, round(hi - lo, 3))
+... 
+25 0.32
+100 0.16
+400 0.078
+>>> for n in (25, 100, 400):
+...     print(n, round(2 * margin(0.8, n), 3))
+... 
+25 0.314
+100 0.157
+400 0.078
+
+## check
+>>> import numpy as np
+>>> rng = np.random.default_rng(246)
+>>> rates = rng.binomial(246, 0.8, 10_000) / 246
+>>> m = 1.96 * np.sqrt(rates * (1 - rates) / 246)
+>>> hit = np.abs(rates - 0.8) <= m
+>>> round(float(hit.mean()), 3)
+0.937
+
+## compare
+>>> from statistics import NormalDist
+>>> z = NormalDist().inv_cdf
+>>> round(z(0.975), 2), round(z(0.80), 2)
+(1.96, 0.84)
+>>> n = (z(0.975) + z(0.80))**2 * (1/9) / 0.03**2
+>>> round(n)
+969
+

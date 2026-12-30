@@ -1,0 +1,13 @@
+$ python recall.py
+recall@1 0.56
+recall@2 0.89
+recall@3 0.89
+missed at 3: ['c05']
+$ python faithful.py
+unfaithful: ['c02', 'c05', 'c10']
+faithfulness 0.70
+$ python rag_eval.py
+recall@1 0.56
+recall@2 0.89
+recall@3 0.89
+faithfulness 0.70

@@ -1,0 +1,226 @@
+===== blind
+>>> from naive import a, b
+>>> a.name, dict(a.attributes)
+('llm', {'model': 'example-model', 'tokens': 233})
+>>> b.name, dict(b.attributes)
+('call_claude', {'llm.model_name': 'example-model', 'usage_total': 187})
+>>> "prompt_version" in a.attributes
+False
+===== setup
+>>> from helper import *
+>>> srv = serve()
+>>> post("Where is BK-1004?", "C003")["answer"]
+'BK-1004: processing, placed 2026-12-22.'
+===== opname
+>>> spans = memory.get_finished_spans()
+>>> for s in spans: print(s.name, s.kind)
+chat example-model SpanKind.CLIENT
+execute_tool get_order SpanKind.INTERNAL
+chat example-model SpanKind.CLIENT
+POST /ask SpanKind.SERVER
+===== model
+>>> a = spans[0].attributes
+>>> a["gen_ai.operation.name"]
+'chat'
+>>> a["gen_ai.request.model"]
+'example-model'
+>>> a["gen_ai.response.id"]
+'msg_ex10006'
+===== usage
+>>> q = "Is Night Trains in stock?"
+>>> r = chat([{"role": "user", "content": q}], "v3")
+>>> u = r.usage
+>>> u.input_tokens, u.cache_read_input_tokens
+(8, 11)
+>>> b = memory.get_finished_spans()[-1].attributes
+>>> b["gen_ai.usage.input_tokens"]
+19
+===== finish
+>>> fr = "gen_ai.response.finish_reasons"
+>>> spans[0].attributes[fr]
+('tool_use',)
+>>> spans[2].attributes[fr]
+('end_turn',)
+>>> r.stop_reason
+'tool_use'
+===== tool
+>>> t = spans[1]
+>>> t.attributes["gen_ai.tool.call.id"]
+'toolu_ex0117'
+>>> t.parent.span_id == spans[3].context.span_id
+True
+===== optin
+>>> CAPTURE
+'NO_CONTENT'
+>>> "gen_ai.input.messages" in a
+False
+===== version
+>>> a["gen_ai.prompt.version"]
+'v3'
+>>> from traffic import TODAY
+>>> [post(q, u)["prompt"] for q, u in TODAY]
+['v4', 'v3', 'v4', 'v3', 'v4', 'v4', 'v3']
+>>> len(memory.get_finished_spans())
+33
+===== query
+>>> db = to_db(memory.get_finished_spans())
+>>> for row in db.execute(SQL): print(row)
+('v4', 8, 650)
+('v3', 9, 422)
+===== console exporter (one request)
+{
+    "name": "chat example-model",
+    "context": {
+        "trace_id": "0x7d12160a61dc338c6fc0f89f95f6fa0c",
+        "span_id": "0xfce0f9ad8b73686a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": "0x089a33de7be3d98e",
+    "start_time": "2026-12-25T07:14:35.955896Z",
+    "end_time": "2026-12-25T07:14:35.962759Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "example-model",
+        "gen_ai.request.max_tokens": 400,
+        "gen_ai.prompt.name": "bookshop-helper",
+        "gen_ai.prompt.version": "v3",
+        "gen_ai.response.id": "msg_ex20006",
+        "gen_ai.response.model": "example-model",
+        "gen_ai.response.finish_reasons": [
+            "tool_use"
+        ],
+        "gen_ai.usage.input_tokens": 17,
+        "gen_ai.usage.output_tokens": 9,
+        "gen_ai.usage.cache_read.input_tokens": 11
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "5606621c-326d-4c7f-aaf2-91d3cc9f2856",
+            "service.name": "bookshop-helper"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "execute_tool get_order",
+    "context": {
+        "trace_id": "0x7d12160a61dc338c6fc0f89f95f6fa0c",
+        "span_id": "0xa131740cb5a25c6c",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0x089a33de7be3d98e",
+    "start_time": "2026-12-25T07:14:35.963211Z",
+    "end_time": "2026-12-25T07:14:35.963381Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "get_order",
+        "gen_ai.tool.call.id": "toolu_ex0117",
+        "gen_ai.tool.type": "function"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "5606621c-326d-4c7f-aaf2-91d3cc9f2856",
+            "service.name": "bookshop-helper"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat example-model",
+    "context": {
+        "trace_id": "0x7d12160a61dc338c6fc0f89f95f6fa0c",
+        "span_id": "0x8c3042effb119fdb",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": "0x089a33de7be3d98e",
+    "start_time": "2026-12-25T07:14:35.963456Z",
+    "end_time": "2026-12-25T07:14:35.964685Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "example-model",
+        "gen_ai.request.max_tokens": 400,
+        "gen_ai.prompt.name": "bookshop-helper",
+        "gen_ai.prompt.version": "v3",
+        "gen_ai.response.id": "msg_ex20053",
+        "gen_ai.response.model": "example-model",
+        "gen_ai.response.finish_reasons": [
+            "end_turn"
+        ],
+        "gen_ai.usage.input_tokens": 64,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.usage.cache_read.input_tokens": 11
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "5606621c-326d-4c7f-aaf2-91d3cc9f2856",
+            "service.name": "bookshop-helper"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "POST /ask",
+    "context": {
+        "trace_id": "0x7d12160a61dc338c6fc0f89f95f6fa0c",
+        "span_id": "0x089a33de7be3d98e",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-25T07:14:35.955867Z",
+    "end_time": "2026-12-25T07:14:35.964750Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "http.request.method": "POST",
+        "http.route": "/ask"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "5606621c-326d-4c7f-aaf2-91d3cc9f2856",
+            "service.name": "bookshop-helper"
+        },
+        "schema_url": ""
+    }
+}
+===== opt-in: default
+NO_CONTENT
+None
+===== opt-in: span_only
+SPAN_ONLY
+('user', 'Where is BK-1004?')

@@ -1,0 +1,81 @@
+===== tuned
+>>> from lab import *
+>>> S5 = scores("testset-v1")
+>>> S5["fields_right"], S5["review_rate"]
+('314/320', 0.275)
+>>> S5["targets"]["review_rate"]
+[0.275, '<= 0.25', False]
+===== holdout
+>>> about("holdout")
+{'invoices': 30, 'scans': 10, 'new layouts': 10, 'planted': 5}
+>>> v = verify("holdout")
+>>> v["values_checked"]
+356
+>>> v["values_missing"], v["labels_agree"]
+([], True)
+===== first
+>>> H1 = scores("holdout-v1")
+>>> H1["fields_right"], H1["review_rate"]
+('237/240', 0.333)
+>>> H1["accepted_but_wrong_files"]
+['h29.pdf']
+>>> H1["planted_caught"], H1["planted_total"]
+(4, 5)
+>>> H1["model_calls_ok"]
+16
+===== perfield
+>>> wrong_fields("holdout-v1")
+{'supplier': 1, 'lines': 2}
+>>> evals("holdout-v1")["slices"]
+{'text': 1.0, 'scan': 0.963, 'new layouts': 0.975, 'old layouts': 0.994}
+>>> R1 = results("holdout-v1")
+>>> R1["h29.pdf"]["fields"]["supplier"]
+'Rosa Quill'
+===== precision
+>>> Q = evals("holdout-v1")["review"]
+>>> Q["precision"], Q["recall"]
+(0.6, 0.75)
+>>> Q["false_alarms"]
+['h02.pdf', 'h16.pdf', 'h23.pdf', 'h30.pdf']
+>>> line(R1, "h16.pdf", 1)
+'Maps of the Sea (hbk)'
+>>> Q["missed"]
+['h21.pdf', 'h29.pdf']
+===== attempt
+>>> ba("holdout")
+{'review': (0.333, 0.233), 'wrong': (1, 0), 'planted': ('4/5', '5/5')}
+>>> ba("fresh")
+{'review': (0.35, 0.2), 'wrong': (0, 0), 'planted': ('3/3', '3/3')}
+>>> evals("fresh-v2")["review_rate_95ci"]
+[0.081, 0.416]
+===== inject
+>>> [f for f in INJ if flags_v1(f)]
+['h27.pdf']
+>>> results("holdout-v2")["h21.pdf"]["reasons"]
+['instruction-like text in the document']
+>>> tests("injection")
+'4 passed'
+===== pii
+>>> s = "Tel 07700 900456  rosa.quill@example.com"
+>>> redact(s)
+'Tel [PHONE]  [EMAIL]'
+>>> purge_demo()
+['old.pdf']
+>>> tests("pii")
+'5 passed'
+===== cost
+>>> C = cost("fresh-v2-delay")
+>>> C["usd_per_doc"], C["share_needing_model"]
+(0.002806, 0.5)
+>>> C["usd_per_month"]
+{'plan (60 a week)': 0.73, 'made-up growth': 5.61}
+>>> scores("fresh-v2-delay")["docs_per_minute"]
+135.9
+===== gate
+>>> v, failed = gate("plan", "holdout-v1")
+>>> v, len(failed)
+('BLOCKED', 5)
+>>> failed[:3]
+['accepted_but_wrong', 'planted_caught', 'review_rate']
+>>> gate("v2", *V2)
+('OK', [])

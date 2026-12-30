@@ -1,0 +1,60 @@
+{"id": "m001", "type": "delivery", "text": "how long does delivery take"}
+{"id": "m002", "type": "delivery", "text": "when will my book arrive? ordered monday"}
+{"id": "m003", "type": "delivery", "text": "do you deliver to ireland"}
+{"id": "m004", "type": "delivery", "text": "is there free postage"}
+{"id": "m005", "type": "delivery", "text": "Hi, how much is delivery for one book?"}
+{"id": "m006", "type": "delivery", "text": "need it by friday, is express possible"}
+{"id": "m007", "type": "delivery", "text": "delivery to spain how long pls"}
+{"id": "m008", "type": "delivery", "text": "My parcel says dispatched 3 days ago, still nothing"}
+{"id": "m009", "type": "delivery", "text": "if i order tonight will it come tomorrow"}
+{"id": "m010", "type": "delivery", "text": "do u ship to the US"}
+{"id": "m011", "type": "delivery", "text": "whats the cutoff for next day"}
+{"id": "m012", "type": "delivery", "text": "How long does standard UK delivery take?"}
+{"id": "m013", "type": "delivery", "text": "is delivery free if i spend 20 quid"}
+{"id": "m014", "type": "delivery", "text": "can i get it delivered to my work instead"}
+{"id": "m015", "type": "delivery", "text": "ordered at 3pm with express, when does it come"}
+{"id": "m016", "type": "delivery", "text": "why is delivery 3.99"}
+{"id": "m017", "type": "delivery", "text": "delivery time to germany?"}
+{"id": "m018", "type": "delivery", "text": "do you deliver on saturdays"}
+{"id": "m019", "type": "returns", "text": "how do i return a book"}
+{"id": "m020", "type": "returns", "text": "can i return an ebook i bought by mistake"}
+{"id": "m021", "type": "returns", "text": "got the wrong book in my parcel"}
+{"id": "m022", "type": "returns", "text": "book came with torn cover"}
+{"id": "m023", "type": "returns", "text": "how long for refund after i send it back"}
+{"id": "m024", "type": "returns", "text": "can i return a book i started reading"}
+{"id": "m025", "type": "returns", "text": "Is there a time limit on returns?"}
+{"id": "m026", "type": "returns", "text": "return a gift without receipt?"}
+{"id": "m027", "type": "returns", "text": "ebook wont open on my reader, refund?"}
+{"id": "m028", "type": "returns", "text": "do i pay return postage"}
+{"id": "m029", "type": "returns", "text": "sent my return 2 weeks ago no refund yet"}
+{"id": "m030", "type": "returns", "text": "can i swap a book for a different one"}
+{"id": "m031", "type": "returns", "text": "pages missing from the middle!!"}
+{"id": "m032", "type": "returns", "text": "returned it 40 days after delivery, still ok?"}
+{"id": "m033", "type": "returns", "text": "refund to a different card please"}
+{"id": "m034", "type": "orders", "text": "can i cancel my order"}
+{"id": "m035", "type": "orders", "text": "where is order [order]"}
+{"id": "m036", "type": "orders", "text": "i ordered twice by mistake"}
+{"id": "m037", "type": "orders", "text": "how do i track my order"}
+{"id": "m038", "type": "orders", "text": "can i add a book to my order"}
+{"id": "m039", "type": "orders", "text": "order says processing for 2 days"}
+{"id": "m040", "type": "orders", "text": "cancel order [order] it hasnt shipped"}
+{"id": "m041", "type": "orders", "text": "only one of my two books came"}
+{"id": "m042", "type": "orders", "text": "did my order go through? no email"}
+{"id": "m043", "type": "orders", "text": "Can I change the quantity on my order?"}
+{"id": "m044", "type": "orders", "text": "what does dispatched mean"}
+{"id": "m045", "type": "orders", "text": "is order [order] on its way"}
+{"id": "m046", "type": "address", "text": "can i change the address on my order??"}
+{"id": "m047", "type": "address", "text": "wrong postcode on my order"}
+{"id": "m048", "type": "address", "text": "I moved, update delivery address for [order]"}
+{"id": "m049", "type": "address", "text": "send to my mums house instead"}
+{"id": "m050", "type": "address", "text": "typo in the street name, help"}
+{"id": "m051", "type": "address", "text": "can I change address after dispatch"}
+{"id": "m052", "type": "payment", "text": "card was charged twice"}
+{"id": "m053", "type": "payment", "text": "do you take paypal"}
+{"id": "m054", "type": "payment", "text": "payment failed but money left my account"}
+{"id": "m055", "type": "payment", "text": "can i pay in euros"}
+{"id": "m056", "type": "payment", "text": "is there a student discount"}
+{"id": "m057", "type": "other", "text": "do you buy used books"}
+{"id": "m058", "type": "other", "text": "whats the weather like"}
+{"id": "m059", "type": "other", "text": "can you recommend a good thriller"}
+{"id": "m060", "type": "other", "text": "are you a real person"}

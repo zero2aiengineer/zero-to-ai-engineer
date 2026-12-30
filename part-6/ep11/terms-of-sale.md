@@ -1,0 +1,1 @@
+../shared/terms-of-sale.md

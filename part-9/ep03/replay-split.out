@@ -1,0 +1,12 @@
+>>> from prep import *
+>>> clean = dedupe(load())
+>>> leaks(clean)
+(0, 50)
+>>> straddle(clean)  # near twins across the split
+97
+>>> score(clean)  # deduped, random split
+{'accuracy': 0.959, 'macro_f1': 0.923}
+>>> straddle(clean, split='group')
+0
+>>> score(clean, split='group')
+{'accuracy': 0.878, 'macro_f1': 0.802}

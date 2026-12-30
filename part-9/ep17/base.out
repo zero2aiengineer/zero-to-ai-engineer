@@ -1,0 +1,52 @@
+200 0.745 0.925 0.8437462121212123
+2 account-delete | account-password | Wipe me off your system completely
+2 account-delete | cancel | I'm done with you lot, how do I leave?
+2 account-delete | cancel | I want out, close me down
+4 account-delete | returns-books | Leaving the shop: what happens to stuff I bought digitally?
+2 account-delete | account-password | Erase my details and my login
+2 account-password | returns-ebooks | Link to get back in has run out
+5 cancel | damaged | Scrap what I just bought
+3 cancel | refunds | Bought by mistake an hour ago, reverse it
+5 cancel | delivery-cost | It hasn't shipped yet, can you drop it?
+5 delivery-cost | preorders | Will a cheap paperback cost me extra to send?
+2 delivery-express | contact | Order now, have it tomorrow?
+2 delivery-express | delivery-uk | Is there a speedy option?
+11 delivery-express | contact | Need it by tomorrow for a birthday
+4 delivery-express | preorders | Can I pay extra to get it sooner?
+2 delivery-express | delivery-cost | Priority shipping price?
+3 delivery-express | delivery-uk | Do you do quick delivery?
+4 delivery-express | loyalty | How much more for faster post?
+4 delivery-international | returns-books-2025 | How long to get a book to Japan?
+2 delivery-international | delivery-uk | Ordering from New Zealand, how many days?
+2 delivery-uk | delivery-express | When will my parcel turn up?
+2 delivery-uk | delivery-international | Standard shipping, how long?
+2 delivery-uk | contact | Do you cover the Highlands?
+4 delivery-uk | damaged | When should my book arrive in Leeds?
+2 delivery-uk | delivery-international | How long after it ships does it get here?
+3 ebook-devices | returns-ebooks | Where do I read what I downloaded?
+2 gift-cards | student-discount | Can I swap my voucher for money?
+2 gift-cards | student-discount | Use a voucher to pay for postage?
+5 gift-cards | student-discount | Can I buy an e-book with a voucher?
+2 gift-cards | delivery-cost | Can I put a voucher towards shipping?
+8 known-issues | refunds | Payment bounced, what now?
+2 known-issues | refunds | Bank said no when I paid
+5 loyalty | delivery-cost | What do I earn per pound?
+2 loyalty | gift-cards | How do I spend my rewards?
+2 loyalty | student-discount | Loyalty scheme details
+5 preorders | damaged | Reserving a book that isn't published
+3 refunds | returns-books | Will the money go back to my card?
+2 refunds | returns-books | Can you refund to a different card?
+2 returns-books-2025 | returns-books | What were the return rules last year?
+3 returns-books-2025 | refunds | Old return window, how many days?
+3 returns-books-2025 | refunds | Has the returns period changed?
+2 returns-books-2025 | returns-books | Archived returns rules
+2 returns-books-2025 | refunds | Earlier returns terms
+2 returns-books-2025 | returns-books | Before October, how long did I have to return?
+2 returns-books | damaged | How do I post a book back?
+2 returns-books | damaged | I want my money back for a book, how do I send it?
+3 returns-books | returns-books-2025 | Do I pay to send a book back?
+4 returns-ebooks | returns-books | Refund for a digital book I didn't like?
+6 returns-ebooks | returns-books | Undo a digital purchase?
+3 returns-ebooks | returns-books-2025 | Return policy for digital titles
+2 returns-ebooks | damaged | Bought an e-book by accident
+2 staff-refund-limits | refunds | When do I escalate a refund to a lead?

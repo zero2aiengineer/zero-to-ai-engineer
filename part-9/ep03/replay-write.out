@@ -1,0 +1,14 @@
+>>> from prep import *
+>>> from datasets import Dataset
+>>> train, test = group_split(dedupe(load()))
+>>> len(train), len(test)
+(193, 53)
+>>> rec = [to_chat(r) for r in train]
+>>> Dataset.from_list(rec).to_json('router_train.jsonl')
+23342
+>>> rec = [to_chat(r) for r in test]
+>>> Dataset.from_list(rec).to_json('router_test.jsonl')
+6161
+>>> import json
+>>> json.loads(open('router_train.jsonl').readline())
+{'messages': [{'role': 'user', 'content': 'reset my password please'}, {'role': 'assistant', 'content': 'account'}]}

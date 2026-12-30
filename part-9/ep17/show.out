@@ -1,0 +1,85 @@
+== sizes 20 pages; 120 train; 80 test; 120 ep09
+== overlap 0
+== near 0.832 | I want my money back for a book, how do I send it? | Do I pay to send a book back?
+== near 0.82 | Can I put a voucher towards shipping? | Use a voucher to pay for postage?
+== near 0.812 | My e-book file won't open | Broken e-book file, what now?
+== median nearest 0.589
+== test before {'n': 80, 'r1': 0.775, 'r3': 0.95, 'mrr': 0.867} after {'n': 80, 'r1': 0.825, 'r3': 0.988, 'mrr': 0.905}
+== ep09 before {'n': 120, 'r1': 0.9, 'r3': 0.983, 'mrr': 0.94} after {'n': 120, 'r1': 0.933, 'r3': 1.0, 'mrr': 0.964}
+== train before {'n': 120, 'r1': 0.725, 'r3': 0.908, 'mrr': 0.828} after {'n': 120, 'r1': 1.0, 'r3': 1.0, 'mrr': 1.0}
+== test misses before
+4 account-delete ['returns-books', 'returns-books-2025', 'damaged'] Leaving the shop: what happens to stuff I bought digitally?
+2 account-delete ['account-password', 'account-delete', 'cancel'] Erase my details and my login
+2 account-password ['returns-ebooks', 'account-password', 'account-delete'] Link to get back in has run out
+2 delivery-express ['contact', 'delivery-express', 'cancel'] Order now, have it tomorrow?
+3 delivery-express ['delivery-uk', 'delivery-international', 'delivery-express'] Do you do quick delivery?
+11 delivery-express ['contact', 'damaged', 'gift-cards'] Need it by tomorrow for a birthday
+2 delivery-international ['delivery-uk', 'delivery-international', 'delivery-express'] Ordering from New Zealand, how many days?
+2 delivery-uk ['delivery-international', 'delivery-uk', 'delivery-express'] Standard shipping, how long?
+4 delivery-uk ['damaged', 'returns-books-2025', 'preorders'] When should my book arrive in Leeds?
+2 delivery-uk ['delivery-express', 'delivery-uk', 'returns-books-2025'] When will my parcel turn up?
+2 gift-cards ['student-discount', 'gift-cards', 'account-delete'] Can I swap my voucher for money?
+2 gift-cards ['delivery-cost', 'gift-cards', 'student-discount'] Can I put a voucher towards shipping?
+8 known-issues ['refunds', 'returns-books-2025', 'damaged'] Payment bounced, what now?
+2 loyalty ['student-discount', 'loyalty', 'gift-cards'] Loyalty scheme details
+3 returns-books-2025 ['refunds', 'returns-books', 'returns-books-2025'] Old return window, how many days?
+2 returns-books-2025 ['returns-books', 'returns-books-2025', 'returns-ebooks'] Archived returns rules
+2 returns-books-2025 ['returns-books', 'returns-books-2025', 'refunds'] Before October, how long did I have to return?
+2 returns-books ['damaged', 'returns-books', 'returns-books-2025'] I want my money back for a book, how do I send it?
+== moves (test)
+better 15 worse 8 same 57
+4 -> 2 account-delete | before top3 ['returns-books', 'returns-books-2025', 'damaged'] | after top3 ['returns-ebooks', 'account-delete', 'preorders'] | Leaving the shop: what happens to stuff I bought digitally? 0.341 0.315
+2 -> 1 account-delete | before top3 ['account-password', 'account-delete', 'cancel'] | after top3 ['account-delete', 'account-password', 'cancel'] | Erase my details and my login 0.353 0.586
+2 -> 1 account-password | before top3 ['returns-ebooks', 'account-password', 'account-delete'] | after top3 ['account-password', 'account-delete', 'returns-books'] | Link to get back in has run out 0.233 0.247
+1 -> 3 damaged | before top3 ['damaged', 'returns-ebooks', 'returns-books'] | after top3 ['returns-books', 'returns-ebooks', 'damaged'] | Do I have to post back the broken copy? 0.507 0.237
+1 -> 2 damaged | before top3 ['damaged', 'returns-books', 'returns-books-2025'] | after top3 ['returns-ebooks', 'damaged', 'known-issues'] | Pages are ripped out of my new hardback 0.326 0.179
+1 -> 2 delivery-cost | before top3 ['delivery-cost', 'delivery-international', 'delivery-express'] | after top3 ['delivery-international', 'delivery-cost', 'delivery-express'] | What does it cost to ship outside the UK? 0.702 0.586
+2 -> 1 delivery-express | before top3 ['contact', 'delivery-express', 'cancel'] | after top3 ['delivery-express', 'delivery-uk', 'cancel'] | Order now, have it tomorrow? 0.342 0.409
+3 -> 2 delivery-express | before top3 ['delivery-uk', 'delivery-international', 'delivery-express'] | after top3 ['delivery-uk', 'delivery-express', 'cancel'] | Do you do quick delivery? 0.372 0.297
+11 -> 3 delivery-express | before top3 ['contact', 'damaged', 'gift-cards'] | after top3 ['contact', 'delivery-uk', 'delivery-express'] | Need it by tomorrow for a birthday 0.047 0.114
+2 -> 1 delivery-uk | before top3 ['delivery-international', 'delivery-uk', 'delivery-express'] | after top3 ['delivery-uk', 'delivery-international', 'delivery-express'] | Standard shipping, how long? 0.552 0.426
+4 -> 1 delivery-uk | before top3 ['damaged', 'returns-books-2025', 'preorders'] | after top3 ['delivery-uk', 'damaged', 'preorders'] | When should my book arrive in Leeds? 0.432 0.46
+2 -> 1 delivery-uk | before top3 ['delivery-express', 'delivery-uk', 'returns-books-2025'] | after top3 ['delivery-uk', 'preorders', 'contact'] | When will my parcel turn up? 0.424 0.371
+2 -> 1 gift-cards | before top3 ['student-discount', 'gift-cards', 'account-delete'] | after top3 ['gift-cards', 'refunds', 'staff-refund-limits'] | Can I swap my voucher for money? 0.296 0.394
+2 -> 1 gift-cards | before top3 ['delivery-cost', 'gift-cards', 'student-discount'] | after top3 ['gift-cards', 'delivery-cost', 'delivery-international'] | Can I put a voucher towards shipping? 0.36 0.487
+8 -> 2 known-issues | before top3 ['refunds', 'returns-books-2025', 'damaged'] | after top3 ['refunds', 'known-issues', 'damaged'] | Payment bounced, what now? 0.224 0.281
+2 -> 4 loyalty | before top3 ['student-discount', 'loyalty', 'gift-cards'] | after top3 ['gift-cards', 'student-discount', 'staff-refund-limits'] | Loyalty scheme details 0.261 0.164
+1 -> 2 preorders | before top3 ['preorders', 'cancel', 'delivery-express'] | after top3 ['delivery-express', 'preorders', 'cancel'] | Can I order the sequel before launch? 0.348 0.358
+3 -> 1 returns-books-2025 | before top3 ['refunds', 'returns-books', 'returns-books-2025'] | after top3 ['returns-books-2025', 'returns-books', 'delivery-uk'] | Old return window, how many days? 0.42 0.398
+2 -> 1 returns-books-2025 | before top3 ['returns-books', 'returns-books-2025', 'returns-ebooks'] | after top3 ['returns-books-2025', 'returns-books', 'returns-ebooks'] | Archived returns rules 0.336 0.431
+1 -> 2 returns-books-2025 | before top3 ['returns-books-2025', 'returns-books', 'refunds'] | after top3 ['delivery-uk', 'returns-books-2025', 'returns-books'] | Was it 14 days to send back before? 0.5 0.271
+1 -> 2 returns-books | before top3 ['returns-books', 'returns-ebooks', 'preorders'] | after top3 ['delivery-cost', 'returns-books', 'returns-books-2025'] | Is the returns label free? 0.321 0.25
+2 -> 1 returns-books | before top3 ['damaged', 'returns-books', 'returns-books-2025'] | after top3 ['returns-books', 'refunds', 'returns-ebooks'] | I want my money back for a book, how do I send it? 0.609 0.471
+1 -> 2 returns-ebooks | before top3 ['returns-ebooks', 'account-delete', 'known-issues'] | after top3 ['known-issues', 'returns-ebooks', 'ebook-devices'] | My e-book file won't open 0.519 0.369
+== moves (ep09)
+1 -> 3 damaged ['damaged', 'returns-books-2025', 'returns-ebooks'] ['returns-books', 'returns-ebooks', 'damaged'] | Do I have to post back a damaged copy?
+1 -> 2 delivery-cost ['delivery-cost', 'delivery-international', 'delivery-express'] ['delivery-international', 'delivery-cost', 'gift-cards'] | What do you charge to send abroad?
+2 -> 1 delivery-express ['contact', 'delivery-express', 'returns-ebooks'] ['delivery-express', 'contact', 'delivery-uk'] | Can I get it tomorrow?
+3 -> 1 delivery-express ['delivery-uk', 'delivery-international', 'delivery-express'] ['delivery-express', 'delivery-uk', 'delivery-international'] | What is the cut-off time for fast delivery?
+1 -> 3 delivery-express ['delivery-express', 'delivery-cost', 'delivery-international'] ['delivery-international', 'delivery-cost', 'delivery-express'] | Can I send express to France?
+12 -> 1 delivery-express ['preorders', 'returns-ebooks', 'returns-books-2025'] ['delivery-express', 'preorders', 'delivery-uk'] | I need the book quickly, is there a faster option?
+2 -> 1 delivery-international ['delivery-cost', 'delivery-international', 'preorders'] ['delivery-international', 'delivery-cost', 'preorders'] | Will I be charged customs fees?
+2 -> 1 known-issues ['damaged', 'known-issues', 'refunds'] ['known-issues', 'refunds', 'account-password'] | Payment failed, what should I do?
+5 -> 2 refunds ['returns-books', 'returns-books-2025', 'damaged'] ['returns-books', 'refunds', 'returns-ebooks'] | I returned a book last week, when is the refund?
+3 -> 1 returns-books-2025 ['returns-ebooks', 'damaged', 'returns-books-2025'] ['returns-books-2025', 'returns-books', 'returns-ebooks'] | What was the old returns window?
+3 -> 1 returns-books-2025 ['refunds', 'returns-books', 'returns-books-2025'] ['returns-books-2025', 'returns-books', 'delivery-uk'] | Did returns used to be 14 days?
+2 -> 1 returns-books-2025 ['staff-refund-limits', 'returns-books-2025', 'returns-books'] ['returns-books-2025', 'staff-refund-limits', 'returns-books'] | What was the 2025 returns policy?
+1 -> 2 returns-books-2025 ['returns-books-2025', 'returns-books', 'damaged'] ['returns-books', 'returns-books-2025', 'returns-ebooks'] | Old rules for sending books back?
+2 -> 1 returns-books ['damaged', 'returns-books', 'returns-books-2025'] ['returns-books', 'returns-ebooks', 'returns-books-2025'] | Can I send a book back?
+1 -> 2 returns-books ['returns-books', 'damaged', 'returns-books-2025'] ['returns-ebooks', 'returns-books', 'staff-refund-limits'] | I want a refund on an unused book
+== epoch losses (mean of steps)
+1 0.679 8
+2 0.269 8
+3 0.099 8
+4 0.035 8
+5 0.017 8
+6 0.011 8
+7 0.007 8
+8 0.005 8
+== secs 6.7
+== general similarity (cosine)
+0.64 0.658 | A man is playing a guitar. | Someone is playing music.
+0.738 0.757 | The cat sleeps on the sofa. | A kitten naps on the couch.
+0.757 0.752 | It is raining in Paris. | The weather in France is wet.
+0.036 0.032 | The train was late again. | Bananas are rich in potassium.
+0.012 0.01 | She cooked pasta for dinner. | The stock market fell today.

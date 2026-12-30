@@ -1,0 +1,62 @@
+===== vague
+>>> from pantry import ask, send, check, PROMPT
+>>> reply = ask("Tell me about the pantry.")
+>>> print(reply)
+## Your pantry
+- **Eggs:** 12, great for baking!
+- **Milk:** 2 cartons
+- **Rice:** 1 bag
+Would you like some recipe ideas?
+===== guess
+>>> round(3.20 + 1.10 + 4.50, 2)
+8.8
+>>> round(12*3.20 + 2*1.10 + 4.50, 2)
+45.1
+===== why
+>>> reply = "About USD 8.80."
+>>> float(reply)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+ValueError: could not convert string to float: 'About USD 8.80.'
+===== task
+>>> ask("Add up what the pantry cost, in USD.")
+'The total is USD 45.10.'
+===== context
+>>> p = "Add up what the pantry cost, in USD. "
+>>> p += "Each price is for the whole line."
+>>> ask(p)
+'The pantry cost USD 8.80 in total.'
+===== audience
+>>> p += " Reader: a busy shopper on a phone."
+>>> ask(p)
+'You spent USD 8.80 on eggs, milk and rice.'
+===== format
+>>> reply = ask(PROMPT)
+>>> reply
+'8.80'
+>>> float(reply)
+8.8
+===== length
+>>> p += " One sentence, under 15 words."
+>>> ask(p)
+'You spent USD 8.80 on eggs, milk and rice.'
+>>> r = send(p, max_tokens=5)
+>>> r.stop_reason
+'max_tokens'
+>>> r.content[0].text
+'You spent USD 8.80 on'
+===== unsure
+>>> ask("How much flour is left?")
+'You have about 1 kg of flour left.'
+>>> q = "How much flour is left?\n" + PROMPT
+>>> ask(q)
+'NOT IN LIST'
+===== test
+>>> check("8.80")
+True
+>>> check("About USD 8.80.")
+False
+>>> check("NOT IN LIST")
+True
+===== whole.py
+8.80

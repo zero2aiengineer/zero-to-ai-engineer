@@ -1,0 +1,79 @@
+===== wait
+>>> from pantry import *
+>>> Q = "Plan three meals."
+>>> t = time.perf_counter()
+>>> reply = ask(Q)
+>>> round(time.perf_counter() - t, 1)
+6.0
+>>> reply
+'Omelette, rice pudding, egg fried rice.'
+===== first
+>>> timings(Q)
+(0.5, 6.0)
+===== timeout
+>>> ask(Q, max_tokens=128000)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "pantry.py", line 23, in ask
+    r = client.messages.create(
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 1296, in create
+    timeout = self._client._calculate_nonstreaming_timeout(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.cache/uv/archive-v0/DHrnpM_PaaiCP4OnhR-Po/lib/python3.12/site-packages/anthropic/_base_client.py", line 970, in _calculate_nonstreaming_timeout
+    raise ValueError(
+ValueError: Streaming is required for operations that may take longer than 10 minutes. See https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#long-requests for more details
+===== flag
+>>> s = client.messages.create(model=MODEL,
+...     max_tokens=300, messages=msgs(Q),
+...     stream=True)
+>>> s.response.headers["content-type"]
+'text/event-stream'
+>>> type(s).__name__
+'Stream'
+===== parse
+>>> evs = list(events(open("saved.txt").read()))
+>>> len(evs)
+18
+>>> evs[3]["delta"]
+{'type': 'text_delta', 'text': 'Ome'}
+===== flow
+>>> [e["type"] for e in evs][:4]
+['message_start', 'content_block_start', 'ping', 'content_block_delta']
+>>> [e["type"] for e in evs][-4:]
+['content_block_delta', 'content_block_stop', 'message_delta', 'message_stop']
+===== delta
+>>> for ev in s:
+...     if ev.type == "content_block_delta":
+...         print(ev.delta.text, end="")
+... 
+Omelette, rice pudding, egg fried rice.===== stop
+>>> evs[-2]["delta"]["stop_reason"]
+'end_turn'
+>>> evs[-2]["usage"]
+{'output_tokens': 12}
+>>> evs[0]["message"]["usage"]["output_tokens"]
+1
+===== textstream
+>>> m = ask_live(Q)
+Omelette, rice pudding, egg fried rice.===== final
+>>> m.content[0].text
+'Omelette, rice pudding, egg fried rice.'
+>>> m.stop_reason
+'end_turn'
+>>> m.usage.output_tokens
+12
+===== errors
+>>> try:
+...     ask_live("busy: plan three meals")
+... except anthropic.APIStatusError as e:
+...     print("\n" + e.type)
+... 
+Omelette,
+overloaded_error
+===== whole.py
+Omelette, rice pudding, egg fried rice.
+end_turn 12

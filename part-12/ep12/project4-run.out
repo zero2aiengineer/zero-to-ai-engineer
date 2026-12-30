@@ -1,0 +1,156 @@
+== data
+{'rows': 600, 'exact_unique': 313, 'normalised': 180, 'templates': 48, 'train': 133, 'test': 47, 'hard': 42, 'templates_in_both': 0, 'hard_seen': 0}
+== example replies (hand-written stand-in for the large model)
+{'replies': 222, 'hand_written_mistakes': 13}
+== targets
+test_accuracy    min_vs_large       -0.05
+hard_accuracy    min_vs_large       -0.05
+invalid_labels   max                0
+p95_latency_ms   max                50
+monthly_cost     max_share_of_today 0.5
+fallback_rate    max                0.2
+== fallback problems []
+== risks
+R1 baseline.py::teacher_vs_labels    found
+R2 drift.py::chi2                    found
+R3 copyright11.py::check_models      found
+R4 privacy07.py::detect              found
+R5 plan.py::check_fallback           found
+R6 plan.py::check_fallback           found
+== candidates
+          base    train   weights dtype licence
+A   22,713,216    2,310   90.9 MB f32   apache-2.0
+B  134,515,008  464,256  269.0 MB bf16  apache-2.0
+== baseline (local stub, example replies)
+set      right    acc  invalid
+train  126/133  0.947        1
+test    45/47   0.957        0
+hard    38/42   0.905        0
+train wrong: [('Has BK-1004 shipped yet?', 'orders', None), ('How do I update my address?', 'account', 'delivery'), ('Do I pay for return postage?', 'returns', 'delivery'), ('Can you recommend a book for a', 'other', 'stock'), ('where can i see my past orders', 'account', 'orders'), ('refund still not here for BK-1', 'returns', 'orders'), ('can i preorder the clockmaker?', 'stock', 'orders')]
+test wrong: [('Is BK-1004 on its way', 'orders', 'delivery'), ('tracking for BK-1003 please', 'orders', 'delivery')]
+hard wrong: [('Can you tell me when my books ', 'orders', 'delivery'), ('Could you cancel BK-1050 befor', 'orders', 'returns'), ('Please send receipts to my new', 'account', 'orders'), ('Do you take payment by bank tr', 'other', 'account')]
+label noise in train: {'train': 133, 'disagree': 7, 'invalid': 1, 'share': 0.053}
+222 calls  input mean 318.6  max 329
+output mean 6.0  max 14  (estimate)
+per message  USD 0.000627  (made-up prices)
+today        USD 376.49 a month for 600,000
+plan         USD 109.50 server + 20% fallback
+           = USD 184.80 a month (49% of today)
+stub round trip p95 ms (local stub, not a model): 0.88
+Next: build it
+== training set (teacher labels)
+labels 133  invalid dropped 1  kept 132  disagree with shop 6
+== train on all teacher labels
+A trainable 2,310  loss step 1 1.802 → step 300 0.003  0.05 s (+ 0.26 s to embed)
+B trainable 464,256  loss epoch 1 1.705 → epoch 20 0.001  27.7 s
+== out-of-fold (5 folds by template; training set only)
+A agrees with teacher 116/132 = 0.879
+B agrees with teacher 90/132 = 0.682
+chosen: A
+threshold  to large  agree on the rest
+0.5          4/132   0.891
+0.6         10/132   0.902
+0.7         14/132   0.915
+0.8         17/132   0.913
+0.85        21/132   0.919
+0.9         29/132   0.942
+0.95        39/132   0.946
+picked 0.87: 26/132 to large (20%), agree 0.943  (0.95 not reached within the 20% cap)
+== held-out sets, scored once against the shop's labels
+model            test   hard
+large (stub)    45/47  38/42
+A teacher       45/47  31/42
+B teacher       37/47  25/42
+A shop          44/47  36/42
+== served on http://127.0.0.1:<free port>, threshold 0.87
+(200, {'label': 'orders', 'confidence': 0.998, 'routed_by': 'small', 'ms': 0.68})
+(200, {'label': 'account', 'confidence': 0.315, 'routed_by': 'large', 'ms': 66.0})
+empty text: 422
+test  right 47/47  small 40  large 7  human 0
+hard  right 37/42  small 26  large 16  human 0
+latency, round trip over HTTP (local, one machine)
+small  n 330  p50   1.92 ms  p95   4.73 ms
+large  n 115  p50   3.75 ms  p95  16.90 ms
+(large = small model + SDK call to the local stub, not a real model's time)
+log lines 556 keys ['confidence', 'large_label', 'routed_by', 'small_label', 'text_hash']
+servers stopped; wrote results/build.json
+Next: evaluate and ship
+== new held-out set (written for episode 12; never trained or tuned on)
+{'replies': 78, 'hand_written_mistakes': 5}
+{'messages': 42, 'labels': {'orders': 8, 'returns': 7, 'delivery': 6, 'stock': 7, 'account': 7, 'other': 7}, 'styles': {'formal': 6, 'textspeak': 11, 'story': 7, 'polite': 9, 'fragment': 9}, 'overlap': {'train': 0, 'test': 0, 'hard': 0, 'slice': 0}, 'sha256_12': 'f4fa96ee4f66'}
+large only (stub): {'test': '45/47', 'hard': '38/42', 'new': '39/42'}
+== v1 (episode 11 router, unchanged)
+test   right 47/47  small 40  large 7  human 0  fallback 15%
+hard   right 37/42  small 26  large 16  human 0  fallback 38%
+new    right 37/42  small 33  large 9  human 0  fallback 21%
+new by style: {'formal': '6/6', 'textspeak': '11/11', 'story': '6/7', 'polite': '6/9', 'fragment': '8/9'}
+== one attempt: + 36 hard-style teacher labels, threshold re-picked on folds
+slice labels 36 invalid 0 disagree with shop 2
+training 168  out-of-fold agree 146/168  threshold 0.87  fallback on folds 33/168  0.95 met False
+== v2 (candidate)
+test   right 47/47  small 42  large 5  human 0  fallback 11%
+hard   right 40/42  small 31  large 11  human 0  fallback 26%
+new    right 40/42  small 33  large 9  human 0  fallback 21%
+new by style: {'formal': '6/6', 'textspeak': '11/11', 'story': '7/7', 'polite': '7/9', 'fragment': '9/9'}
+== drift: training (out-of-fold) vs new set
+v1 {'table': [[45, 22, 18, 37, 5, 5], [9, 6, 8, 8, 5, 6]], 'chi2': 12.6, 'dof': 5, 'p': 0.028, 'cells_expected_under_5': 2, 'low_train': 0.197, 'low_new': 0.214, 'median_train': 0.991, 'median_new': 0.978, 'ks_p': 0.055, 'alerts': ['low confidence']}
+v2 {'table': [[53, 27, 23, 43, 11, 11], [9, 6, 6, 8, 7, 6]], 'chi2': 8.3, 'dof': 5, 'p': 0.14, 'cells_expected_under_5': 2, 'low_train': 0.196, 'low_new': 0.214, 'median_train': 0.993, 'median_new': 0.986, 'ks_p': 0.48, 'alerts': ['low confidence']}
+== rollback drill: ROUTER_MODE=large_only
+new    right 39/42  small 0  large 42  human 0  fallback 100%
+== the six risks from plan/risks.yaml
+R1 {'disagree': 8, 'of': 168}
+R2 {'alerts': ['low confidence']}
+R3 {'all-MiniLM-L6-v2': 'apache-2.0', 'read_from': 'card'}
+R4 {'texts': 210, 'hits': 0, 'types': []}
+R5 {'problems': []}
+R6 {'label': 'other', 'routed_by': 'human'}
+servers stopped; wrote results/eval.json  (next: python -m distil.gate)
+== gate: v1, targets plan
+  PASS  test_accuracy   47/47 vs 45            gap >= -0.05
+  PASS  hard_accuracy   37/42 vs 38            gap >= -0.05
+  PASS  new_accuracy    37/42 vs 39            gap >= -0.05
+  PASS  invalid_labels  0                      <= 0
+  PASS  p95_latency_ms  3.52                   <= 50
+  PASS  fallback_test   7/47 = 0.149           <= 0.2
+  FAIL  fallback_hard   16/42 = 0.381          <= 0.2
+  FAIL  fallback_new    9/42 = 0.214           <= 0.2
+  FAIL  monthly_cost    0.505 of today         <= 0.5
+RELEASE: BLOCKED (3 failed)
+gate exit 1
+== gate: v2, targets plan
+  PASS  test_accuracy   47/47 vs 45            gap >= -0.05
+  PASS  hard_accuracy   40/42 vs 38            gap >= -0.05
+  PASS  new_accuracy    40/42 vs 39            gap >= -0.05
+  PASS  invalid_labels  0                      <= 0
+  PASS  p95_latency_ms  5.24                   <= 50
+  PASS  fallback_test   5/47 = 0.106           <= 0.2
+  FAIL  fallback_hard   11/42 = 0.262          <= 0.2
+  FAIL  fallback_new    9/42 = 0.214           <= 0.2
+  FAIL  monthly_cost    0.505 of today         <= 0.5
+RELEASE: BLOCKED (3 failed)
+gate exit 1
+== gate: v1, targets v2
+  PASS  test_accuracy   47/47 vs 45            gap >= -0.05
+  PASS  hard_accuracy   37/42 vs 38            gap >= -0.05
+  PASS  new_accuracy    37/42 vs 39            gap >= -0.05
+  PASS  invalid_labels  0                      <= 0
+  PASS  p95_latency_ms  3.52                   <= 50
+  PASS  fallback_test   7/47 low 0.074         <= 0.2
+  FAIL  fallback_hard   16/42 low 0.25         <= 0.2
+  PASS  fallback_new    9/42 low 0.117         <= 0.2
+  PASS  monthly_cost    0.408 of today         <= 0.5
+RELEASE: BLOCKED (1 failed)
+gate exit 1
+== gate: v2, targets v2
+  PASS  test_accuracy   47/47 vs 45            gap >= -0.05
+  PASS  hard_accuracy   40/42 vs 38            gap >= -0.05
+  PASS  new_accuracy    40/42 vs 39            gap >= -0.05
+  PASS  invalid_labels  0                      <= 0
+  PASS  p95_latency_ms  5.24                   <= 50
+  PASS  fallback_test   5/47 low 0.046         <= 0.2
+  PASS  fallback_hard   11/42 low 0.153        <= 0.2
+  PASS  fallback_new    9/42 low 0.117         <= 0.2
+  PASS  monthly_cost    0.408 of today         <= 0.5
+RELEASE: OK (0 failed)
+shipped v2 → models/
+gate exit 0

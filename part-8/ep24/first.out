@@ -1,0 +1,25 @@
+$ python check.py   # helper v1
+FAIL observe  /healthz answers 200
+     -> got 404
+FAIL observe  every response has a request id
+     -> missing on 3 of 3
+PASS observe  each request logs JSON with ms
+PASS safety   long input refused, no model call
+PASS safety   another customer's order refused
+FAIL privacy  logs hold no email address
+     -> 1 email(s) in helper.log
+FAIL cost     a daily budget is set
+     -> budget is None
+PASS cost     every log line has token counts
+FAIL reliable fallback when the model is down
+     -> got 500
+PASS change   the prompt version is logged
+FAIL change   kill switch turns AI off
+     -> the model was still called
+PASS change   eval gate passes (6/6)
+TODO owners   an owner is paged, and agreed
+TODO owners   incident runbook, rehearsed
+TODO owners   docs: purpose, limits, owners
+6/12 checks pass; 0/3 signed
+launch: NO
+exit 1

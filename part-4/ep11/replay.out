@@ -1,0 +1,59 @@
+===== wait
+>>> from pantry import ask, send, timed
+>>> import time
+>>> t0 = time.perf_counter()
+>>> reply = ask("Plan a week of meals.")
+>>> round(time.perf_counter() - t0, 1)
+6.1
+>>> len(reply.split())
+113
+===== ttft
+>>> t = timed("Plan a week of meals.")
+>>> round(t.ttft, 1)
+0.5
+===== tps
+>>> t.out
+113
+>>> round(t.gen, 1)
+5.6
+>>> round((t.out - 1) / t.gen)
+20
+>>> round(t.total, 1)
+6.1
+===== math
+>>> def wait(out): return 0.5 + out / 50
+>>> 
+>>> wait(40)
+1.3
+>>> wait(400)
+8.5
+===== shorter
+>>> q = "Plan a week of meals. In 3 sentences."
+>>> t2 = timed(q)
+>>> t2.out
+19
+>>> round(t2.total, 1)
+1.4
+===== maxtok
+>>> p = "Plan a week of meals."
+>>> r = send(p, max_tokens=8)
+>>> r.stop_reason
+'max_tokens'
+>>> r.content[0].text
+'Mon: rice with fried eggs and a glass '
+===== stream
+>>> round(t.ttft, 1), round(t.total, 1)
+(0.5, 6.1)
+===== measure
+>>> import statistics as st
+>>> runs = [1.2] * 18 + [1.3, 4.9]
+>>> round(st.mean(runs), 2)
+1.39
+>>> st.median(runs)
+1.2
+>>> round(st.quantiles(runs, n=20)[-1], 2)
+4.72
+>>> max(runs)
+4.9
+===== whole.py
+0.5 6.1

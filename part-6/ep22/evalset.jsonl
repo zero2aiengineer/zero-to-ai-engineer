@@ -1,0 +1,10 @@
+{"q": "Why does my list grow every time I call the function?", "gold": ["python-lists#mutable-default-arguments"]}
+{"q": "My program crashed looking up a name that isn't in my dict.", "gold": ["python-dicts#keyerror"]}
+{"q": "How do I insert a value into some text?", "gold": ["python-strings#f-strings"]}
+{"q": "Is it safe to paste my secret key into the script?", "gold": ["python-env#keys-in-environment-variables"]}
+{"q": "How do I merge the keyword and vector result lists?", "gold": ["rag-hybrid#rrf"]}
+{"q": "What if my request has too many tokens?", "gold": ["llm-tokens#context-window"]}
+{"q": "What is max_tokens?", "gold": ["llm-apis#a-messages-request"]}
+{"q": "What does __repr__ return?", "gold": ["python-classes#repr"]}
+{"q": "What is BK-1042?", "gold": ["rag-bm25#exact-codes"]}
+{"q": "What does **kwargs collect?", "gold": ["python-functions#args-and-kwargs"]}

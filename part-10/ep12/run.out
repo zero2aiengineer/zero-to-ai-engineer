@@ -1,0 +1,165 @@
+Installed 31 packages in 205ms
+30 orders; BK-1101 ... BK-1123
+r01.png easy clean 597x382 BK-1001 13.98
+r02.png easy clean 597x382 BK-1002 6.49
+r03.png easy clean 597x382 BK-1003 31.99
+r04.png easy clean 597x382 BK-1004 25.0
+r05.png easy clean 597x382 BK-1005 12.98
+r06.png easy clean 597x415 BK-1006 38.98
+r07.png easy clean 597x382 BK-1007 19.99
+r08.png easy clean 597x415 BK-1101 38.98
+r09.png easy clean 597x415 BK-1102 39.98
+r10.png easy clean 597x415 BK-1103 43.99
+r11.png medium small font 352x220 BK-1104 39.99
+r12.png medium rotated 2° 558x428 BK-1105 61.94
+r13.png medium low contrast 544x408 BK-1106 50.48
+r14.jpg medium JPEG q30 434x302 BK-1107 34.97
+r15.png medium soft blur 488x339 BK-1108 47.98
+r16.png medium small font 352x239 BK-1109 38.98
+r17.png medium rotated 2° 558x428 BK-1110 81.97
+r18.png medium low contrast 544x408 BK-1111 60.96
+r19.jpg medium JPEG q30 434x326 BK-1112 39.96
+r20.png medium soft blur 488x339 BK-1113 43.97
+r21.png hard noise 544x408 BK-1114 42.48
+r22.png hard blur 544x408 BK-1115 45.49
+r23.png hard rotated 5° 574x396 BK-1116 29.98
+r24.png hard tiny font 272x189 BK-1117 31.48
+r25.jpg hard photo-like 500x330 BK-1118 14.98
+r26.png hard noise 544x348 BK-1119 25.97
+r27.png hard blur 544x378 BK-1120 34.97
+r28.png hard rotated 5° 576x424 BK-1121 19.98
+r29.png hard tiny font 272x174 BK-1122 16.49
+r30.jpg hard photo-like 502x384 BK-1123 53.96
+v1.wav 3.954500 s
+v2.wav 4.899438 s
+v3.wav 2.551750 s
+v4.wav 4.935313 s
+30 replies, 8 with planted mistakes
+f_r22.jpg (560, 420) 9094 bytes
+f_easy.jpg (1221, 250) 23731 bytes
+f_grid.jpg (1792, 400) 65661 bytes
+===== ocr_rules.py
+r01.png 93.2 {'merchant': 'Made-Up Books, Leeds', 'date': '2026-11-20', 'order_id': 'BK-1001', 'items': ['1 x The Quiet Garden 9.99'], 'postage': '3.99', 'total': '£13.98'}
+r02.png 91.6 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '01/12/2026', 'order_id': 'BK-1002', 'items': ['1 x Learning Python Slowly 6.49'], 'postage': '0.00', 'total': 'GBP 6.49'}
+r03.png 93.7 {'merchant': 'Made-Up Books, Bath', 'date': '14 Dec 2026', 'order_id': 'BK-1003', 'items': ['1 x Maps of the Sea 22.00'], 'postage': '9.99', 'total': '31.99'}
+r04.png 94.9 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Dec 22, 2026', 'order_id': 'BK-1004', 'items': ['2 x Bread Every Day 25.00'], 'postage': '0.00', 'total': '£25.00'}
+r05.png 93.0 {'merchant': 'Made-Up Books, Leeds', 'date': '2026-10-30', 'order_id': 'BK-1005', 'items': ['1 x Small Engines 8.99'], 'postage': '3.99', 'total': 'GBP 12.98'}
+r06.png 92.6 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '02/12/2026', 'order_id': 'BK-1006', 'items': ['1 x Night Trains 10.99', '1 x Atlas of Rain 18.00'], 'postage': '9.99', 'total': '38.98'}
+r07.png 94.8 {'merchant': 'Made-Up Books, Bath', 'date': '10 Dec 2026', 'order_id': 'BK-1007', 'items': ['1 x The Long Tide (pre-order) 19.99'], 'postage': '0.00', 'total': '£19.99'}
+r08.png 93.0 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Oct 02, 2026', 'order_id': 'BK-1101', 'items': ['1 x Night Trains 10.99', '1 x Atlas of Rain 18.00'], 'postage': '9.99', 'total': 'GBP 38.98'}
+r09.png 94.5 {'merchant': 'Made-Up Books, Leeds', 'date': '2026-10-01', 'order_id': 'BK-1102', 'items': ['2 x Night Trains 21.98', '1 x Atlas of Rain 18.00'], 'postage': '0.00', 'total': '39.98'}
+r10.png 93.0 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '13/12/2026', 'order_id': 'BK-1103', 'items': ['1 x Atlas of Rain 18.00', '1 x Maps of the Sea 22.00'], 'postage': '3.99', 'total': '£43.99'}
+r11.png 89.8 {'merchant': 'Made-Up Books, Bath', 'date': '@3 Oct 2026', 'order_id': 'BK-1104', 'items': ['2 x Atlas of Rain 36.00'], 'postage': '3.99', 'total': 'GBP 39.99'}
+r12.png 93.7 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Dec 09, 2026', 'order_id': 'BK-1105', 'items': ['2 x Small Engines 17.98', '1 x The Quiet Garden 9.99', '2 x Python for Gardeners 29.98'], 'postage': '3.99', 'total': '61.94'}
+r13.png 92.6 {'merchant': 'Made-Up Books, Leeds', 'date': '2026-11-23', 'order_id': 'BK-1106', 'items': ['1 x Bread Every Day 12.50', '1 x Atlas of Rain 18.00', '2 x The Quiet Garden 19.98'], 'postage': '0.00', 'total': '£50.48'}
+r14.jpg 92.7 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '03/11/2026', 'order_id': 'BK-1107', 'items': ['1 x The Long Tide 19.99', '1 x Night Trains 10.99'], 'postage': '3.99', 'total': 'GBP 34.97'}
+r15.png 94.6 {'merchant': 'Made-Up Books, Bath', 'date': '31 Oct 2026', 'order_id': 'BK-1108', 'items': ['1 x The Long Tide 19.99', '1 x Atlas of Rain 18.00'], 'postage': '9.99', 'total': '47.98'}
+r16.png 90.4 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Nov 25, 2026', 'order_id': 'BK-1109', 'items': ['1 x Atlas of Rain 18.00'], 'postage': '9.99', 'total': '£38.98'}
+r17.png 94.3 {'merchant': 'Made-Up Books, Leeds', 'date': '2026-12-17', 'order_id': 'BK-1110', 'items': ['2 x The Quiet Garden 19.98', '1 x Maps of the Sea 22.00', '2 x Atlas of Rain 36.00'], 'postage': '3.99', 'total': 'GBP 81.97'}
+r18.png 89.1 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '03/12/2026', 'order_id': 'BK-1111', 'items': ['1 x Small Engines 8.99', '1 x Maps of the Sea 22.00', '2 x The Quiet Garden 19.98'], 'postage': '@)-8K)', 'total': '60.96'}
+r19.jpg 92.7 {'merchant': 'Made-Up Books, Bath', 'date': '28 Nov 2026', 'order_id': 'BK-1112', 'items': ['1 x The Quiet Garden 9.99', '1 x Night Trains 10.99', '1 x Small Engines 8.99'], 'postage': '9.99', 'total': '£39.96'}
+r20.png 95.0 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Oct 25, 2026', 'order_id': 'BK-1113', 'items': ['2 x Small Engines 17.98', '1 x Maps of the Sea 22.00'], 'postage': '3.99', 'total': 'GBP 43.97'}
+r21.png 30.3 {'merchant': '|Made-ip Books, Leeds)', 'date': None, 'order_id': None, 'items': [], 'postage': None, 'total': None}
+r22.png 84.8 {'merchant': 'MADE-UP BOOKS, YORK', 'date': '05/11/2026', 'order_id': 'BK-1115', 'items': ['1 x Maps of the See 22.00', '1 x Night Trains 10.99'], 'postage': '0.00', 'total': '£45.49'}
+r23.png 91.5 {'merchant': 'Made-Up Books, Bath', 'date': '15 Nov 2026', 'order_id': 'BK-1116', 'items': ['2 x Python for Gardeners 29.98'], 'postage': 'Q@.00', 'total': 'GBP 29.98'}
+r24.png 74.7 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Nov 12, 2026', 'order_id': None, 'items': ['1 x Seall Engines 8.99'], 'postage': '9.99', 'total': '31.42'}
+r25.jpg 48.4 {'merchant': 'Receipt pase', 'date': None, 'order_id': 'BK-1118', 'items': [], 'postage': 'eal', 'total': '5 ee'}
+r26.png 15.1 {'merchant': 'ee', 'date': None, 'order_id': None, 'items': [], 'postage': None, 'total': None}
+r27.png 83.8 {'merchant': 'Made-Up Books, Bath', 'date': '25 Nov 2026', 'order_id': 'BK-1120', 'items': ['1 x Python for Gardeners 4.99', '1 x The Quiet Garden 9.99'], 'postage': '9.99', 'total': 'u.97'}
+r28.png 90.1 {'merchant': 'MADE-UP BOOKS ONLINE', 'date': 'Nov 19, 2026', 'order_id': 'BK-1121', 'items': ['1 x Small Engines 8.99', '1 x Night Trains 10.99'], 'postage': '@.00', 'total': '£19.98'}
+r29.png 76.4 {'merchant': 'Made-Up Books, Leeds', 'date': None, 'order_id': None, 'items': ['1 x Bread Every Day 12.50'], 'postage': '3.99', 'total': 'oP 16.49'}
+r30.jpg 66.3 {'merchant': '—', 'date': None, 'order_id': 'BK-1123', 'items': [], 'postage': 'ei', 'total': 'fe.'}
+===== ask_model.py
+30 receipts read  # example replies
+===== score.py
+== ocr+rules
+field       exact  normalised
+merchant     0.43        0.87
+date         0.17        0.80
+order_id     0.87        0.87
+items        0.00        0.73
+total        0.20        0.77
+receipts with all five fields right (normalised): 20 of 30
+  wrong on easy   {'merchant': 0, 'date': 0, 'order_id': 0, 'items': 0, 'total': 0}
+  wrong on medium {'merchant': 0, 'date': 1, 'order_id': 0, 'items': 1, 'total': 0}
+  wrong on hard   {'merchant': 4, 'date': 5, 'order_id': 4, 'items': 7, 'total': 7}
+  wrong receipts: {'r11.png': ['date'], 'r16.png': ['items'], 'r21.png': ['merchant', 'date', 'order_id', 'items', 'total'], 'r22.png': ['items'], 'r24.png': ['order_id', 'items', 'total'], 'r25.jpg': ['merchant', 'date', 'items', 'total'], 'r26.png': ['merchant', 'date', 'order_id', 'items', 'total'], 'r27.png': ['items', 'total'], 'r29.png': ['date', 'order_id', 'total'], 'r30.jpg': ['merchant', 'date', 'items', 'total']}
+== model
+field       exact  normalised
+merchant     0.50        0.97
+date         0.93        0.93
+order_id     0.97        0.97
+items        0.93        0.93
+total        0.93        0.93
+receipts with all five fields right (normalised): 22 of 30
+  wrong on easy   {'merchant': 0, 'date': 0, 'order_id': 0, 'items': 0, 'total': 0}
+  wrong on medium {'merchant': 0, 'date': 0, 'order_id': 0, 'items': 0, 'total': 1}
+  wrong on hard   {'merchant': 1, 'date': 2, 'order_id': 1, 'items': 2, 'total': 1}
+  wrong receipts: {'r18.png': ['total'], 'r21.png': ['total'], 'r22.png': ['date'], 'r24.png': ['order_id'], 'r26.png': ['items'], 'r27.png': ['items'], 'r29.png': ['date'], 'r30.jpg': ['merchant']}
+===== checks.py
+r18.png wrong=True  checks=['total does not add up'] disagree=['total'] ocr_conf=89.1
+r21.png wrong=True  checks=['total does not add up'] disagree=['merchant'] ocr_conf=30.3
+r22.png wrong=True  checks=[] disagree=['date'] ocr_conf=84.8
+r24.png wrong=True  checks=['no such order'] disagree=['total'] ocr_conf=74.7
+r25.jpg wrong=False checks=[] disagree=['merchant'] ocr_conf=48.4
+r26.png wrong=True  checks=[] disagree=['merchant'] ocr_conf=15.1
+r27.png wrong=True  checks=['total does not add up'] disagree=[] ocr_conf=83.8
+r29.png wrong=True  checks=['date in the future'] disagree=[] ocr_conf=76.4
+r30.jpg wrong=True  checks=[] disagree=['merchant'] ocr_conf=66.3
+receipts with a wrong field: 8
+flagged by checks: 5
+checks confusion (rows truth ok/wrong, cols passed/flagged):
+[[22  0]
+ [ 3  5]]
+routed to a person (checks, disagreement or OCR confidence < 80): 9
+[[21  1]
+ [ 0  8]]
+routed: ['r18.png', 'r21.png', 'r22.png', 'r24.png', 'r25.jpg', 'r26.png', 'r27.png', 'r29.png', 'r30.jpg']
+===== wer.py
+v1.wav 'hi order BK-1004 arrived with a torn cover' # example transcript
+   WER raw 0.25  normalised 0.0
+v2.wav 'Please cancel order BK-1170, I bought it twice.' # example transcript
+   WER raw 0.125  normalised 0.125
+v3.wav 'The receipt for night trains show the wrong total.' # example transcript
+   WER raw 0.333  normalised 0.111
+v4.wav 'Can I collect order BK-1112 from the work shop on Friday?' # example transcript
+   WER raw 0.091  normalised 0.091
+all four, normalised: 0.083
+v2: 1 substitution(s) of 8 words
+===== replay.py
+>>> exact("£38.98", 38.98)
+False
+>>> exact("05/11/2026", "2026-11-05")
+False
+>>> exact("MADE-UP BOOKS", "Made-Up Books")
+False
+>>> gbp("£38.98") == gbp(38.98)
+True
+>>> iso_date("05/11/2026")
+'2026-11-05'
+>>> words("MADE-UP BOOKS, YORK")
+'made up books york'
+>>> ref = SAID["v2.wav"]
+>>> hyp = transcribe("voice/v2.wav")
+>>> hyp
+'Please cancel order BK-1170, I bought it twice.'
+>>> round(jiwer.wer(norm(ref), norm(hyp)), 3)
+0.125
+>>> "BK-1170" in ORDERS
+False
+>>> problems(model["r29.png"])
+['date in the future']
+>>> problems(model["r24.png"])
+['no such order']
+>>> problems(model["r22.png"])
+[]
+>>> confusion_matrix(wrong, flag)
+array([[22,  0],
+       [ 3,  5]])
+===== whole.py
+{'merchant': 0.97, 'date': 0.93, 'order_id': 0.97, 'items': 0.93, 'total': 0.93}
+9 to a person
+v1.wav 0.0
+v2.wav 0.125
+v3.wav 0.111
+v4.wav 0.091

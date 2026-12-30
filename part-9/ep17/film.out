@@ -1,0 +1,49 @@
+### hook
+rank  1 of 20  Halt my order please  → top: Cancelling an order
+rank  4 of 20  When should my book arrive in Leeds?  → top: Damaged or wrong items
+rank  8 of 20  Payment bounced, what now?  → top: Refund timing
+rank 11 of 20  Need it by tomorrow for a birthday  → top: Contacting us
+### before
+recall@1 0.775  recall@3 0.950  MRR 0.867
+misses at rank 1: 18 of 80
+### pairs
+200 questions, 20 pages, 10 per page
+train 120 pairs   test 80   shared texts 0
+'Deactivate my membership' →
+        'Closing your account. You …'
+### leak
+0.832  I want my money back for a book, how do I send it?
+       ~ Do I pay to send a book back?
+0.820  Can I put a voucher towards shipping?
+       ~ Use a voucher to pay for postage?
+median closest: 0.589
+lr 2e-05, 8 epochs   val MRR 0.942
+lr 5e-05, 8 epochs   val MRR 1.000   ← picked
+### train
+epoch 1  mean loss 0.679
+epoch 8  mean loss 0.005
+64 steps in 6.7 s
+### results
+              recall@1  recall@3  MRR
+test  before  0.775     0.950     0.867
+test  after   0.825     0.988     0.905
+ep 9  before  0.900     0.983     0.940
+ep 9  after   0.933     1.000     0.964
+train before  0.725     0.908     0.828
+train after   1.000     1.000     1.000
+test recall@1, seeds 17/18/19: 0.825 0.838 0.838
+### moved
+better 15   worse 8   same 57   (of 80)
+ 4 → 1  When should my book arrive in Leeds?
+ 3 → 1  Old return window, how many days?
+ 8 → 2  Payment bounced, what now?
+11 → 3  Need it by tomorrow for a birthday
+ 1 → 3  Do I have to post back the broken copy?
+ 2 → 4  Loyalty scheme details
+ep 9 set: 12 → 1  I need the book quickly, is there a faster option?
+### general
+0.640 → 0.658  guitar / playing music
+0.738 → 0.757  cat on sofa / kitten on couch
+0.757 → 0.752  rain in Paris / wet in France
+0.036 → 0.032  late train / bananas
+0.012 → 0.010  pasta dinner / stock market

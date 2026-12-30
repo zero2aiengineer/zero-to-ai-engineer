@@ -1,0 +1,22 @@
+[
+ {"q": "How long until my refund reaches my card?", "gold": "refunds"},
+ {"q": "Can I get express delivery to an address in France?", "gold": "delivery-express"},
+ {"q": "I forgot my password, what do I do?", "gold": "account-password"},
+ {"q": "Do students get money off?", "gold": "student-discount"},
+ {"q": "What happens to my ebooks if I close my account?", "gold": "account-delete"},
+ {"q": "How long is a gift card valid for?", "gold": "gift-cards"},
+ {"q": "How many reader points do I need for a discount?", "gold": "loyalty"},
+ {"q": "When is a pre-order charged to my card?", "gold": "preorders"},
+ {"q": "Can I cancel an order after it is dispatched?", "gold": "cancel"},
+ {"q": "What does error BK-2210 mean?", "gold": "known-issues"},
+ {"q": "How much does delivery to Canada cost?", "gold": "delivery_zones.png"},
+ {"q": "How many days does shipping to Japan take?", "gold": "delivery_zones.png"},
+ {"q": "Which delivery zone is Germany in?", "gold": "delivery_zones.png"},
+ {"q": "What is the postage price to Brazil?", "gold": "delivery_zones.png"},
+ {"q": "I opened the book and read a chapter. Can I return it?", "gold": "returns_flow.png"},
+ {"q": "Can I return a book I was given as a present?", "gold": "returns_flow.png"},
+ {"q": "Do I get cash back or store credit for an opened book?", "gold": "returns_flow.png"},
+ {"q": "What chest size is a medium T-shirt?", "gold": "size_table.png"},
+ {"q": "Which T-shirt size fits a 110 cm chest?", "gold": "size_table.png"},
+ {"q": "How long is the XL shirt?", "gold": "size_table.png"}
+]

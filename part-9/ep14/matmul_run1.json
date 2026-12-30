@@ -1,0 +1,5 @@
+[{"n": 128, "gflop": 0.004, "cpu_ms": 0.005, "cpu_gflops": 923.5, "mps_ms": 0.165, "mps_gflops": 25.5, "mps_over_cpu": 0.03},
+ {"n": 512, "gflop": 0.268, "cpu_ms": 0.105, "cpu_gflops": 2547.4, "mps_ms": 0.388, "mps_gflops": 692.7, "mps_over_cpu": 0.27},
+ {"n": 1024, "gflop": 2.147, "cpu_ms": 0.692, "cpu_gflops": 3101.4, "mps_ms": 2.005, "mps_gflops": 1071.3, "mps_over_cpu": 0.35},
+ {"n": 2048, "gflop": 17.18, "cpu_ms": 5.383, "cpu_gflops": 3191.6, "mps_ms": 3.318, "mps_gflops": 5177.9, "mps_over_cpu": 1.62},
+ {"n": 4096, "gflop": 137.439, "cpu_ms": 42.027, "cpu_gflops": 3270.3, "mps_ms": 25.041, "mps_gflops": 5488.5, "mps_over_cpu": 1.68}]

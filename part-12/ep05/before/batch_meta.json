@@ -1,0 +1,254 @@
+{
+ "wall_s": 4.721787249902263,
+ "catalogue_check": false,
+ "workers": 4,
+ "stub_log": [
+  {
+   "id": "req_stub001",
+   "file": "inv04.pdf",
+   "try": 1,
+   "answer": "429",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub002",
+   "file": "inv02.pdf",
+   "try": 1,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub003",
+   "file": "inv03.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub004",
+   "file": "inv07.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub005",
+   "file": "inv02.pdf",
+   "try": 2,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub006",
+   "file": "inv11.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub007",
+   "file": "inv16.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "text",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub008",
+   "file": "inv12.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub009",
+   "file": "inv04.pdf",
+   "try": 2,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub010",
+   "file": "inv19.pdf",
+   "try": 1,
+   "answer": "500",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub011",
+   "file": "inv21.pdf",
+   "try": 1,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub012",
+   "file": "inv19.pdf",
+   "try": 2,
+   "answer": "500",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub013",
+   "file": "inv21.pdf",
+   "try": 2,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub014",
+   "file": "inv24.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub015",
+   "file": "inv22.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub016",
+   "file": "inv21.pdf",
+   "try": 3,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub017",
+   "file": "inv19.pdf",
+   "try": 3,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub018",
+   "file": "inv35.pdf",
+   "try": 1,
+   "answer": "200",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  },
+  {
+   "id": "req_stub019",
+   "file": "inv21.pdf",
+   "try": 4,
+   "answer": "529",
+   "blocks": [
+    "image",
+    "text"
+   ],
+   "system_chars": 261,
+   "tools": 0,
+   "format": true
+  }
+ ]
+}

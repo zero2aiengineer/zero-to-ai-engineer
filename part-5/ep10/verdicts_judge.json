@@ -1,0 +1,4 @@
+{
+  "_note": "Example verdicts, hand-written for teaching: what an imagined judge might say to 'Does the reply match the policy?' for replies_v1.json, in case order c01..c10. Not output from a real model.",
+  "judge_v1": "PFPPFPPPPP"
+}

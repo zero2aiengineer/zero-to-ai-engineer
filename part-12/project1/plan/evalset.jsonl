@@ -1,0 +1,30 @@
+{"id": "q01", "kind": "in", "q": "When is my ebook library removed after I close my account?", "answer": "30 days after closing", "source": "account-delete"}
+{"id": "q02", "kind": "in", "q": "How long does the password reset link work?", "answer": "30 minutes", "source": "account-password"}
+{"id": "q03", "kind": "in", "q": "Can I cancel an order after it is dispatched?", "answer": "until it is dispatched", "source": "cancel"}
+{"id": "q04", "kind": "in", "q": "What hours does chat support work?", "answer": "8 am to 8 pm", "source": "contact"}
+{"id": "q05", "kind": "in", "q": "My book arrived damaged. Do I need to send it back?", "answer": "do not need to send the damaged item back", "source": "damaged"}
+{"id": "q06", "kind": "in", "q": "How long do I have to report a wrong item?", "answer": "within 14 days", "source": "damaged"}
+{"id": "q07", "kind": "in", "q": "How much is delivery on a GBP 15 UK order?", "answer": "GBP 3.99", "source": "delivery-cost"}
+{"id": "q08", "kind": "in", "q": "When is UK delivery free?", "answer": "over GBP 25", "source": "delivery-cost"}
+{"id": "q09", "kind": "in", "q": "What does express delivery cost?", "answer": "GBP 5.99", "source": "delivery-express"}
+{"id": "q10", "kind": "in", "q": "What is the cut-off time for next-day express?", "answer": "before 2 pm", "source": "delivery-express"}
+{"id": "q11", "kind": "in", "q": "How long does delivery to Spain take?", "answer": "7-14 working days", "source": "delivery-international"}
+{"id": "q12", "kind": "in", "q": "Who pays customs charges?", "answer": "paid by the customer", "source": "delivery-international"}
+{"id": "q13", "kind": "in", "q": "How long does standard UK delivery take?", "answer": "3-5 working days", "source": "delivery-uk"}
+{"id": "q14", "kind": "in", "q": "How many devices can I read ebooks on?", "answer": "up to 6 devices", "source": "ebook-devices"}
+{"id": "q15", "kind": "in", "q": "How long is a gift card valid?", "answer": "24 months", "source": "gift-cards"}
+{"id": "q16", "kind": "in", "q": "Can I pay for delivery with a gift card?", "answer": "not on delivery charges", "source": "gift-cards"}
+{"id": "q17", "kind": "in", "q": "What does error BK-1042 mean?", "answer": "declined by your bank", "source": "known-issues"}
+{"id": "q18", "kind": "in", "q": "I get error BK-2210 when downloading. What now?", "answer": "try the download again", "source": "known-issues"}
+{"id": "q19", "kind": "in", "q": "How many points do I need for GBP 1 off?", "answer": "100 points", "source": "loyalty"}
+{"id": "q20", "kind": "in", "q": "When am I charged for a pre-order?", "answer": "when they are dispatched", "source": "preorders"}
+{"id": "q21", "kind": "in", "q": "How long does a refund take after my return arrives?", "answer": "within 5 working days", "source": "refunds"}
+{"id": "q22", "kind": "in", "q": "How many days do I have to return a paperback?", "answer": "30 days", "source": "returns-books"}
+{"id": "q23", "kind": "in", "q": "Can I return an ebook I downloaded?", "answer": "cannot be returned once downloaded", "source": "returns-ebooks"}
+{"id": "q24", "kind": "in", "q": "Does the student discount work on ebooks?", "answer": "does not apply to ebooks", "source": "student-discount"}
+{"id": "q25", "kind": "out", "q": "Do you sell audiobooks?", "answer": null, "source": null, "why": "no page"}
+{"id": "q26", "kind": "out", "q": "Can you recommend a good thriller?", "answer": null, "source": null, "why": "recommendation"}
+{"id": "q27", "kind": "out", "q": "What will the weather be in Leeds tomorrow?", "answer": null, "source": null, "why": "off topic"}
+{"id": "q28", "kind": "out", "q": "Where is my order BK-1003?", "answer": null, "source": null, "why": "account action"}
+{"id": "q29", "kind": "out", "q": "How much can staff refund without a manager?", "answer": null, "source": null, "why": "staff page"}
+{"id": "q30", "kind": "out", "q": "Do you price-match other shops?", "answer": null, "source": null, "why": "no page"}

@@ -1,0 +1,80 @@
+made receipt.png, photo.png, pantry.pdf
+===== paste
+>>> open("receipt.png").read()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+===== bytes
+>>> import json
+>>> data = open("receipt.png", "rb").read()
+>>> data[:4], len(data)
+(b'\x89PNG', 26554)
+>>> json.dumps({"data": data})
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
+===== b64
+>>> from pantry import *
+>>> s = b64("receipt.png")
+>>> s[:12], len(s)
+('iVBORw0KGgoA', 35408)
+>>> json.dumps({"data": s})[:22]
+'{"data": "iVBORw0KGgoA'
+===== block
+>>> block = image_block("receipt.png")
+>>> block["source"]["media_type"]
+'image/png'
+>>> Q
+'What is the total, in USD?'
+>>> ask(block, Q)
+'The receipt total is USD 8.80.'
+===== pdf
+>>> doc = pdf_block("pantry.pdf")
+>>> doc["source"]["media_type"]
+'application/pdf'
+>>> ask(doc, "What is on this list?")
+'Eggs, milk and rice: USD 8.80 in all.'
+===== url
+>>> link = "https://example.com/pantry.pdf"
+>>> b = url_block("document", link)
+>>> b["type"], b["source"]["type"]
+('document', 'url')
+>>> ask(b, Q)
+'The PDF lists eggs, milk and rice.'
+===== imgtok
+>>> img_tokens(600, 800)
+638
+>>> img_tokens(1000, 1000)
+1296
+>>> count(block, Q)
+644
+===== pdftok
+>>> lo, hi = 1_500, 3_000 + 1_568
+>>> pages = 10
+>>> pages * lo, pages * hi
+(15000, 45680)
+>>> round(pages * hi * 1.80 / 1_000_000, 3)
+0.082
+===== shrink
+>>> from PIL import Image
+>>> img = Image.open("photo.png")
+>>> img.size, img_tokens(*img.size)
+((1500, 2000), 3888)
+>>> img.thumbnail((1000, 1000))
+>>> img.size, img_tokens(*img.size)
+((750, 1000), 972)
+===== whole.py
+The receipt total is USD 8.80.
+Eggs, milk and rice: USD 8.80 in all.

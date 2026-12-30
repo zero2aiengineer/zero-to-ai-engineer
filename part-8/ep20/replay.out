@@ -1,0 +1,96 @@
+===== traffic
+>>> from client import *
+>>> r1 = ask("C002", "BK-1003", "Where is my order?")
+>>> r2 = ask("C003", "BK-1004", "When will it ship?")
+>>> q = "Where is my order? I am sam@example.com"
+>>> rid, reply = ask("C001", "BK-1001", q)
+>>> reply
+'It shows as delivered on 24 Nov.'
+>>> rate(rid, "C001", "down", "no tracking link")
+{'ok': True}
+===== before
+>>> show(sent())
+635 bytes; user_id: sam@example.com
+Customer: {"id": "C001", "name": "Sam Patel",
+  "email": "sam@example.com", "country": "GB",
+  "loyalty_points": 340}
+Order: {"id": "BK-1001", "customer": "C001",
+  "items": [{"isbn": "9780000000011", "title":
+  "The Quiet Garden", "type": "paperback",
+  "qty": 1, "price_gbp": 9.99}], "total_gbp":
+  13.98, "status": "delivered", "placed":
+  "2026-11-20", "delivered": "2026-11-24",
+  "shipping": "uk_standard"}
+Question: Where is my order? I am
+  sam@example.com
+===== grep
+>>> grep("sam@example.com")
+data/helper.db
+data/evals/cases.jsonl
+data/cache/0f66a9bb006a.json
+>>> grep("C001", "data/events.jsonl")
+data/events.jsonl
+===== map
+>>> data_map()
+chats       3  customer question reply
+feedback    1  customer rating comment
+events      3  customer latency_ms
+cache       3  question reply
+evals       1  customer question note
+===== shell: nightly backup job
+backup: data/backups/helper-2026-12-24.db
+===== after
+>>> from client import *
+>>> q = "Where is my order? I am sam@example.com"
+>>> rid, reply = ask("C001", "BK-1001", q)
+>>> show(sent())
+286 bytes; user_id: 046d96c77dee237c
+Order: {"id": "BK-1001", "status":
+  "delivered", "delivered": "2026-11-24",
+  "shipping": "uk_standard"}
+Question: Where is my order? I am [EMAIL]
+===== sar
+>>> ids_for("C001")
+['C001', 'sam@example.com', 'Sam Patel']
+>>> sar("C001")
+chats=2 feedback=1 events=2 cache=2 evals=1
+>>> import os
+>>> os.path.getsize("data/sar_C001.json")
+1228
+===== erase
+>>> erase("C001")
+chats=2 feedback=1 events=2 evals=1 cache=2
+>>> sar("C001")
+chats=0 feedback=0 events=0 cache=0 evals=0
+===== forgot
+>>> grep("sam@example.com")
+data/helper.db
+data/backups/helper-2026-12-24.db
+===== fix
+>>> scrub()
+>>> grep("sam@example.com")
+data/backups/helper-2026-12-24.db
+>>> restore("data/backups/helper-2026-12-24.db")
+['C001']
+>>> sar("C001")
+chats=0 feedback=0 events=0 cache=0 evals=0
+>>> grep("sam@example.com")
+data/backups/helper-2026-12-24.db
+===== schedule
+>>> fill_history("2026-12-24", days=400)
+>>> data_map()
+chats     402  customer question reply
+feedback  400  customer rating comment
+events    402  customer latency_ms
+cache      12  question reply
+evals       0  -
+>>> expire("2026-12-24")
+chats=370 feedback=35 events=310 cache=9 backups=7
+>>> data_map()
+chats      32  customer question reply
+feedback  365  customer rating comment
+events     92  customer latency_ms
+cache       3  question reply
+evals       0  -
+>>> sorted(p.name for p in BACKUPS.glob("*.db"))[-2:]
+['helper-2026-12-23.db', 'helper-2026-12-24.db']

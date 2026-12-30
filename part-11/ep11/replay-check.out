@@ -1,0 +1,87 @@
+===== inputs
+>>> from copyright11 import *
+>>> for k, v in TOUCH.items():
+...     print(f'{k:<9}', v)
+inputs    help pages + customer text go into prompts
+outputs   replies shown to customers
+training  router tuned on past messages
+licences  5 cached models, 5 Python packages
+===== tdm
+>>> s29a('study')
+'conditions met (as coded)'
+>>> s29a('router')
+['29A(1)(a): sole purpose non-commercial research']
+>>> len(s29a('scrape'))
+4
+===== outputs
+>>> author(human_author=True)
+'s.9(1): the person who creates it'
+>>> author(human_author=False)
+'s.9(3): whoever made the arrangements'
+>>> cgw_expires(2026)
+datetime.date(2076, 12, 31)
+===== ukpolicy
+>>> timeline()
+2024-12-17 consultation opens (CP 1205)
+2025-02-25 consultation closes
+2025-06-19 Data (Use and Access) Act passed
+2025-12-15 s.137 progress statement
+2026-03-18 report + impact assessment
+>>> months_from(ASSENT, 9)
+datetime.date(2026, 3, 18)
+===== euact
+>>> len(gpai_duties(open_source=False))
+4
+>>> for d in gpai_duties(open_source=True):
+...     print(d)
+53(1)(c) copyright policy, incl. opt-outs
+53(1)(d) public training-content summary
+===== cards
+>>> models = check_models()
+>>> table(models)
+all-MiniLM-L6-v2      Apache-2.0      ok
+SmolLM2-135M-Instruct Apache-2.0      ok
+SmolLM2-360M-Instruct Apache-2.0      ok
+whisper-tiny          Apache-2.0      ok
+clip-vit-base-patch32 none stated     REVIEW: none
+>>> models[-1]['where']
+'card+config'
+===== pkgs
+>>> pkgs = check_packages()
+>>> table(pkgs)
+numpy 2.5.5           BSD-3-Clause A… REVIEW: policy
+pydantic 2.14.4       MIT             ok
+huggingface_hub 2.8.0 Apache-2.0      ok
+tokenizers 1.0.1      Apache-2.0      ok
+safetensors 0.8.0     Apache Softwar… REVIEW: no id
+>>> pkgs[0]['licence']
+'BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0'
+>>> pkgs[-1]['licence']
+'Apache Software License (classifier)'
+===== notices
+>>> review(models + pkgs)
+['clip-vit-base-patch32', 'numpy 2.5.5', 'safetensors 0.8.0']
+>>> write_notices(models + pkgs)
+1062
+>>> print(line('NOTICES.md', 'clip'))
+- openai/clip-vit-base-patch32 (model): none stated [card+config] REVIEW: no licence
+===== provlog
+>>> log = demo_log()
+>>> for k, v in log.rows()[0].items():
+...     print(f'{k:<11}', v)
+name        messages
+source      own made-up router messages
+licence     own data (made up)
+date        2026-12-24
+approved_by data lead (example)
+rows        600
+sha256      25b2bc6e4a22
+>>> log.problems()
+{}
+===== gate
+>>> r = log.add('reviews', 'scraped review site',
+...             'unknown', '2026-12-26')
+>>> log.problems()
+{'reviews': ['licence', 'approved_by']}
+>>> log.trainable()
+['messages', 'hard_test']

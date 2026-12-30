@@ -1,0 +1,10 @@
+repeat 0 {'majority': 0.309, 'rules': 0.925, 'logreg': 0.887, 'lora': 0.949}
+repeat 1 {'majority': 0.309, 'rules': 0.929, 'logreg': 0.881, 'lora': 0.926}
+repeat 2 {'majority': 0.309, 'rules': 0.932, 'logreg': 0.883, 'lora': 0.94}
+repeat 3 {'majority': 0.309, 'rules': 0.93, 'logreg': 0.882, 'lora': 0.922}
+repeat 4 {'majority': 0.312, 'rules': 0.929, 'logreg': 0.883, 'lora': 0.945}
+majority  mean 0.310 sd 0.062 folds 0.189-0.395 n=25
+rules     mean 0.929 sd 0.078 folds 0.824-1.000 n=25
+logreg    mean 0.883 sd 0.054 folds 0.771-0.975 n=25
+lora      mean 0.936 sd 0.065 folds 0.800-1.000 n=25
+minutes 5.3

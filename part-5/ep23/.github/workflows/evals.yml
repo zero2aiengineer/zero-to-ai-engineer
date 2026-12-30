@@ -1,0 +1,26 @@
+name: evals
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "evals/**"
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic pytest
+      - name: Make replies
+        run: python make_replies.py
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          MODEL: ${{ vars.MODEL }}
+      - name: Regression suite
+        run: pytest -q
+        env:
+          REPLIES: replies.json

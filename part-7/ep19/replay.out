@@ -1,0 +1,114 @@
+===== refund (no gate)
+>>> from hitl import *
+>>> print(agent(JO, guarded=False))  # example reply
+Done! I've refunded GBP 12.98 to you (ref RF-1005).
+>>> CALLS
+['get_order', 'issue_refund']
+===== why
+>>> o = get_order("BK-1005")
+>>> o["delivered"], TODAY
+('2026-11-03', '2026-12-24')
+>>> search_help("damaged")[0]["text"]
+'If your book arrives damaged or you receive the wrong item, we send a replacement free of charge.\nYou do not need to send the damaged item back. Report it within 14 days with a photo.'
+===== tags
+>>> {n: risk(n) for n in RISK}
+{'get_order': 'read', 'find_orders': 'read', 'search_help': 'read', 'ask_staff': 'pause', 'issue_refund': 'irreversible'}
+>>> risk("delete_account")
+'irreversible'
+>>> [n for n in RISK if risk(n) == "irreversible"]
+['issue_refund']
+===== card
+>>> args = {"order_id": "BK-1006",
+        "amount_gbp": 38.98,
+        "reason": "Atlas of Rain arrived wet"}
+>>> print(card("issue_refund", args))
+APPROVE? issue_refund (irreversible)
+Order:  BK-1006, Rui Costa, delivered 12 days ago
+Amount: GBP 38.98 (order total GBP 38.98)
+Reason: Atlas of Rain arrived wet
+Items GBP: Night Trains 10.99, Atlas of Rain 18.00
+Check:  more than Atlas of Rain (GBP 18.00)
+Check:  over GBP 20 staff limit
+===== toomuch
+>>> CALLS.clear(); APPROVALS.clear()
+>>> SCRIPT[:] = ["no: refund Atlas of Rain only",
+             "yes"]     # simulated person
+>>> print(agent(RUI))  # example reply
+APPROVE? issue_refund (irreversible)
+Order:  BK-1006, Rui Costa, delivered 12 days ago
+Amount: GBP 38.98 (order total GBP 38.98)
+Reason: Atlas of Rain arrived wet
+Items GBP: Night Trains 10.99, Atlas of Rain 18.00
+Check:  more than Atlas of Rain (GBP 18.00)
+Check:  over GBP 20 staff limit
+> no: refund Atlas of Rain only
+APPROVE? issue_refund (irreversible)
+Order:  BK-1006, Rui Costa, delivered 12 days ago
+Amount: GBP 18.00 (order total GBP 38.98)
+Reason: Atlas of Rain arrived wet
+Items GBP: Night Trains 10.99, Atlas of Rain 18.00
+> yes
+Hi Rui, sorry Atlas of Rain arrived wet. I've refunded GBP 18.00 for it (ref RF-1006).
+>>> CALLS
+['get_order', 'issue_refund', 'issue_refund']
+===== deny
+>>> CALLS.clear(); APPROVALS.clear()
+>>> SCRIPT[:] = ["no: Past the 14-day window"]
+>>> print(agent(JO))  # example reply
+APPROVE? issue_refund (irreversible)
+Order:  BK-1005, Jo Kim, delivered 51 days ago
+Amount: GBP 12.98 (order total GBP 12.98)
+Reason: Damaged cover on Small Engines
+Items GBP: Small Engines 8.99
+Check:  more than Small Engines (GBP 8.99)
+Check:  14-day damage window passed
+> no: Past the 14-day window
+Hi Jo, I'm sorry about the cover. Damage needs reporting within 14 days of delivery, and this order arrived 51 days ago, so I can't refund it here. Reply with a photo and our team can take a look.
+>>> APPROVALS
+[('BK-1005', 12.98, 'denied', 'Past the 14-day window')]
+===== checkpoint
+>>> CALLS.clear(); APPROVALS.clear()
+>>> SCRIPT[:] = ["Don't guess. Ask Sam."]
+>>> print(agent(SAM))  # example reply
+CHECKPOINT: Sam has BK-1001 (paperback) and BK-1002 (ebook) and did not say which. Which one?
+> Don't guess. Ask Sam.
+Hi Sam, happy to help. Which order is it: BK-1001 (The Quiet Garden) or BK-1002 (Learning Python Slowly, ebook)?
+>>> CALLS
+['find_orders', 'ask_staff']
+>>> APPROVALS
+[]
+===== log
+>>> CALLS.clear(); APPROVALS.clear()
+>>> SCRIPT[:] = ["no: Past the 14-day window", "no: refund Atlas of Rain only", "yes", "Don't guess. Ask Sam."]
+>>> for t in (JO, RUI, SAM): r = agent(t)
+APPROVE? issue_refund (irreversible)
+Order:  BK-1005, Jo Kim, delivered 51 days ago
+Amount: GBP 12.98 (order total GBP 12.98)
+Reason: Damaged cover on Small Engines
+Items GBP: Small Engines 8.99
+Check:  more than Small Engines (GBP 8.99)
+Check:  14-day damage window passed
+> no: Past the 14-day window
+APPROVE? issue_refund (irreversible)
+Order:  BK-1006, Rui Costa, delivered 12 days ago
+Amount: GBP 38.98 (order total GBP 38.98)
+Reason: Atlas of Rain arrived wet
+Items GBP: Night Trains 10.99, Atlas of Rain 18.00
+Check:  more than Atlas of Rain (GBP 18.00)
+Check:  over GBP 20 staff limit
+> no: refund Atlas of Rain only
+APPROVE? issue_refund (irreversible)
+Order:  BK-1006, Rui Costa, delivered 12 days ago
+Amount: GBP 18.00 (order total GBP 38.98)
+Reason: Atlas of Rain arrived wet
+Items GBP: Night Trains 10.99, Atlas of Rain 18.00
+> yes
+CHECKPOINT: Sam has BK-1001 (paperback) and BK-1002 (ebook) and did not say which. Which one?
+> Don't guess. Ask Sam.
+>>> for a in APPROVALS: print(*a)
+BK-1005 12.98 denied Past the 14-day window
+BK-1006 38.98 denied refund Atlas of Rain only
+BK-1006 18.0 approved 
+>>> from collections import Counter
+>>> Counter(risk(n) for n in CALLS)
+Counter({'read': 3, 'irreversible': 3, 'pause': 1})

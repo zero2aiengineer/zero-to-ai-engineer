@@ -1,0 +1,8 @@
+threshold  to human  accuracy of the rest
+0.5          1/133   0.917
+0.6          3/133   0.923
+0.7         11/133   0.943
+0.75        13/133   0.950
+0.8         15/133   0.958
+0.9         38/133   0.989
+picked 0.75: lowest with 0.95 or more

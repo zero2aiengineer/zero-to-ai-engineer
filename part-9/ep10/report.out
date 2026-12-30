@@ -1,0 +1,99 @@
+test counts [13, 13, 6, 12, 1, 2]
+majority test 0.277 hard 0.167
+rules test 1.0 hard 0.357
+logreg test 0.936 hard 0.595
+lora test 0.979 hard 0.714
+== bootstrap 95% intervals
+rules test [1. 1.] hard [0.214 0.5  ]
+logreg test [0.851 1.   ] hard [0.452 0.738]
+lora test [0.936 1.   ] hard [0.571 0.857]
+== lora, test (47)
+[[13  0  0  0  0  0]
+ [ 0 12  0  1  0  0]
+ [ 0  0  6  0  0  0]
+ [ 0  0  0 12  0  0]
+ [ 0  0  0  0  1  0]
+ [ 0  0  0  0  0  2]]
+              precision    recall  f1-score   support
+
+      orders       1.00      1.00      1.00        13
+     returns       1.00      0.92      0.96        13
+    delivery       1.00      1.00      1.00         6
+       stock       0.92      1.00      0.96        12
+     account       1.00      1.00      1.00         1
+       other       1.00      1.00      1.00         2
+
+    accuracy                           0.98        47
+   macro avg       0.99      0.99      0.99        47
+weighted avg       0.98      0.98      0.98        47
+
+== lora, hard (42)
+[[5 2 0 0 0 0]
+ [0 6 0 0 1 0]
+ [0 0 5 0 0 2]
+ [0 1 1 5 0 0]
+ [0 1 0 0 5 1]
+ [0 0 0 2 1 4]]
+              precision    recall  f1-score   support
+
+      orders       1.00      0.71      0.83         7
+     returns       0.60      0.86      0.71         7
+    delivery       0.83      0.71      0.77         7
+       stock       0.71      0.71      0.71         7
+     account       0.71      0.71      0.71         7
+       other       0.57      0.57      0.57         7
+
+    accuracy                           0.71        42
+   macro avg       0.74      0.71      0.72        42
+weighted avg       0.74      0.71      0.72        42
+
+== rules, hard (42)
+              precision    recall  f1-score   support
+
+      orders       1.00      0.71      0.83         7
+     returns       1.00      0.14      0.25         7
+    delivery       1.00      0.14      0.25         7
+       stock       0.20      0.14      0.17         7
+     account       0.00      0.00      0.00         7
+       other       0.23      1.00      0.38         7
+
+    accuracy                           0.36        42
+   macro avg       0.57      0.36      0.31        42
+weighted avg       0.57      0.36      0.31        42
+
+== regression check: old = logreg (ep 1), new = lora (ep 5)
+test fixed 3 broke 1 both wrong 0
+  BROKE ('how do i return maps of the sea?', 'returns', 'stock')
+  fixed ("I can't log in", 'account', 'returns')
+  fixed ('Do you have a student discount?', 'other', 'stock')
+  fixed ('Are you hiring?', 'other', 'stock')
+hard fixed 10 broke 5 both wrong 7
+  BROKE ('Any update on what I bought on Monday?', 'orders', 'returns')
+  BROKE ("Still waiting on my purchase from last week, what's happening?", 'orders', 'returns')
+  BROKE ("Where do I post a book I'm sending back?", 'returns', 'account')
+  BROKE ("I'm after a copy of Moby Dick, do you carry it?", 'stock', 'delivery')
+  BROKE ('Sold out again?! When are more coming in?', 'stock', 'returns')
+  fixed ('How many days do I have to change my mind?', 'returns', 'stock')
+  fixed ('Forgot my login details', 'account', 'returns')
+  fixed ('I think someone else is using my profile', 'account', 'stock')
+  fixed ('The sign-in code never arrives on my phone', 'account', 'stock')
+  fixed ('How do I close my profile with you for good?', 'account', 'stock')
+  fixed ('My saved card details need updating', 'account', 'returns')
+  fixed ('Do you do author signing events?', 'other', 'stock')
+  fixed ('Can I bring my dog into the shop?', 'other', 'stock')
+  fixed ('Is there parking near your store?', 'other', 'stock')
+  fixed ('Any internships going this summer?', 'other', 'stock')
+== lora misses on hard
+  Any update on what I bought on Monday? | orders -> returns
+  Still waiting on my purchase from last week, what's happening? | orders -> returns
+  Where do I post a book I'm sending back? | returns -> account
+  Do you offer click and collect? | delivery -> other
+  Is postage cheaper if I buy three books at once? | delivery -> other
+  I'm after a copy of Moby Dick, do you carry it? | stock -> delivery
+  Sold out again?! When are more coming in? | stock -> returns
+  Please send receipts to my new work inbox instead | account -> returns
+  Please stop the marketing newsletters | account -> other
+  Do you wrap presents? | other -> stock
+  Do you take payment by bank transfer? | other -> account
+  What's a good mystery novel for a long train trip? | other -> stock
+== rules misses on hard 27

@@ -1,0 +1,15 @@
+way                 total s  tokens/s  slowest s
+one at a time       2.15     89.4      0.36
+all at once, naive  3.90     49.3      3.89
+batched together    0.69     280.3     0.68
+each request, s:
+3.89 3.56 3.89 3.48 1.93 3.89 2.24 3.89
+alone, one at a time: 0.12 to 0.36 s each
+tokens/s: 49.3 (one at a time: 89.4)
+answers equal one-at-a-time: 8 of 8
+way                  short ones wait   long one waits
+static batch         0.95 s            0.95 s
+sent one at a time   0.09 s each       0.40 s
+batch ran 43 steps x 8 rows = 344 token slots; 97 tokens kept
+run 1 totals: [1.8, 3.8, 0.89]
+first answer (real, SmolLM2-135M-Instruct): I'm sorry for the confusion, but as a Bookshop Helper, I'm unable to assist with specific orders or help with specific books. I'm here

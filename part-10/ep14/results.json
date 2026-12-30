@@ -1,0 +1,695 @@
+[
+ {
+  "file": "receipts/r01.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "price": "9.99"
+    }
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 121
+   }
+  ],
+  "server_ms": 122,
+  "client_ms": 124
+ },
+ {
+  "file": "receipts/r02.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1002",
+   "date": "2026-12-01",
+   "items": [
+    {
+     "title": "Learning Python Slowly",
+     "price": "6.49"
+    }
+   ],
+   "subtotal": "6.49",
+   "postage": "0.00",
+   "total": "6.49"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 122
+   }
+  ],
+  "server_ms": 122,
+  "client_ms": 124
+ },
+ {
+  "file": "receipts/r03.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    {
+     "title": "Maps of the Sea",
+     "price": "22.00"
+    }
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: postage"
+    ],
+    "ms": 120
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 609
+   }
+  ],
+  "server_ms": 729,
+  "client_ms": 732
+ },
+ {
+  "file": "receipts/r04.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1004",
+   "date": "2026-12-22",
+   "items": [
+    {
+     "title": "Bread Every Day x2",
+     "price": "25.00"
+    }
+   ],
+   "subtotal": "25.00",
+   "postage": "0.00",
+   "total": "25.00"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 123
+   }
+  ],
+  "server_ms": 124,
+  "client_ms": 126
+ },
+ {
+  "file": "receipts/r05.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    {
+     "title": "Small Engines",
+     "price": "8.99"
+    }
+   ],
+   "subtotal": "8.99",
+   "postage": "3.99",
+   "total": "12.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 125
+   }
+  ],
+  "server_ms": 125,
+  "client_ms": 128
+ },
+ {
+  "file": "receipts/r06.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    {
+     "title": "Night Trains",
+     "price": "10.99"
+    },
+    {
+     "title": "Atlas of Rain",
+     "price": "18.00"
+    }
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: postage"
+    ],
+    "ms": 130
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 291
+   }
+  ],
+  "server_ms": 421,
+  "client_ms": 423
+ },
+ {
+  "file": "receipts/r07.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1007",
+   "date": "2026-12-10",
+   "items": [
+    {
+     "title": "The Long Tide (pre-order)",
+     "price": "19.99"
+    }
+   ],
+   "subtotal": "19.99",
+   "postage": "0.00",
+   "total": "19.99"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 121
+   }
+  ],
+  "server_ms": 122,
+  "client_ms": 124
+ },
+ {
+  "file": "receipts/r08.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "price": "9.99"
+    }
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: order_id, items, subtotal, postage, total"
+    ],
+    "ms": 98
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 260
+   }
+  ],
+  "server_ms": 359,
+  "client_ms": 361
+ },
+ {
+  "file": "receipts/r09.png",
+  "route": "vision model",
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    {
+     "title": "Night Trains",
+     "price": "10.99"
+    },
+    {
+     "title": "Atlas of Rain",
+     "price": "18.00"
+    }
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.96"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: order_id, date, items, subtotal, postage, total"
+    ],
+    "ms": 83
+   },
+   {
+    "route": "vision OCR",
+    "problems": [
+     "items do not add up to subtotal",
+     "subtotal + postage is not total",
+     "total differs from our order"
+    ],
+    "ms": 356
+   },
+   {
+    "route": "vision model",
+    "problems": [
+     "subtotal + postage is not total",
+     "total differs from our order"
+    ],
+    "ms": 59,
+    "usage": {
+     "input_tokens": 137,
+     "output_tokens": 120
+    }
+   }
+  ],
+  "status": "review",
+  "server_ms": 499,
+  "client_ms": 500
+ },
+ {
+  "file": "receipts/r10.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    {
+     "title": "Maps of the Sea",
+     "price": "22.00"
+    }
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 114
+   }
+  ],
+  "server_ms": 115,
+  "client_ms": 116
+ },
+ {
+  "file": "receipts/r11.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1004",
+   "date": "2026-12-22",
+   "items": [
+    {
+     "title": "Bread Every Day x2",
+     "price": "25.00"
+    }
+   ],
+   "subtotal": "25.00",
+   "postage": "0.00",
+   "total": "25.00"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 126
+   }
+  ],
+  "server_ms": 127,
+  "client_ms": 129
+ },
+ {
+  "file": "receipts/r12.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    {
+     "title": "Small Engines",
+     "price": "8.99"
+    }
+   ],
+   "subtotal": "8.99",
+   "postage": "3.99",
+   "total": "12.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: order_id, date, items, subtotal, postage, total"
+    ],
+    "ms": 157
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 279
+   }
+  ],
+  "server_ms": 437,
+  "client_ms": 439
+ },
+ {
+  "file": "receipts/r13.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    {
+     "title": "Night Trains",
+     "price": "10.99"
+    },
+    {
+     "title": "Atlas of Rain",
+     "price": "18.00"
+    }
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: order_id, date, items, subtotal, postage, total"
+    ],
+    "ms": 126
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 269
+   }
+  ],
+  "server_ms": 395,
+  "client_ms": 397
+ },
+ {
+  "file": "receipts/r14.jpg",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1002",
+   "date": "2026-12-01",
+   "items": [
+    {
+     "title": "Learning Python Slowly",
+     "price": "6.49"
+    }
+   ],
+   "subtotal": "6.49",
+   "postage": "0.00",
+   "total": "6.49"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: items, subtotal, postage, total"
+    ],
+    "ms": 111
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 259
+   }
+  ],
+  "server_ms": 371,
+  "client_ms": 372
+ },
+ {
+  "file": "receipts/r15.png",
+  "status": "ok",
+  "route": "tesseract",
+  "fields": {
+   "order_id": "BK-1007",
+   "date": "2026-12-10",
+   "items": [
+    {
+     "title": "The Long Tide (pre-order)",
+     "price": "19.99"
+    }
+   ],
+   "subtotal": "19.99",
+   "postage": "0.00",
+   "total": "19.99"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [],
+    "ms": 113
+   }
+  ],
+  "server_ms": 113,
+  "client_ms": 115
+ },
+ {
+  "file": "receipts/r16.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1001",
+   "date": "2026-11-20",
+   "items": [
+    {
+     "title": "The Quiet Garden",
+     "price": "9.99"
+    }
+   ],
+   "subtotal": "9.99",
+   "postage": "3.99",
+   "total": "13.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: subtotal, total"
+    ],
+    "ms": 125
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 250
+   }
+  ],
+  "server_ms": 375,
+  "client_ms": 376
+ },
+ {
+  "file": "receipts/r17.png",
+  "status": "ok",
+  "route": "vision OCR",
+  "fields": {
+   "order_id": "BK-1003",
+   "date": "2026-12-14",
+   "items": [
+    {
+     "title": "Maps of the Sea",
+     "price": "22.00"
+    }
+   ],
+   "subtotal": "22.00",
+   "postage": "9.99",
+   "total": "31.99"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: date, items, subtotal, postage, total"
+    ],
+    "ms": 134
+   },
+   {
+    "route": "vision OCR",
+    "problems": [],
+    "ms": 252
+   }
+  ],
+  "server_ms": 386,
+  "client_ms": 388
+ },
+ {
+  "file": "receipts/r18.jpg",
+  "route": "vision model",
+  "fields": {
+   "order_id": "BK-1006",
+   "date": "2026-12-02",
+   "items": [
+    {
+     "title": "Night Trains",
+     "price": "10.99"
+    },
+    {
+     "title": "Atlas of Rain",
+     "price": "18.00"
+    }
+   ],
+   "subtotal": "28.99",
+   "postage": "9.99",
+   "total": "38.98"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "invalid: items, subtotal, postage, total"
+    ],
+    "ms": 123
+   },
+   {
+    "route": "vision OCR",
+    "problems": [
+     "invalid: postage"
+    ],
+    "ms": 262
+   },
+   {
+    "route": "vision model",
+    "problems": [],
+    "ms": 3,
+    "usage": {
+     "input_tokens": 557,
+     "output_tokens": 120
+    }
+   }
+  ],
+  "status": "ok",
+  "server_ms": 389,
+  "client_ms": 390
+ },
+ {
+  "file": "receipts/r19.png",
+  "route": "vision model",
+  "fields": {
+   "order_id": "BK-1042",
+   "date": "2026-12-19",
+   "items": [
+    {
+     "title": "Winter Lanterns",
+     "price": "14.50"
+    }
+   ],
+   "subtotal": "14.50",
+   "postage": "3.99",
+   "total": "18.49"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "no such order"
+    ],
+    "ms": 109
+   },
+   {
+    "route": "vision OCR",
+    "problems": [
+     "no such order"
+    ],
+    "ms": 252
+   },
+   {
+    "route": "vision model",
+    "problems": [
+     "no such order"
+    ],
+    "ms": 3,
+    "usage": {
+     "input_tokens": 419,
+     "output_tokens": 120
+    }
+   }
+  ],
+  "status": "review",
+  "server_ms": 364,
+  "client_ms": 366
+ },
+ {
+  "file": "receipts/r20.png",
+  "route": "vision model",
+  "fields": {
+   "order_id": "BK-1005",
+   "date": "2026-10-30",
+   "items": [
+    {
+     "title": "Small Engines",
+     "price": "8.99"
+    }
+   ],
+   "subtotal": "8.99",
+   "postage": "3.90",
+   "total": "12.89"
+  },
+  "tries": [
+   {
+    "route": "tesseract",
+    "problems": [
+     "total differs from our order"
+    ],
+    "ms": 109
+   },
+   {
+    "route": "vision OCR",
+    "problems": [
+     "total differs from our order"
+    ],
+    "ms": 252
+   },
+   {
+    "route": "vision model",
+    "problems": [
+     "total differs from our order"
+    ],
+    "ms": 3,
+    "usage": {
+     "input_tokens": 419,
+     "output_tokens": 120
+    }
+   }
+  ],
+  "status": "review",
+  "server_ms": 365,
+  "client_ms": 366
+ }
+]

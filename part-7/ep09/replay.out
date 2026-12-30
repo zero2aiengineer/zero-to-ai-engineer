@@ -1,0 +1,64 @@
+===== setup
+>>> from try_server import *  # client helpers
+>>> import json
+===== vague
+>>> bad = {"order_id": "BK-1042"}
+>>> old = "shop_server_v1.py"
+>>> r = call("get_order", bad, old)
+>>> r.is_error
+True
+>>> r.content[0].text
+'Error executing tool get_order'
+===== three-tools
+>>> [t.name for t in tools()]
+['get_order', 'check_stock', 'search_help']
+===== schema
+>>> show(tools()[0])
+{
+ "name": "get_order",
+ "description": "Look up one order, e.g. BK-1001.",
+ "inputSchema": {
+  "type": "object",
+  "properties": {
+   "order_id": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "order_id"
+  ]
+ }
+}
+===== limits
+>>> s = tools()[2].input_schema
+>>> k = s["properties"]["k"]
+>>> k["minimum"], k["maximum"], k["default"]
+(1, 5, 2)
+>>> args = {"query": "refund", "k": 9}
+>>> r = call("search_help", args)
+>>> r.is_error
+True
+>>> line = r.content[0].text.splitlines()[2]
+>>> line.split(" [")[0].strip()
+'Input should be less than or equal to 5'
+===== resource
+>>> [str(x.uri) for x in resources()]
+['shop://policy/returns']
+>>> text = read("shop://policy/returns")[0].text
+>>> text.splitlines()[6][:36]
+'You can return physical books within'
+===== client
+>>> ok = {"order_id": "BK-1003"}
+>>> r = call("get_order", ok)
+>>> r.is_error
+False
+>>> json.loads(r.content[0].text)["status"]
+'dispatched'
+===== toolerror
+>>> r = call("get_order", bad)
+>>> r.is_error
+True
+>>> msg = r.content[0].text
+>>> print(msg.replace(": ", ":\n", 1))
+Error executing tool get_order:
+No order BK-1042. Order ids look like BK-1001.

@@ -1,0 +1,9 @@
+>>> from nightly import night, history
+>>> new = ('stub-model-a', 'index_20261223.json')
+>>> night('2026-12-24', 'cases_v3.jsonl', *new)
+2026-12-24: 11/11 passed
+>>> history()
+2026-12-18 10/10 []
+2026-12-20 9/10 ["c04"]
+2026-12-22 7/10 ["c04", "c05", "c06"]
+2026-12-24 11/11 []

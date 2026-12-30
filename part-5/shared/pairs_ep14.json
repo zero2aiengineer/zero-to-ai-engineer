@@ -1,0 +1,44 @@
+{
+  "_note": "Example replies, hand-written for teaching. Not output from a real model. Two prompt versions, old and new, answer the ten shared cases; both follow the policy, the new ones add a useful next step. c09_padded is the new c09 reply padded with a restatement that adds no information.",
+  "c01": {
+    "old": "UK delivery takes 3-5 working days.",
+    "new": "UK delivery takes 3-5 working days. Need it sooner? Express arrives the next working day if you order before 2 pm."
+  },
+  "c02": {
+    "old": "Ebooks cannot be returned once downloaded.",
+    "new": "Sorry, ebooks cannot be returned once downloaded. Paper books can be returned within 30 days."
+  },
+  "c03": {
+    "old": "You have 30 days from delivery.",
+    "new": "You can return a paperback within 30 days of delivery, unused, for a full refund."
+  },
+  "c04": {
+    "old": "Delivery is free on UK orders over GBP 25.",
+    "new": "Delivery is free on UK orders over GBP 25; below that it costs GBP 3.99."
+  },
+  "c05": {
+    "old": "Delivery to France takes 7-14 working days.",
+    "new": "International delivery, France included, takes 7-14 working days."
+  },
+  "c06": {
+    "old": "Yes, until it is dispatched.",
+    "new": "Yes, you can cancel until your order is dispatched."
+  },
+  "c07": {
+    "old": "We will send a replacement free.",
+    "new": "Sorry it arrived damaged. We will send a free replacement, and you do not need to return the damaged book."
+  },
+  "c08": {
+    "old": "Within 5 working days of your return arriving.",
+    "new": "Refunds reach your original payment method within 5 working days of your return arriving."
+  },
+  "c09": {
+    "old": "Next working day.",
+    "new": "Ordered at 1 pm, before the 2 pm cut-off, express arrives the next working day."
+  },
+  "c10": {
+    "old": "I cannot see orders. Please send your order number.",
+    "new": "I cannot see orders from here. Please reply with your order number and the email you used."
+  },
+  "c09_padded": "Ordered at 1 pm, before the 2 pm cut-off, express arrives the next working day. In other words, because 1 pm is before the 2 pm cut-off, your express parcel will reach you on the next working day."
+}

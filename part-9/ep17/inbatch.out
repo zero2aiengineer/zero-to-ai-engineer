@@ -1,0 +1,8 @@
+cosine, rows = questions, columns = pages ['gift-cards', 'delivery-cost', 'loyalty', 'cancel']
+Do vouchers expire?     0.41  0.11  0.36  0.19
+Is P&P included?        0.21  0.27  0.20  0.03
+Points value?           0.13  0.09  0.55 -0.04
+Halt my order please    0.07  0.24 -0.01  0.59
+softmax prob of the right page [0.75, 0.653, 1.0, 0.999]
+per-question loss [0.287, 0.427, 0.0, 0.001] mean 0.179
+MultipleNegativesRankingLoss 0.179

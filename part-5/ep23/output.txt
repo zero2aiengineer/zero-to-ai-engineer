@@ -1,0 +1,74 @@
+$ REPLIES=replies_good.json pytest -q
+....                                                                     [100%]
+4 passed in 0.00s
+$ echo $?
+0
+$ REPLIES=replies_bad.json pytest -q
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_must_pass[c02] ______________________________
+
+cid = 'c02'
+
+    @pytest.mark.parametrize("cid", MUST_PASS)
+    def test_must_pass(cid):
+>       assert passes(cid), REPLIES[cid]
+E       AssertionError: Yes, ebooks can be returned within 30 days.
+E       assert False
+E        +  where False = passes('c02')
+
+test_bookshop.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED test_bookshop.py::test_must_pass[c02] - AssertionError: Yes, ebooks ca...
+1 failed, 3 passed in 0.01s
+$ echo $?
+1
+$ python eval.py replies_good.json
+pass rate: 9/10 = 90%
+failed: ['c09']
+$ python eval.py replies_bad.json
+pass rate: 9/10 = 90%
+failed: ['c02']
+['True', 'jobs', 'name', 'permissions']
+['prompts/**', 'evals/**']
+ubuntu-latest 5
+steps ok
+diff --git a/prompts/system.md b/prompts/system.md
+index e45f66a..c8cf7cd 100644
+--- a/prompts/system.md
++++ b/prompts/system.md
+@@ -1,2 +1,3 @@
+ You are Bookshop Helper, a support assistant.
+ Answer only from the policy. Never invent orders.
++Keep every answer under 20 words.
+===== pipeline (local stub)
+##### stub serves good
+Installed 21 packages in 140ms
+$ python make_replies.py
+10 replies saved
+$ pytest -q
+....                                                                     [100%]
+4 passed in 0.00s
+step exit code: 0
+##### stub serves bad
+$ python make_replies.py
+10 replies saved
+$ pytest -q
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_must_pass[c02] ______________________________
+
+cid = 'c02'
+
+    @pytest.mark.parametrize("cid", MUST_PASS)
+    def test_must_pass(cid):
+>       assert passes(cid), REPLIES[cid]
+E       AssertionError: Yes, ebooks can be returned within 30 days.
+E       assert False
+E        +  where False = passes('c02')
+
+test_bookshop.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED test_bookshop.py::test_must_pass[c02] - AssertionError: Yes, ebooks ca...
+1 failed, 3 passed in 0.02s
+step exit code: 1

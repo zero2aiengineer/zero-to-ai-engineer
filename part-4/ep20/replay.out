@@ -1,0 +1,108 @@
+made 3 .txt invoices, rice-co.pdf and truth.json
+===== layouts
+>>> print(open("green-farm.txt").read())
+GREEN FARM EGGS
+Invoice INV-1041
+Date: 2026-11-03
+
+Eggs, tray of 30   4 x 9.60   38.40
+Delivery           1 x 5.00    5.00
+
+Total: USD 43.40
+
+>>> print(open("hill-dairy.txt").read())
+Hill Dairy Ltd | Bill no. HD-208 | 05/11/2026
+Milk 1 L ...... 24 @ 1.10 = 26.40
+Butter 250 g ..  6 @ 2.35 = 14.10
+Amount due (USD) 40.50
+
+===== regex
+>>> import re
+>>> pat = r"Total: USD ([\d.]+)"
+>>> g = open("green-farm.txt").read()
+>>> re.search(pat, g).group(1)
+'43.40'
+>>> h = open("hill-dairy.txt").read()
+>>> print(re.search(pat, h))
+None
+===== misread
+>>> print(open("bean-barn.txt").read())
+From: Bean Barn
+Ref BB-5512, issued 10 Nov 2026
+- 2 x coffee beans 1 kg, USD 18.50 each: 37.00
+- 3 x tea, 100 bags, USD 4.20 each: 12.60
+Please pay USD 49.60
+
+>>> round(37.00 + 21.60, 2)
+58.6
+===== files
+>>> from invoices import *
+>>> len(FILES), FILES[-1]
+(4, 'rice-co.pdf')
+>>> open("rice-co.pdf", "rb").read(5)
+b'%PDF-'
+===== blocks
+>>> content("green-farm.txt")["type"]
+'text'
+>>> content("rice-co.pdf")["type"]
+'document'
+>>> b = content("rice-co.pdf")
+>>> b["type"], b["source"]["media_type"]
+('document', 'application/pdf')
+===== schema
+>>> list(Invoice.model_fields)
+['supplier', 'number', 'date', 'currency', 'lines', 'total']
+>>> Invoice.model_json_schema()["properties"]["date"]
+{'description': 'YYYY-MM-DD', 'title': 'Date', 'type': 'string'}
+===== parse
+>>> inv = extract("green-farm.txt")
+>>> inv.number, inv.total
+('INV-1041', 43.4)
+>>> inv.lines[1]
+Line(item='Delivery', qty=1, unit=5.0, amount=5.0)
+===== pdf
+>>> rice = extract("rice-co.pdf")
+>>> rice.supplier, rice.date, rice.total
+('Rice & Co', '2026-11-07', 48.95)
+===== check
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> check(inv)
+'ok'
+>>> check(rice)
+'ok'
+===== caught
+>>> bean = extract("bean-barn.txt")
+>>> bean.total
+49.6
+>>> check(bean)
+'lines 58.60 != total 49.60'
+===== truth
+>>> list(TRUTH)
+['green-farm.txt', 'hill-dairy.txt', 'bean-barn.txt', 'rice-co.pdf']
+>>> TRUTH["hill-dairy.txt"]["date"]
+'2026-11-05'
+===== score
+>>> hill = extract("hill-dairy.txt")
+>>> check(hill)
+'ok'
+>>> s = score(hill, TRUTH["hill-dairy.txt"])
+>>> s["date"], hill.date
+(False, '2026-05-11')
+>>> score(hill, TRUTH["hill-dairy.txt"])
+{'supplier': True, 'number': True, 'date': False, 'currency': True, 'lines': True, 'total': True}
+===== tally
+>>> res = {f: score(extract(f), TRUTH[f])
+>>>        for f in FILES}
+>>> 
+>>> n = sum(sum(r.values()) for r in res.values())
+>>> n, len(FILES) * len(FIELDS)
+(22, 24)
+>>> [(f, k) for f, r in res.items() for k, ok in r.items() if not ok]
+[('hill-dairy.txt', 'date'), ('bean-barn.txt', 'lines')]
+===== whole.py
+green-farm.txt ok
+hill-dairy.txt ok
+bean-barn.txt lines 58.60 != total 49.60
+rice-co.pdf ok
+22/24 fields correct

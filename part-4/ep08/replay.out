@@ -1,0 +1,65 @@
+===== stale
+>>> from pantry import *
+>>> STOCK
+{'eggs': 9, 'milk': 2, 'rice': 1}
+>>> ask("How many eggs do I have?")
+'You have 12 eggs.'
+===== setup
+>>> get_stock("eggs")
+9
+>>> get_stock("flour")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "./pantry.py", line 24, in get_stock
+    return STOCK[item]
+           ~~~~~^^^^^^
+KeyError: 'flour'
+===== define
+>>> TOOLS[0]["name"]
+'get_stock'
+>>> TOOLS[0]["input_schema"]["required"]
+['item']
+>>> len(TOOLS[0]["description"].split(". "))
+4
+===== ask
+>>> q = "How many eggs do I have?"
+>>> msgs = [{"role": "user", "content": q}]
+>>> r = send(msgs)
+>>> r.stop_reason
+'tool_use'
+>>> call = r.content[-1]
+>>> call.name, call.input
+('get_stock', {'item': 'eggs'})
+>>> call.id
+'toolu_stub01'
+===== run
+>>> out = get_stock(**call.input)
+>>> out
+9
+>>> res = run_tool(call)
+>>> res["tool_use_id"], res["content"]
+('toolu_stub01', '9')
+===== result
+>>> msgs.append({"role": "assistant",
+>>>              "content": r.content})
+>>> msgs.append({"role": "user",
+>>>              "content": [res]})
+>>> r2 = send(msgs)
+>>> r2.stop_reason
+'end_turn'
+>>> r2.content[0].text
+'You have 9 eggs.'
+===== loop
+>>> chat("How many eggs do I have?")
+'You have 9 eggs.'
+===== error
+>>> STOCK["flour"]
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: 'flour'
+>>> chat("Do I have any flour?")
+'You have no flour in the pantry.'
+===== flour tool_result
+"Not in the pantry: 'flour'"
+True
+

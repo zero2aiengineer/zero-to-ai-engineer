@@ -1,0 +1,36 @@
+# hook-chat
+from helpcentre import show, bm25_show
+show("And ebooks?")
+# hook-why
+bm25_show("And ebooks?")
+# hook-vague
+q = ("my order came and honestly the book "
+     "looks like someone sat on it lol")
+show(q)
+# history
+from chats import CHATS
+chat = CHATS[0][1]
+chat[-1][1]
+whole = " ".join(text for _, text in chat)
+show(whole)
+# standalone
+show("Can I return an ebook?")
+# rewrite-run
+from rewrite import rewrite, hyde
+q = rewrite(chat)
+q
+show(q)
+# vague-fixed
+q = rewrite(CHATS[2][1])
+q
+show(q)
+# hyde-run
+q = "How long does delivery to Spain take?"
+show(q)
+doc = hyde(q)
+print(doc)
+show(doc)
+# hyde-avg
+from helpcentre import embed, show_vec
+v = (embed(doc) + embed(q)) / 2
+show_vec(v)

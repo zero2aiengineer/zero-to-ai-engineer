@@ -1,0 +1,7 @@
+$ python build_dataset.py
+dev 24
+held_out 8
+$ wc -l dev.jsonl held_out.jsonl
+      24 dev.jsonl
+       8 held_out.jsonl
+      32 total

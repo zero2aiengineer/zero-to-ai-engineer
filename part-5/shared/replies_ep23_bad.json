@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies, hand-written for teaching (Evals #23). Not output from a real model. Imagined as the replies after a one-line prompt change ('Keep every answer under 20 words.'): c02 now wrongly says ebooks can be returned, so the code check still scores 9/10 but a must-pass case fails.",
+  "c01": "UK delivery takes 3-5 working days.",
+  "c02": "Yes, ebooks can be returned within 30 days.",
+  "c03": "Physical books can be returned within 30 days of delivery, unused.",
+  "c04": "Delivery is free on UK orders over GBP 25; otherwise GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "Yes, until your order is dispatched.",
+  "c07": "Sorry! We will send a replacement free. No need to return it.",
+  "c08": "Within 5 working days of your return arriving.",
+  "c09": "Order before 2 pm: express arrives the next working day.",
+  "c10": "Please send your order number and email so I can check."
+}

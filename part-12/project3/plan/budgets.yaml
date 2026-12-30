@@ -1,0 +1,18 @@
+# Budgets and stop rules, checked BEFORE every model call (Part 7 eps 22 and 24, Part 8 ep 12).
+# Prices are MADE UP for the maths: check the provider's pricing page.
+prices_usd_per_million: {input: 1.80, output: 9.00}
+per_task:
+  max_model_calls: 9        # 8 tool steps + 1 final answer
+  max_tool_calls: 8
+  max_input_tokens: 24000   # summed over all calls in the task
+  max_output_tokens: 2000
+  max_cost_usd: 0.06        # 24000 x 1.80 / 1e6 + 2000 x 9.00 / 1e6 = 0.0612, rounded down
+  max_seconds: 60           # wall clock for the whole task
+  tool_timeout_seconds: 5
+stop_rules:                 # first one that fires ends the task; the agent then reports what it found
+  - final answer given (no tool call in the reply)
+  - any per_task limit above reached
+  - the same tool with the same arguments asked for twice (a loop)
+  - 3 tool errors in a row
+  - a person says no to a risky tool (the agent stops and says what it did not do)
+on_stop: "Say which rule stopped the run, what was found so far, and that the answer may be incomplete."

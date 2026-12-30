@@ -1,0 +1,88 @@
+===== stale
+>>> from helpsync import *
+>>> fresh_site(); first_build()
+>>> col.count()
+20
+>>> edit_site()
+>>> q = "Is chat open on Sunday?"
+>>> ask(q)
+pages: ['contact', 'delivery-express']
+answer: No. Chat is open Monday to Saturday.
+===== ignored
+>>> doc = col.get(ids=["contact"])["documents"]
+>>> "seven days" in doc[0]
+False
+>>> col.count()
+20
+===== ghost
+>>> import os
+>>> os.path.exists("site/returns-books-2025.md")
+False
+>>> q2 = "Who pays postage when I return a book?"
+>>> ask(q2)
+pages: ['returns-books-2025', 'returns-books']
+answer: You pay the return postage.
+===== hash
+>>> fingerprint("Chat 8 am to 8 pm")[:16]
+'e18fcb227f49be9a'
+>>> fingerprint("Chat 8 am to 9 pm")[:16]
+'d852c8950086ce25'
+>>> len(fingerprint("Chat 8 am to 8 pm"))
+64
+===== stored
+>>> m = col.get(ids=["contact"])["metadatas"][0]
+>>> m["version"], m["updated"]
+(1, '2026-08-01')
+>>> m["hash"][:16]
+'6656bf788e6ca1c9'
+>>> fingerprint(load()["contact"]["text"])[:16]
+'9a743d9ec2b6cb25'
+===== diff
+>>> pages, old = load(), stored()
+>>> new, changed, removed = plan(pages, old)
+>>> new, changed, removed
+(['gift-wrap'], ['contact'], ['returns-books-2025'])
+>>> len(pages) - len(new) - len(changed)
+18
+===== version
+>>> vers
+{'gift-wrap': 1, 'contact': 2}
+===== upsert
+>>> col.count()
+21
+>>> m = col.get(ids=["contact"])["metadatas"][0]
+>>> m["version"], m["updated"]
+(2, '2026-12-01')
+===== fixed
+>>> ask(q)
+pages: ['contact', 'delivery-express']
+answer: Yes. Chat is open 8 am to 8 pm, every day.
+>>> ask("Can you gift wrap my order?")
+pages: ['gift-wrap', 'gift-cards']
+answer: Yes, at checkout, for GBP 2.50 per book.
+>>> ask(q2)
+pages: ['returns-books-2025', 'returns-books']
+answer: You pay the return postage.
+===== delete
+>>> col.count()
+20
+>>> ask(q2)
+pages: ['returns-books', 'damaged']
+answer: Postage is free: print a free label.
+===== sync
+>>> sync()
+new 0, changed 0, removed 0
+>>> col.count()
+20
+===== whole.py
+new 1, changed 1, removed 1
+new 0, changed 0, removed 0
+pages: ['contact', 'delivery-express']
+answer: Yes. Chat is open 8 am to 8 pm, every day.
+pages: ['returns-books', 'damaged']
+answer: Postage is free: print a free label.
+pages: ['gift-wrap', 'gift-cards']
+answer: Yes, at checkout, for GBP 2.50 per book.
+===== stress.py (not on screen)
+mixed: 11 of 30 runs had a page missing from query()
+loop: 0 of 30 runs had a page missing from query()

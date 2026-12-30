@@ -1,0 +1,64 @@
+===== ask
+>>> from tools import *
+>>> from agent import agent, Q
+>>> "description" in BAD
+False
+===== fail
+>>> print(agent(Q, BAD))
+1. {'q': '1004'} → error, 15 chars
+2. {'id': 'BK-1004'} → error, 15 chars
+sent back 30 chars, errors: 2
+Sorry, I could not look up order 1004.
+===== dump
+>>> out, err = run_bad({"ref": "BK-1004"})
+>>> list(json.loads(out))
+['orders', 'customers']
+>>> len(out)
+2533
+>>> out.count("@example.com")
+4
+===== name
+>>> bool(re.fullmatch(NAME_RULE, "get order"))
+False
+>>> bool(re.fullmatch(NAME_RULE, GOOD["name"]))
+True
+===== describe
+>>> GOOD["description"].count(". ") + 1
+5
+===== validate
+>>> def why(a):
+...     errs = check.iter_errors(a)
+...     return [e.message for e in errs]
+>>> why({"order_id": "BK-1004"})
+[]
+>>> why({})
+["'order_id' is a required property"]
+>>> why({"order_id": "1004"})
+["'1004' does not match '^BK-[0-9]{4}$'"]
+===== output
+>>> g, err = run_good({"order_id": "BK-1004"})
+>>> for k, v in json.loads(g).items():
+...     print(k, v)
+order_id BK-1004
+status processing
+placed 2026-12-22
+items ['2 x Bread Every Day']
+>>> len(g), len(out)
+(105, 2533)
+>>> round(len(out) / len(g))
+24
+===== error
+>>> run_bad({"q": "1004"})
+("KeyError: 'ref'", True)
+>>> msg, err = run_good({"order_id": "1004"})
+>>> msg
+'order_id: use BK- then 4 digits, e.g. BK-1004'
+>>> r = run_good({"order_id": "BK-1404"})
+>>> json.loads(r[0])["error"]
+'No order BK-1404. Ask for the id again.'
+===== retry
+>>> print(agent(Q, GOOD))
+1. {'order_id': '1004'} → error, 45 chars
+2. {'order_id': 'BK-1004'} → ok, 105 chars
+sent back 150 chars, errors: 1
+BK-1004 is processing: 2 x Bread Every Day.

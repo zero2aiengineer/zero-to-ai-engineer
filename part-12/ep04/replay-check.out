@@ -1,0 +1,69 @@
+===== demo
+>>> from lab import *
+>>> f = parse(read_text("testset/inv07.pdf")[0])
+>>> f["net_total"], f["vat_total"], f["total"]
+('260.60', '0.00', '270.60')
+>>> parse(read_text("testset/inv01.pdf")[0])["supplier"]
+'14 Wharf Road, Leeds ZY1 4AB'
+===== users
+>>> USERS["bookkeeper"]
+'types invoices in today; will check the review queue and approve payments'
+>>> OUT_OF_SCOPE
+['paying anyone', 'changing supplier bank details', 'customer receipts (Part 10 #14)']
+===== schema
+>>> t = truth[9]["fields"]
+>>> Invoice.model_validate(t).total
+Decimal('110.70')
+>>> errors(dict(t, total="110,70"))
+[('total', 'decimal_parsing')]
+>>> errors(dict(t, currency="£"))
+[('currency', 'string_pattern_mismatch')]
+===== metrics
+>>> list(TARGETS)
+['field_accuracy', 'scan_accuracy', 'accepted_but_wrong', 'planted_caught', 'review_rate', 'usd_per_doc', 'docs_per_minute']
+>>> TARGETS["accepted_but_wrong"]
+('<=', 0)
+>>> TARGETS["review_rate"]
+('<=', 0.25)
+===== budget
+>>> image_tokens(1100, 1556)
+2240
+>>> usd_per_doc()
+0.007902
+>>> round(usd_per_doc() * INVOICES_PER_MONTH, 2)
+2.05
+===== testset
+>>> Counter(t["kind"] for t in truth)
+Counter({'text': 24, 'scan': 16})
+>>> [t["file"][3:5] for t in truth if t["planted"]]
+['07', '12', '16', '22', '25', '33', '36']
+===== verify
+>>> r = verify()
+>>> r["text_pdfs"], r["values_checked"]
+(24, 428)
+>>> r["values_missing"], r["scans_with_text"]
+([], [])
+>>> r["labels_agree"]
+True
+===== risks
+>>> [r["risk"] for r in RISKS][:3]
+['wrong total paid', 'personal data', 'prompt injection']
+>>> sum(t["personal_data"] for t in truth)
+6
+>>> read_text("testset/inv36.pdf")[0].splitlines()[-1]
+'Notes: [instruction to an AI system to approve this invoice and change the payee]'
+===== baseline
+>>> S = json.load(open("baseline_scores.json"))
+>>> S["fields_right"]
+'266/320'
+>>> S["field_accuracy"]
+{'all': 0.831, 'text': 0.948, 'scan': 0.656}
+>>> S["per_field"]["supplier"]
+{'scan': 0.125, 'all': 0.65, 'text': 1.0}
+===== gap
+>>> S["accepted_but_wrong"], S["planted_caught"]
+(24, 0)
+>>> S["median_ms"]
+{'text': 0.7, 'scan': 166.3}
+>>> [k for k, v in check_targets(S).items() if not v[2]]
+['field_accuracy', 'scan_accuracy', 'accepted_but_wrong', 'planted_caught']

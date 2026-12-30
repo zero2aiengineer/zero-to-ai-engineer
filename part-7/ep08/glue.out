@@ -1,0 +1,8 @@
+>>> apps = ["chat", "editor", "bot"]
+>>> systems = ["orders", "stock", "help"]
+>>> len(apps) * len(systems)
+9
+>>> len(apps) + len(systems)
+6
+>>> 10 * 10, 10 + 10
+(100, 20)

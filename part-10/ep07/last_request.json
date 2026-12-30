@@ -1,0 +1,12 @@
+{
+ "input": {
+  "text": "Order B K one zero zero three, Maps of the Sea, was dispatched. Total thirty-one pounds ninety-nine."
+ },
+ "voice": {
+  "languageCode": "en-GB"
+ },
+ "audioConfig": {
+  "audioEncoding": "LINEAR16",
+  "sampleRateHertz": 16000
+ }
+}

@@ -1,0 +1,96 @@
+===== stuck
+>>> from agent import *
+>>> r = call([{"role": "user", "content": Q}])
+step 1: sent 1, got tool_use get_order
+>>> r.stop_reason
+'tool_use'
+>>> r.content[-1].input
+{'order_id': 'BK-1004'}
+===== messages
+>>> Q
+'Where is BK-1004? Is the book in stock?'
+>>> messages = [{"role": "user", "content": Q}]
+>>> len(messages)
+1
+===== tools
+>>> TOOLS[0] == {"name": "get_order",
+...  "description":
+...    "Look up one order by id, e.g. BK-1001.",
+...  "input_schema": {
+...    "type": "object",
+...    "properties": {"order_id": {"type": "string"}},
+...    "required": ["order_id"]}}
+True
+>>> TOOLS[0]["input_schema"]["required"]
+['order_id']
+>>> [t["name"] for t in TOOLS]
+['get_order', 'check_stock', 'search_help']
+>>> f = FUNCS["check_stock"]
+>>> f("Bread")["in_stock"]
+3
+===== tool-use
+>>> r = call(messages)
+step 1: sent 1, got tool_use get_order
+>>> [b.type for b in r.content]
+['text', 'tool_use']
+>>> b = r.content[1]
+>>> b.id, b.name
+('toolu_ex01', 'get_order')
+>>> b.input
+{'order_id': 'BK-1004'}
+===== tool-result
+>>> out = FUNCS[b.name](**b.input)
+>>> out["status"]
+'processing'
+>>> res = {"type": "tool_result",
+...        "tool_use_id": b.id,
+...        "content": json.dumps(out)}
+>>> asst = {"role": "assistant",
+...         "content": r.content}
+>>> messages += [asst, {"role": "user",
+...                     "content": [res]}]
+>>> len(messages)
+3
+===== rules
+>>> try: call(messages[:2])
+... except anthropic.BadRequestError as e:
+...     print(e.body["error"]["message"])
+tool_use ids were found without tool_result blocks immediately after: toolu_ex01
+>>> run_tool(b)["tool_use_id"]
+'toolu_ex01'
+>>> run_tool(b)["is_error"]
+False
+===== runaway
+>>> G
+'Do you gift-wrap books?'
+>>> search_help("gift wrapping")[0]["id"]
+'gift-cards'
+>>> search_help("gift box")[0]["id"]
+'gift-cards'
+===== trace
+>>> print(agent_no_limit(Q))
+step 1: sent 1, got tool_use get_order
+step 2: sent 3, got tool_use check_stock
+step 3: sent 5, got end_turn
+BK-1004 is still processing (placed 22 Dec).
+Bread Every Day: 3 copies in stock.
+===== max-steps
+>>> print(agent(G))
+step 1: sent 1, got tool_use search_help
+step 2: sent 3, got tool_use search_help
+step 3: sent 5, got tool_use search_help
+step 4: sent 7, got tool_use search_help
+step 5: sent 9, got tool_use search_help
+step 6: sent 11, got tool_use search_help
+Stopped after 6 steps.
+===== fixed
+>>> print(agent(Q))
+step 1: sent 1, got tool_use get_order
+step 2: sent 3, got tool_use check_stock
+step 3: sent 5, got end_turn
+BK-1004 is still processing (placed 22 Dec).
+Bread Every Day: 3 copies in stock.
+===== runaway (last 3 lines)
+step 529: sent 1057, got tool_use search_help
+step 530: sent 1059, got tool_use search_help
+-- pulled the plug after 3 s --

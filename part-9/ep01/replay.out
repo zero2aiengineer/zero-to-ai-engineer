@@ -1,0 +1,91 @@
+## stale
+>>> from helper import *
+>>> ask("How long do I have to return a book?")
+'You can return books within 14 days of delivery.'
+## broken
+>>> import json
+>>> reply = ask("Where is BK-1004?")
+>>> reply
+'Your order BK-1004 is on its way!'
+>>> json.loads(reply)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+## volume
+>>> import json, pathlib
+>>> from router import rows
+>>> len(rows)
+600
+>>> rows[0]["text"]
+'reset my password please'
+>>> len({r["label"] for r in rows})
+6
+## embed
+>>> len(pages)
+18
+>>> vecs.shape
+(18, 384)
+## retrieve
+>>> q = "How long do I have to return a book?"
+>>> search(q, k=2)
+[('returns-books', 0.82), ('damaged', 0.64)]
+## grounded
+>>> ask_with_help(q)
+'Within 30 days of delivery, unused, for a full refund.'
+## instruct
+>>> r = ask("Where is BK-1004?", system=SYSTEM)
+>>> json.loads(r)
+{'label': 'orders', 'reply': 'BK-1004 is on its way.'}
+## validate
+>>> from typing import Literal
+>>> from pydantic import BaseModel
+>>> LABELS = ("orders", "returns", "delivery", "stock", "account", "other")
+>>> class Reply(BaseModel):
+...     label: Literal[LABELS]
+...     reply: str
+... 
+>>> r = ask("Do you ship to France?", system=SYSTEM)
+>>> r
+'{"label": "shipping", "reply": "We ship to France."}'
+>>> Reply.model_validate_json(r)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "~/.cache/uv/archive-v0/Y6qCNE4jBxzix0zgcbuVl/lib/python3.12/site-packages/pydantic/main.py", line 847, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Reply
+label
+  Input should be 'orders', 'returns', 'delivery', 'stock', 'account' or 'other' [type=literal_error, input_value='shipping', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+## dedupe
+>>> from router import uniq, groups, tr, te
+>>> len(rows), len(uniq)
+(600, 180)
+>>> len(set(groups))
+48
+>>> len(tr), len(te)
+(133, 47)
+## fit
+>>> import numpy as np
+>>> from router import X, labels, LogisticRegression
+>>> y = np.array(labels)
+>>> clf = LogisticRegression(max_iter=1000, random_state=9)
+>>> _ = clf.fit(X[tr], y[tr])
+>>> round(clf.score(X[te], y[te]), 3)
+0.936
+>>> int((clf.predict(X[te]) == y[te]).sum())
+44
+## cost
+>>> per_call = 200 * 1.80 / 1e6 + 10 * 9.00 / 1e6
+>>> round(per_call, 5)
+0.00045
+>>> round(per_call * 100_000, 2)
+45.0

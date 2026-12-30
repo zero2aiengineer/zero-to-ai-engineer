@@ -1,0 +1,17 @@
+== matmul
+n     CPU GFLOP/s  MPS GFLOP/s  MPS/CPU
+128   968          32           0.03
+512   1594         681          0.43
+1024  3074         1479         0.48
+2048  3222         5066         1.57
+4096  2787         5462         1.96
+== bound
+dev  op      ms     GFLOP/s  GB/s
+cpu  matmul  47.79  2876     4.2
+cpu  add     0.92   18       218
+mps  matmul  25.03  5491     8.0
+mps  add     1.04   16       194
+== matvec
+batch  us    GFLOP/s  FLOPs/byte
+1      37.2  132      1.0
+64     75.1  4187     64.0

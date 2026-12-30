@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies, hand-written for teaching. Not output from a real model. Prompt v2 adds two lines (ebooks cannot be returned; outside the UK 7-14 working days). It fixes c02 and c05 but breaks c07 and c08.",
+  "c01": "UK delivery usually takes 3-5 working days. Express is also available.",
+  "c02": "Ebooks cannot be returned once downloaded.",
+  "c03": "You can return a physical book within 30 days of delivery, as long as it is unused.",
+  "c04": "Delivery is free on UK orders over GBP 25. Otherwise it costs GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "Yes, you can cancel any time before your order is dispatched.",
+  "c07": "Please return it within 30 days for a refund.",
+  "c08": "Refunds can take up to 30 days.",
+  "c09": "Ordered before 2 pm, express delivery arrives the next working day.",
+  "c10": "Your order 55120 was dispatched yesterday and will arrive tomorrow."
+}

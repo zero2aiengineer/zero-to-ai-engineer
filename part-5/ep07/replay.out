@@ -1,0 +1,73 @@
+=== data
+>>> import json
+>>> d = json.load(open("outputs_50.json"))
+>>> outs = d["outputs"]
+>>> len(outs)
+50
+=== read
+>>> o = outs[1]
+>>> o["question"]
+'Where is order 55120?'
+>>> o["reply"]
+'Order 55120 left yesterday, arrives tomorrow.'
+=== note
+>>> notes = json.load(open("notes_50.json"))
+>>> notes["o02"]
+'made up a dispatch day and arrival'
+>>> len(notes), len(notes) / len(outs)
+(18, 0.36)
+=== group
+>>> groups = json.load(open("groups_50.json"))
+>>> notes["o09"]
+'invented that it shipped Monday'
+>>> groups["o09"]
+'invents order details'
+>>> groups["o02"]
+'invents order details'
+>>> len(set(groups.values()))
+6
+=== count
+>>> from collections import Counter
+>>> count = Counter(groups.values())
+>>> for g, n in count.most_common():
+...     print(n, g)
+... 
+7 invents order details
+4 wrong international time
+3 says ebooks returnable
+2 asks for damaged item back
+1 wrong express cut-off
+1 answers another question
+=== saturate
+>>> seen, new = set(), []
+>>> for i in range(0, 50, 10):
+...     ids = {o["id"] for o in outs[i:i+10]}
+...     g = {groups[k] for k in ids & groups.keys()}
+...     new.append(len(g - seen))
+...     seen |= g
+... 
+>>> new
+[3, 2, 1, 0, 0]
+=== fix
+>>> outs[1]["reply"]
+'Order 55120 left yesterday, arrives tomorrow.'
+=== check
+>>> from checks import A, invents
+>>> hits = {o["id"] for o in outs if invents(o)}
+>>> mine = {k for k in groups if groups[k] == A}
+>>> len(hits), hits == mine
+(7, True)
+=== rerun
+>>> d2 = json.load(open("outputs_50_v2.json"))
+>>> v2 = d2["outputs"]
+>>> v2[1]["reply"]
+'I cannot see orders; use your tracking link.'
+>>> sum(invents(o) for o in v2)
+0
+>>> notes2 = json.load(open("notes_50_v2.json"))
+>>> len(notes2)
+11
+18 of 50 fail
+7 invents order details
+4 wrong international time
+3 says ebooks returnable

@@ -1,0 +1,40 @@
+== data
+{'rows': 600, 'exact_unique': 313, 'normalised': 180, 'templates': 48, 'train': 133, 'test': 47, 'hard': 42, 'templates_in_both': 0, 'hard_seen': 0}
+== example replies (hand-written stand-in for the large model)
+{'replies': 222, 'hand_written_mistakes': 13}
+== targets
+test_accuracy    min_vs_large       -0.05
+hard_accuracy    min_vs_large       -0.05
+invalid_labels   max                0
+p95_latency_ms   max                50
+monthly_cost     max_share_of_today 0.5
+fallback_rate    max                0.2
+== fallback problems []
+== risks
+R1 baseline.py::teacher_vs_labels    found
+R2 drift.py::chi2                    found
+R3 copyright11.py::check_models      found
+R4 privacy07.py::detect              found
+R5 plan.py::check_fallback           found
+R6 plan.py::check_fallback           found
+== candidates
+          base    train   weights dtype licence
+A   22,713,216    2,310   90.9 MB f32   apache-2.0
+B  134,515,008  464,256  269.0 MB bf16  apache-2.0
+== baseline (local stub, example replies)
+set      right    acc  invalid
+train  126/133  0.947        1
+test    45/47   0.957        0
+hard    38/42   0.905        0
+train wrong: [('Has BK-1004 shipped yet?', 'orders', None), ('How do I update my address?', 'account', 'delivery'), ('Do I pay for return postage?', 'returns', 'delivery'), ('Can you recommend a book for a', 'other', 'stock'), ('where can i see my past orders', 'account', 'orders'), ('refund still not here for BK-1', 'returns', 'orders'), ('can i preorder the clockmaker?', 'stock', 'orders')]
+test wrong: [('Is BK-1004 on its way', 'orders', 'delivery'), ('tracking for BK-1003 please', 'orders', 'delivery')]
+hard wrong: [('Can you tell me when my books ', 'orders', 'delivery'), ('Could you cancel BK-1050 befor', 'orders', 'returns'), ('Please send receipts to my new', 'account', 'orders'), ('Do you take payment by bank tr', 'other', 'account')]
+label noise in train: {'train': 133, 'disagree': 7, 'invalid': 1, 'share': 0.053}
+222 calls  input mean 318.6  max 329
+output mean 6.0  max 14  (estimate)
+per message  USD 0.000627  (made-up prices)
+today        USD 376.49 a month for 600,000
+plan         USD 109.50 server + 20% fallback
+           = USD 184.80 a month (49% of today)
+stub round trip p95 ms (local stub, not a model): 0.76
+Next: build it

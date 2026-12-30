@@ -1,0 +1,31 @@
+all pages
+q01 delivery-uk            1 → 1
+q02 returns-ebooks         1 → 1
+q03 returns-books          1 → 2
+    q03 top 2 after: [(2.7, 'returns-books-2025'), (2.67, 'returns-books')]
+q04 delivery-cost          1 → 1
+q05 known-issues           1 → 1
+q06 damaged                1 → 1
+q07 refunds                1 → 1
+q08 delivery-express       1 → 1
+q09 gift-cards             1 → 1
+q10 ebook-devices          1 → 1
+q11 delivery-international 2 → 1
+q12 student-discount       1 → 1
+rank 1: 11 of 12 before, 11 of 12 after
+
+live pages only
+q01 delivery-uk            1 → 1
+q02 returns-ebooks         1 → 1
+q03 returns-books          1 → 1
+q04 delivery-cost          1 → 1
+q05 known-issues           1 → 1
+q06 damaged                1 → 1
+q07 refunds                1 → 1
+q08 delivery-express       1 → 1
+q09 gift-cards             1 → 1
+q10 ebook-devices          1 → 1
+q11 delivery-international 2 → 1
+q12 student-discount       1 → 1
+rank 1: 11 of 12 before, 12 of 12 after
+

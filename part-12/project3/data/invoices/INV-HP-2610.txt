@@ -1,0 +1,16 @@
+INVOICE INV-HP-2610
+From: Harbour Press Supply (made-up supplier)
+To: The Bookshop (made up)
+Date: 2026-10-01
+
+9780000000105  Cold Harbour            105 x GBP   6.59 = GBP   691.95
+9780000000106  A Knock at Nine         100 x GBP   4.94 = GBP   494.00
+9780000000107  Salt and Empire          25 x GBP   6.59 = GBP   164.75
+9780000000108  The Canal Builders       35 x GBP   4.94 = GBP   172.90
+9780000000109  Ten Old Bridges          35 x GBP   4.39 = GBP   153.65
+
+Copies: 300
+Total: GBP 1677.25
+
+Terms
+Damaged copies: we issue a credit note, not a replacement. Report within 14 days of delivery.

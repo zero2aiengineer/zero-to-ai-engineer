@@ -1,0 +1,51 @@
+===== hook
+>>> from fit import *
+>>> from bot import ask, build
+>>> len(everything)
+20
+>>> b = "What does error BK-1042 mean?"
+>>> ask(b, everything)
+'Your bank declined the card. Try another.'
+===== leak
+>>> g = "Can I get a goodwill refund?"
+>>> ask(g, everything)
+'Yes: staff can approve up to GBP 20.'
+>>> pages["staff-refund-limits"]["audience"]
+'staff'
+===== count
+>>> from tokens import count
+>>> n = count(build(b, everything))
+>>> n
+701
+===== fit
+>>> 200_000 // n
+285
+===== cost
+>>> top = [pages[i] for i, _ in search(b)]
+>>> k = count(build(b, top))
+>>> k
+92
+>>> per_day(n), per_day(k)
+(12.62, 1.66)
+===== cache
+>>> per_day(n, usd_per_m=0.18)
+1.26
+===== middle
+>>> position("known-issues", everything)
+12
+===== order
+>>> best = ranked(b)
+>>> position("known-issues", best)
+1
+>>> count(build(b, best)) == n
+True
+===== filter
+>>> safe = for_customers(everything)
+>>> len(safe), count(build(g, safe))
+(18, 641)
+>>> ask(g, safe)
+"I can't promise one. Please contact us."
+===== whole.py
+2 92 1.66
+18 642 11.56
+Your bank declined the card. Try another.

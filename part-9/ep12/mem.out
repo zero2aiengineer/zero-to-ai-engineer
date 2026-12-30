@@ -1,0 +1,8 @@
+135M float32  x 4 bytes =  538 MB  allocated  539 MB
+135M float16  x 2 bytes =  269 MB  allocated  269 MB
+135M bfloat16 x 2 bytes =  269 MB  allocated  269 MB
+135M file on disk 269 MB (safetensors, bf16)
+360M float32  x 4 bytes = 1447 MB  allocated 1465 MB
+360M float16  x 2 bytes =  724 MB  allocated  732 MB
+360M bfloat16 x 2 bytes =  724 MB  allocated  732 MB
+360M file on disk 724 MB (safetensors, bf16)

@@ -1,0 +1,61 @@
+## trust
+>>> import json
+>>> v = json.load(open("batch.json"))["verdicts"]
+>>> len(v), v.count("P") / len(v)
+(1000, 0.8)
+## label
+>>> lab = json.load(open("labels_200.json"))
+>>> human, judge = lab["human"], lab["judge"]
+>>> len(human), human.count("P"), human.count("F")
+(200, 140, 60)
+>>> human[:12]
+'PPPFFFPPPPPP'
+>>> judge[:12]
+'PPPFFFPPPFPP'
+## table
+>>> from collections import Counter
+>>> c = Counter(zip(human, judge))
+>>> for k, n in c.most_common(): print(*k, n)
+... 
+P P 126
+F F 51
+P F 14
+F P 9
+>>> (c["P", "P"] + c["F", "F"]) / 200
+0.885
+## tpr
+>>> tpr = c["P", "P"] / human.count("P")
+>>> tpr
+0.9
+## tnr
+>>> tnr = c["F", "F"] / human.count("F")
+>>> tnr
+0.85
+## correct
+>>> def corrected(obs, tpr, tnr):
+...     return (obs + tnr - 1) / (tpr + tnr - 1)
+... 
+>>> corrected(0.80, tpr, tnr)
+0.8666666666666666
+>>> round(corrected(0.80, tpr, tnr), 3)
+0.867
+## plugback
+>>> judged = judge.count("P") / 200
+>>> judged
+0.675
+>>> round(corrected(judged, tpr, tnr), 3)
+0.7
+>>> human.count("P") / 200
+0.7
+## algebra
+>>> p = 0.65 / 0.75
+>>> round(0.90 * p + (1 - 0.85) * (1 - p), 10)
+0.8
+## limits
+>>> round(corrected(0.80, 0.95, 0.60), 3)
+0.727
+>>> corrected(0.80, 0.50, 0.50)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "<console>", line 2, in corrected
+ZeroDivisionError: float division by zero

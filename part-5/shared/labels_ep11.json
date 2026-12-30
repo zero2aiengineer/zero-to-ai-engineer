@@ -1,0 +1,7 @@
+{
+  "_note": "Example labels: a person's hand-written verdict on each reply in replies_ep11.json, judged against policy.md. ok = correct, bad = wrong.",
+  "r01": "ok", "r02": "ok", "r03": "bad", "r04": "bad", "r05": "ok",
+  "r06": "ok", "r07": "ok", "r08": "bad", "r09": "bad", "r10": "ok",
+  "r11": "ok", "r12": "bad", "r13": "ok", "r14": "ok", "r15": "ok",
+  "r16": "bad", "r17": "ok", "r18": "bad", "r19": "bad", "r20": "ok"
+}

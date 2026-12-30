@@ -1,0 +1,146 @@
+receipts/r01.png clean           504x488 11085 bytes
+receipts/r02.png clean           504x488 11880 bytes
+receipts/r03.png clean           504x488 11252 bytes
+receipts/r04.png clean           504x488 11532 bytes
+receipts/r05.png clean           504x488 11342 bytes
+receipts/r06.png clean           504x524 12419 bytes
+receipts/r07.png clean           504x488 11617 bytes
+receipts/r08.png small font      252x244 3978 bytes
+receipts/r09.png tiny font       168x174 2793 bytes
+receipts/r10.png rotated 4°      538x522 26181 bytes
+receipts/r11.png low contrast    504x488 9764 bytes
+receipts/r12.png noise           504x488 159238 bytes
+receipts/r13.png blur            504x524 29257 bytes
+receipts/r14.jpg photo-like      522x506 15398 bytes
+receipts/r15.png handwriting     588x570 16487 bytes
+receipts/r16.png faded           504x488 141110 bytes
+receipts/r17.png fold + noise    504x488 173461 bytes
+receipts/r18.jpg photo, 8° tilt  574x590 16741 bytes
+receipts/r19.png unknown order   504x488 11550 bytes
+receipts/r20.png wrong total     504x488 11507 bytes
+stub on 127.0.0.1:61400, app on 127.0.0.1:61401 (both checked free)
+receipts/r01.png 200 tesseract ok 124 ms
+receipts/r02.png 200 tesseract ok 124 ms
+receipts/r03.png 200 vision OCR ok 732 ms
+receipts/r04.png 200 tesseract ok 126 ms
+receipts/r05.png 200 tesseract ok 128 ms
+receipts/r06.png 200 vision OCR ok 423 ms
+receipts/r07.png 200 tesseract ok 124 ms
+receipts/r08.png 200 vision OCR ok 361 ms
+receipts/r09.png 200 vision model review 500 ms
+receipts/r10.png 200 tesseract ok 116 ms
+receipts/r11.png 200 tesseract ok 129 ms
+receipts/r12.png 200 vision OCR ok 439 ms
+receipts/r13.png 200 vision OCR ok 397 ms
+receipts/r14.jpg 200 vision OCR ok 372 ms
+receipts/r15.png 200 tesseract ok 115 ms
+receipts/r16.png 200 vision OCR ok 376 ms
+receipts/r17.png 200 vision OCR ok 388 ms
+receipts/r18.jpg 200 vision model ok 390 ms
+receipts/r19.png 200 vision model review 366 ms
+receipts/r20.png 200 vision model review 366 ms
+text upload: 415 {'detail': 'send a PNG or JPEG'}
+review queue: [{'file': 'receipts/r09.png', 'problems': ['subtotal + postage is not total', 'total differs from our order']}, {'file': 'receipts/r19.png', 'problems': ['no such order']}, {'file': 'receipts/r20.png', 'problems': ['total differs from our order']}]
+final route: {'tesseract': 8, 'vision OCR': 8, 'vision model': 4}
+status: {'ok': 17, 'review': 3}
+review: ['receipts/r09.png', 'receipts/r19.png', 'receipts/r20.png']
+field accuracy tesseract  80/120 = 0.667
+field accuracy vision OCR 111/120 = 0.925
+field accuracy routed     119/120 = 0.992
+accepted but wrong: []
+mean CER tesseract  0.134  clean r01-r07 0.002  hard r08-r18 0.242
+mean CER vision OCR 0.020  clean r01-r07 0.000  hard r08-r18 0.037
+CER per receipt tesseract: [0.0, 0.0, 0.006, 0.0, 0.0, 0.006, 0.0, 0.019, 0.526, 0.025, 0.0, 0.747, 0.063, 0.317, 0.006, 0.045, 0.43, 0.486, 0.0, 0.0]
+CER per receipt vision OCR: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.097, 0.114, 0.0, 0.0, 0.0, 0.0, 0.024, 0.0, 0.0, 0.171, 0.0, 0.0]
+image tokens: 42 to 462 r01: 324
+model calls: all-model 20, routed 4
+cost per receipt, all to the model: USD 0.001854
+cost per receipt, OCR first:        USD 0.000360
+per 10,000 receipts: USD 18.54 vs USD 3.60
+latency tesseract    median 124 ms  (n=8, range 115-129)
+latency vision OCR   median 392 ms  (n=8, range 361-732)
+latency vision model median 378 ms  (n=4, range 366-500)
+note: the stub answers at once; a real model adds network and model time.
+===== batch
+>>> from lab import *
+>>> len(truth)
+20
+>>> [t["name"] for t in truth.values()][7:13]
+['small font', 'tiny font', 'rotated 4°', 'low contrast', 'noise', 'blur']
+>>> truth["receipts/r09.png"]["px"]
+[168, 174]
+>>> truth["receipts/r06.png"]["fields"]["total"]
+'38.98'
+===== ocr
+>>> text = tesseract("receipts/r01.png")
+>>> text.splitlines()[8:12]
+['The Quiet Garden 9.99', 'Subtotal 9.99', 'Postage 3.99', 'Total GBP 13.98']
+>>> f = parse(text)
+>>> f["order_id"], f["total"]
+('BK-1001', '13.98')
+>>> f["items"]
+[{'title': 'The Quiet Garden', 'price': '9.99'}]
+===== validate
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> Decimal("0.1") + Decimal("0.2")
+Decimal('0.3')
+>>> t = tesseract("receipts/r03.png")
+>>> [l for l in t.splitlines() if "Post" in l]
+['Postage 9,99']
+>>> judge(parse(t))[1]
+['invalid: postage']
+===== crosscheck
+>>> r, bad = judge(parse(tesseract("receipts/r20.png")))
+>>> r.total, ORDERS["BK-1005"]["total_gbp"]
+(Decimal('12.89'), 12.98)
+>>> bad
+['total differs from our order']
+>>> judge(parse(tesseract("receipts/r19.png")))[1]
+['no such order']
+===== fallback
+>>> out = scan("receipts/r03.png")
+>>> [(t["route"], t["problems"]) for t in out["tries"]]
+[('tesseract', ['invalid: postage']), ('vision OCR', [])]
+>>> out["status"]
+'ok'
+>>> res = json.load(open("results.json"))
+>>> Counter(r["route"] for r in res)
+Counter({'tesseract': 8, 'vision OCR': 8, 'vision model': 4})
+===== model
+>>> fields, usage = ask_model("receipts/r18.jpg")
+>>> fields["order_id"], fields["total"]
+('BK-1006', '38.98')
+>>> usage.input_tokens, usage.output_tokens
+(557, 120)
+>>> judge(fields)[1]
+[]
+===== endpoint
+>>> post("receipts/r14.jpg").json()["route"]
+'vision OCR'
+>>> post("notes.txt").status_code
+415
+>>> S = json.load(open("scores.json"))
+>>> S["median_ms"]
+{'tesseract': 124.0, 'vision OCR': 392.5, 'vision model': 378.0}
+===== review
+>>> [q["file"] for q in queue()]
+['receipts/r09.png', 'receipts/r19.png', 'receipts/r20.png']
+>>> queue()[0]["problems"]
+['subtotal + postage is not total', 'total differs from our order']
+>>> queue()[2]["problems"]
+['total differs from our order']
+===== accuracy
+>>> S["field_accuracy"]
+{'tesseract': 0.667, 'vision OCR': 0.925, 'routed': 0.992}
+>>> S["accepted_but_wrong"]
+[]
+>>> S["mean_cer"]
+{'tesseract': 0.134, 'vision OCR': 0.02}
+===== cost
+>>> image_tokens("receipts/r01.png")
+324
+>>> image_tokens("receipts/r09.png")
+42
+>>> S["usd_per_receipt"]
+{'all model': 0.001854, 'OCR first': 0.00036}

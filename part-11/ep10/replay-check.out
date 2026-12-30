@@ -1,0 +1,79 @@
+===== traits
+>>> from rmf10 import *
+>>> for t in RMF['traits']:
+...     print(t)
+Valid and Reliable
+Safe
+Secure and Resilient
+Accountable and Transparent
+Explainable and Interpretable
+Privacy-Enhanced
+Fair – with Harmful Bias Managed
+===== functions
+>>> count()
+{'GOVERN': 19, 'MAP': 18, 'MEASURE': 22, 'MANAGE': 13}
+>>> sum(count().values())
+72
+===== genai
+>>> len(RMF['genai_risks'])
+12
+>>> RMF['genai_risks'][:2]
+['CBRN Information or Capabilities', 'Confabulation']
+>>> len(RMF['genai_profile_subcategories'])
+49
+===== config
+>>> rows = load('register.yaml'); len(rows)
+16
+>>> problems(dict(rows[2], sub='MEASURE 2.14'))
+['MEASURE 2.14 is not in AI RMF 1.0']
+>>> problems(dict(rows[2], function='MAP'))
+['MEASURE 2.7 is not in MAP']
+>>> problems(dict(rows[2], nist='Hacking'))
+["'Hacking' is not a 600-1 risk name"]
+===== table
+>>> table(rows[:9])
+id  sub      LxI  owner        test
+R01 MS 2.5    12  builder      grounded
+R02 MS 2.10   16  builder      test_stays_fixed
+R03 MS 2.7    15  builder      check
+R04 MS 2.11    9  data lead    report
+R05 MS 2.6     8  support lead rates
+R06 MG 1.3    12  builder      score
+R07 MP 4.2     9  builder      count_pii
+R08 MS 2.7    10  builder      scan
+R09 MS 2.10    8  data lead    leak_rate
+===== evidence
+>>> evidence(rows)
+{'tests named': 11, 'found': 11, 'missing': []}
+>>> write_md(rows)
+('register.md', 16)
+>>> [r['id'] for r in rows if not r['test']]
+['R12', 'R13', 'R14', 'R15', 'R16']
+===== coverage
+>>> coverage(rows)
+GOVERN    0 / 19
+MAP       1 / 18
+MEASURE   6 / 22
+MANAGE    1 / 13
+total     8 / 72
+>>> len(SUBS) - len(covered(rows))
+64
+===== target
+>>> want = target(); len(want)
+12
+>>> for s in gaps(rows, want):
+...     print(s)
+GOVERN 2.1
+MAP 2.2
+MANAGE 2.4
+MANAGE 4.3
+===== next
+>>> n = next_actions(rows)
+R12 MG 4.3   12  add owner, control, test
+R15 GV 2.1   12  add owner, control, test
+R13 MG 2.4   10  add owner, control, test
+R14 MG 3.2    9  add control, test
+R16 MP 2.2    9  add control, test
+R11 MG 1.4    4  add control
+>>> n
+6

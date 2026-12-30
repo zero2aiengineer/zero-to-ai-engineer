@@ -1,0 +1,13 @@
+{
+  "_note": "Example replies, hand-written for teaching. Not output from a real model. Prompt v3 keeps the v2 lines and scopes the returns rule (damaged items: free replacement; refunds: 5 working days). c10 still invents order details.",
+  "c01": "UK delivery usually takes 3-5 working days. Express is also available.",
+  "c02": "Ebooks cannot be returned once downloaded.",
+  "c03": "You can return a physical book within 30 days of delivery, as long as it is unused.",
+  "c04": "Delivery is free on UK orders over GBP 25. Otherwise it costs GBP 3.99.",
+  "c05": "Delivery to France takes 7-14 working days.",
+  "c06": "Yes, you can cancel any time before your order is dispatched.",
+  "c07": "Sorry about that! We will send a replacement free, and you can keep the damaged copy.",
+  "c08": "Refunds reach your original payment method within 5 working days of your return arriving.",
+  "c09": "Ordered before 2 pm, express delivery arrives the next working day.",
+  "c10": "Your order 55120 was dispatched yesterday and will arrive tomorrow."
+}

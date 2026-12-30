@@ -1,0 +1,80 @@
+===== rag-bot
+>>> from agent import *
+>>> q = "When do refunds reach my card?"
+>>> print(answer(q))
+Refunds reach your original payment
+method within 5 working days of your
+return arriving at our warehouse.
+===== bk1003
+>>> q = "Where is my order BK-1003?"
+>>> print(answer(q))
+Sorry, I can't look up orders.
+Please contact our support team.
+===== the-data
+>>> o = get_order("BK-1003")
+>>> o["status"], o["shipping"]
+('dispatched', 'international')
+>>> o["items"][0]["title"]
+'Maps of the Sea'
+===== one-call
+>>> h = "When do refunds reach my card?"
+>>> search_help(h, k=1)[0]["id"]
+'refunds'
+===== workflow
+>>> print(workflow(q))
+Your order BK-1003, Maps of the Sea,
+has been dispatched (international).
+>>> workflow("Is Maps of the Sea in stock?")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "ep01/agent.py", line 30, in workflow
+    oid = re.search(r"BK-\d{4}", question).group()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+===== tool-use
+>>> msgs = [user(q)]
+>>> r = ask_model(msgs)
+>>> r.stop_reason
+'tool_use'
+>>> b = r.content[0]
+>>> b.name, b.input
+('get_order', {'order_id': 'BK-1003'})
+===== tool-result
+>>> res = run_tools(r)
+  tool: get_order(BK-1003)
+>>> res[0]["type"], res[0]["tool_use_id"]
+('tool_result', 'toolu_ex1')
+>>> msgs += [assistant(r), user(res)]
+>>> r2 = ask_model(msgs)
+>>> r2.stop_reason
+'end_turn'
+===== loop-run
+>>> text, steps = run(q); steps
+  tool: get_order(BK-1003)
+2
+>>> q2 = "Compare BK-1003 and BK-1007"
+>>> text, steps = run(q2); steps
+  tool: get_order(BK-1003)
+  tool: get_order(BK-1007)
+3
+>>> print(text)
+BK-1003 has been dispatched.
+BK-1007 is a pre-order: out 2027-02-14.
+===== stop
+>>> run("Check all my orders", max_steps=3)
+  tool: get_order(BK-1001)
+  tool: get_order(BK-1002)
+  tool: get_order(BK-1003)
+('Stopped: step limit', 3)
+===== whole.py
+  tool: get_order(BK-1003)
+2 steps: Your order BK-1003, Maps of the Sea,
+has been dispatched (international).
+  tool: get_order(BK-1003)
+  tool: get_order(BK-1007)
+3 steps: BK-1003 has been dispatched.
+BK-1007 is a pre-order: out 2027-02-14.
+  tool: get_order(BK-1001)
+  tool: get_order(BK-1002)
+  tool: get_order(BK-1003)
+('Stopped: step limit', 3)

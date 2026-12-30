@@ -1,0 +1,67 @@
+===== ask
+>>> q = "How long does delivery to Spain take?"
+>>> g = "delivery-international"
+>>> rank(keyword(q), g)
+5
+>>> rank(meaning(q), g)
+2
+>>> meaning(q)[0]
+'delivery-uk'
+===== card
+>>> q = "Card declined, what now?"
+>>> g = "known-issues"
+>>> keyword(q)[0]
+'known-issues'
+>>> rank(meaning(q), g)
+7
+>>> meaning(q)[0]
+'gift-cards'
+===== keyword
+>>> q = "Card declined, what now?"
+>>> show(keyword(q))
+1 known-issues
+2 student-discount
+3 delivery-uk
+===== meaning
+>>> E.shape
+(20, 384)
+>>> q = "Card declined, what now?"
+>>> show(meaning(q))
+1 gift-cards
+2 student-discount
+3 returns-books
+===== scales
+>>> q = "How long does delivery to Spain take?"
+>>> g = "delivery-international"
+>>> round(float(keyword_scores(q).max()), 2)
+3.0
+>>> round(float(meaning_scores(q).max()), 3)
+0.619
+>>> raw = keyword_scores(q) + meaning_scores(q)
+>>> rank(ranked(raw), g)
+4
+===== formula
+>>> round(1/(60+5) + 1/(60+2), 4)
+0.0315
+>>> round(1/(60+7) + 1/(60+1), 4)
+0.0313
+===== fuse
+>>> q = "How long does delivery to Spain take?"
+>>> show(rrf(keyword(q), meaning(q)))
+1 delivery-international
+2 delivery-uk
+3 contact
+===== kvalue
+>>> round(1/(60+1), 4), round(1/(60+10), 4)
+(0.0164, 0.0143)
+>>> round(1/(2+1), 4), round(1/(2+10), 4)
+(0.3333, 0.0833)
+===== card-fixed
+>>> q = "Card declined, what now?"
+>>> show(rrf(keyword(q), meaning(q)))
+1 student-discount
+2 known-issues
+3 damaged
+>>> p = "student-discount"
+>>> rank(keyword(q), p), rank(meaning(q), p)
+(2, 2)

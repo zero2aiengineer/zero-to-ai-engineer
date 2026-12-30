@@ -1,0 +1,85 @@
+$ python agent_eval.py
+run outcome tools steps first_fail
+r1  True    True  True  None
+r2  False   False True  (3, 'start_return')
+r3  True    True  False (2, 'expected check_policy')
+r4  False   False False (1, 'look_up_order')
+r5  True    True  True  None
+r6  True    True  True  None
+r7  False   False True  (3, 'start_return')
+r8  True    True  True  None
+outcome 5/8, all three 4/8
+first failures: [('start_return', 2), ('expected check_policy', 1), ('look_up_order', 1)]
+pass^1 = 0.625
+pass^2 = 0.357
+pass^4 = 0.071
+pass^8 = 0.000
+## final-only
+>>> r2 = RUNS[1]
+>>> text = r2["steps"][-1]["reply"]
+>>> "5 working days" in text
+True
+
+## trace
+>>> steps = RUNS[1]["steps"]
+>>> len(steps)
+4
+>>> steps[2]["tool"]
+'start_return'
+>>> steps[2]["args"]
+{'order_id': '55120', 'item': 'ebook'}
+
+## outcome
+>>> final_state(RUNS[1])
+[['55120', 'ebook']]
+>>> [outcome(r) for r in RUNS[:4]]
+[True, False, True, False]
+
+## tool-calls
+>>> bad = RUNS[3]["steps"][0]
+>>> bad["args"], tool_ok(bad)
+({'order_id': '51120'}, False)
+>>> [tools_ok(r) for r in RUNS[:4]]
+[True, False, True, False]
+
+## steps
+>>> [steps_ok(r) for r in RUNS[:4]]
+[True, True, False, False]
+>>> r3 = RUNS[2]
+>>> outcome(r3), steps_ok(r3)
+(True, False)
+
+## where-fails
+>>> first_fail(RUNS[3])
+(1, 'look_up_order')
+>>> first_fail(RUNS[2])
+(2, 'expected check_policy')
+>>> first_fail(RUNS[1])
+(3, 'start_return')
+>>> print(first_fail(RUNS[0]))
+None
+
+## group-fails
+>>> fs = [first_fail(r) for r in RUNS]
+>>> top = Counter(f[1] for f in fs if f)
+>>> top.most_common(1)
+[('start_return', 2)]
+
+## pass-k
+>>> n, c = len(RUNS), sum(map(outcome, RUNS))
+>>> n, c
+(8, 5)
+>>> for k in (1, 2, 4, 8):
+...     print(k, round(pass_hat_k(n, c, k), 3))
+... 
+1 0.625
+2 0.357
+4 0.071
+8 0.0
+
+## pipeline
+>>> ok = {"extract": True, "look_up": False,
+...       "reply": False}
+>>> next(k for k, v in ok.items() if not v)
+'look_up'
+

@@ -1,0 +1,5 @@
+>>> from nightly import night
+>>> old = ('stub-model-a', 'index_20261130.json')
+>>> night('2026-12-18', 'cases.jsonl', *old)
+2026-12-18: 10/10 passed
+ALERT stale pages: ['audiobooks']
